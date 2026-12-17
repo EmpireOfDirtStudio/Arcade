@@ -1,288 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RETURN TO OWNER — An Elsweyr Original by Empire of Dirt. Clean a fictional, cursed sandbox.">
-<title>RETURN TO OWNER // AUTO-RETURN DISABLED</title>
-<style>
-:root{color-scheme:dark;--ink:#171522;--line:#666178;--yellow:#f8d350;--green:#b5ed7a;--muted:#b2aec4;--cyan:#8de5e9;font-family:Consolas,"Courier New",monospace}
-*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;min-height:100%;background:#141321;color:#ece9ea}body{padding:12px;background:repeating-linear-gradient(0deg,#151421 0 3px,#10101b 3px 4px)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #f9dd65;outline-offset:3px}
-.shell{max-width:1080px;margin:0 auto;background:#1e1c29;border:2px solid #666178;box-shadow:5px 6px #080811;padding:10px}.titlebar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#454664;color:#f1ecf5;border:1px solid #8b879d;padding:6px 8px;font:bold 12px monospace}.titlebar span:last-child{font-size:11px;color:#e8c978}.header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 8px 12px}.brand{display:flex;gap:13px;align-items:center}.mark{display:grid;place-items:center;flex:none;width:55px;height:55px;background:repeating-linear-gradient(8deg,#c99b60 0 4px,#d7b17c 4px 8px);border:3px solid #503d30;box-shadow:4px 3px #775362;transform:rotate(-7deg);font:900 36px monospace;color:#3e2721}.header h1{margin:0;color:var(--yellow);font:900 clamp(25px,5.9vw,57px)/.94 Impact,"Arial Black",Arial,sans-serif;letter-spacing:-.045em;text-shadow:2px 3px #834b6b,4px 5px #0d0c16}.subtitle{font-size:11px;margin:7px 0 2px;color:#aca4c1;letter-spacing:.06em}.credit{font-size:11px;margin:0;color:#f0dfc8}.version{text-align:center;color:#ffcf86;font:700 11px/1.35 monospace;border:2px dashed #8b7971;padding:7px;transform:rotate(3deg)}
-.meters{display:grid;grid-template-columns:1.2fr 1fr .9fr 1.25fr;gap:6px;margin-bottom:8px}.meter{background:#100f19;border:1px solid #686476;padding:7px 10px;min-width:0}.meter small{display:block;color:#a8a5ba;font:700 10px monospace;white-space:nowrap}.meter strong{font:900 clamp(17px,3.2vw,29px)/1.15 monospace;display:block;color:#9ddfe6;white-space:nowrap}.meter:nth-child(3) strong{color:#f5ce62}.meter:nth-child(4) strong{color:#f4a2c0;font-size:clamp(14px,2.7vw,23px)}
-.screen{position:relative;isolation:isolate;border:2px solid #8b8293;background:#101819;overflow:hidden}canvas{display:block;width:100%;aspect-ratio:2/1;touch-action:none;image-rendering:auto}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#1112235c;pointer-events:none}.dialog{width:min(480px,89%);border:2px solid #bab4c4;background:#222331;box-shadow:7px 7px #11101aaf;pointer-events:auto}.bar{background:linear-gradient(#737991,#4d506e);padding:7px 9px;font:bold 12px monospace;border-bottom:1px solid #999da9;display:flex;justify-content:space-between}.dialog-body{padding:18px 17px;text-align:center}.dialog h2{font:900 clamp(22px,4.5vw,41px)/1 Impact,"Arial Black",Arial,sans-serif;color:#f7d46f;text-shadow:2px 2px #5c405c;margin:4px 0 12px}.dialog p{font:clamp(11px,1.9vw,14px)/1.45 monospace;color:#e5e0e7;margin:0 0 13px}.launch{background:#fbd461;border:2px outset #fff0b1;color:#222032;font:bold 15px monospace;padding:10px 19px;box-shadow:3px 3px #0c0b13}.launch:active{border-style:inset;box-shadow:none}
-.controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;padding:7px;background:#29263a;border:1px solid #625976}.button{font:bold 12px monospace;background:#403b52;border:2px outset #797187;padding:7px 10px;color:#ebe6ef;min-height:32px}.button:hover{background:#55516a}.button[aria-pressed=true]{background:#5a3767;border-color:#ab80b3}.button:disabled{opacity:.5;cursor:default}.aliases{margin-left:auto;display:flex;align-items:center;gap:6px;color:#cac4da;font-size:11px}.aliases input{background:#13121d;border:1px solid #736e88;width:128px;padding:6px;font-size:12px}.instructions{font:12px/1.5 monospace;color:#bcb9cf;margin:8px 3px}.chat{display:flex;gap:9px;align-items:center;background:#100f19;border:1px solid #5b556e;padding:8px 9px;font:12px/1.35 monospace}.chat b{background:#bce889;color:#26371e;padding:2px 4px;flex:none}.chat span{overflow-wrap:anywhere}.drawer{border:1px solid #79718b;margin-top:8px;padding:12px;background:#171623}.drawer h2{color:#f9d66a;font:900 17px monospace;margin:0 0 10px}.drawer table{width:100%;border-collapse:collapse;font:13px monospace}.drawer th,.drawer td{text-align:left;padding:7px 8px;border-bottom:1px solid #464158}.drawer th{color:#a9dbed}.drawer th:last-child,.drawer td:last-child{text-align:right}.drawer p{font:11px/1.4 monospace;color:#aeb0c4}.footer{color:#9b94ab;font:10px monospace;display:flex;justify-content:space-between;gap:8px;margin:10px 2px 2px;flex-wrap:wrap}
-@media(max-width:600px){body{padding:5px}.shell{padding:5px}.header{padding:11px 3px;gap:6px}.brand{gap:7px}.mark{width:39px;height:39px;font-size:27px}.subtitle,.credit{font-size:9px}.version{font-size:9px;padding:4px}.meter{padding:5px}.meter small{font-size:8px}.dialog-body{padding:8px}.dialog h2{margin:2px 0 6px}.dialog p{font-size:10px;margin:0 0 7px}.launch{padding:6px 12px;font-size:12px}.controls{gap:4px;padding:5px}.button{font-size:10px;padding:5px 7px}.aliases{margin-left:0}.instructions{font-size:11px}}
-</style>
-<style>.arcade-return{display:inline-block;margin:0 0 8px;color:#ffe66c;background:#202031;border:1px solid #777b98;padding:8px 12px;font:bold 13px monospace;text-decoration:none}.arcade-return:hover,.arcade-return:focus-visible{background:#ffe66c;color:#13131b;outline:2px solid #fff;outline-offset:2px}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src https://cdn.jsdelivr.net; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RETURN TO OWNER / 3D — Elsweyr Arcade</title>
+<meta name="description" content="Return the abandoned prims. An Elsweyr Original by Empire of Dirt.">
+<link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 <main class="shell">
-<a class="arcade-return" href="../../" aria-label="Back to Elsweyr Arcade game directory">← ARCADE DIRECTORY</a>
-<div class="titlebar"><span>PARCEL_TOOLS.EXE // RETURN TO OWNER</span><span>AUTO-RETURN: DISABLED</span></div>
-<header class="header"><div class="brand"><div class="mark" aria-hidden="true">↶</div><div><h1>RETURN TO OWNER</h1><p class="subtitle">SANDBOX CLEANUP DETAIL // 2007 EDITION</p><p class="credit">An Elsweyr Original by Empire of Dirt</p></div></div><div class="version">NO MOD<br>JUST RETURN<br>v0.1 ALPHA</div></header>
-<div class="meters"><div class="meter"><small>RETURN SCORE</small><strong id="score">00000</strong></div><div class="meter"><small>TOP RECORD</small><strong id="best">00000</strong></div><div class="meter"><small>WAVE</small><strong id="wave">01</strong></div><div class="meter"><small>AVATAR HEALTH</small><strong id="health">♥ ♥ ♥</strong></div></div>
-<div class="screen"><canvas id="court" width="960" height="480" tabindex="0" aria-label="Sandbox cleanup. Use W A S D or arrows to move. Hold Space to auto-aim and return objects, or hold mouse to aim and fire. Touch left half to move and right half to fire."></canvas>
-<div id="overlay" class="overlay"><div class="dialog"><div class="bar"><span>Sandbox Manager // [DEBUG]</span><span>×</span></div><div class="dialog-body"><h2 id="dialog-title">PLEASE CLEAN UP.</h2><p id="dialog-body">Return the world's worst prim junk. Big objects split into smaller objects. Don't get orbited.</p><button id="start" class="launch" type="button">[ REZ NOOB ]</button></div></div></div></div>
-<div class="controls"><button type="button" class="button" id="pause" disabled>PAUSE</button><button type="button" class="button" id="reset">RESET</button><button type="button" class="button" id="chaos" aria-pressed="true">VISUAL CHAOS: ON</button><button type="button" class="button" id="sound" aria-pressed="false">SFX: OFF</button><button type="button" class="button" id="scores" aria-expanded="false">TOP FIVE</button><label class="aliases">ALIAS <input id="alias" maxlength="20" placeholder="Guest" autocomplete="off" spellcheck="false"></label></div>
-<p class="instructions"><b>MOVE:</b> WASD / arrows &nbsp;·&nbsp; <b>RETURN:</b> hold Space for auto-target or mouse for manual aim &nbsp;·&nbsp; <b>TOUCH:</b> left-side drag to move, right-side hold to aim/return &nbsp;·&nbsp; Esc pauses.</p>
-<div class="chat"><b>LOCAL CHAT</b><span id="message" role="status">[OBJECT] Your parcel is 1,873 prims over budget.</span></div>
-<section class="drawer" id="drawer" hidden><h2>PARCEL TOP FIVE</h2><table><thead><tr><th>#</th><th>RESIDENT</th><th>RETURN SCORE</th></tr></thead><tbody id="rows"></tbody></table><p id="storage-status">Five highest scores stored in this browser.</p></section>
-<footer class="footer"><span>SIMULATED PARCEL · FICTIONAL ARCADE</span><span>FREEBIE NOOB LABOR SINCE 2007</span></footer>
+ <header class="header">
+  <div class="header-top"><a class="back" href="https://empireofdirtstudio.github.io/Arcade/">← ARCADE</a><span class="studio">EMPIRE OF DIRT</span><span class="build">3D STUDY 05</span></div>
+  <div class="heading"><div><h1>RETURN<span> TO OWNER</span></h1><p>Public sandbox reclamation.</p></div><div class="seal" aria-label="An Elsweyr Original"><b>E/D</b><small>ORIGINAL</small></div></div>
+ </header>
+ <section class="stage" id="stage" aria-label="Return to Owner playfield">
+  <canvas id="viewport" tabindex="0" aria-label="Game. WASD or arrows move. Hold space to auto-return, tap click for precision RPM chains, hold click for full auto, or use the mouse wheel to zoom. Escape pauses."></canvas>
+  <div class="stage-vignette"></div>
+  <div class="hud" aria-label="Game status">
+   <div class="hud-stat"><label>SCORE</label><strong id="score">00000</strong></div>
+   <div class="hud-stat"><label>WAVE</label><strong id="wave">01</strong></div>
+   <div class="hud-stat"><label>PRIMS</label><strong id="remaining">—</strong></div>
+   <div class="hud-stat health-stat"><label>INTEGRITY</label><div class="health" id="health" aria-label="3 lives"><i></i><i></i><i></i></div></div>
+  </div>
+  <div id="power-status" class="power-status" hidden aria-label="Available and active power-ups">
+    <span id="power-on-field" class="power-chip available" hidden></span>
+    <span id="power-boost" class="power-chip boost" hidden>BOOST <b id="boost-time">0.0</b>s</span>
+    <span id="power-shield" class="power-chip shield" hidden>SHIELD <b id="shield-time">0.0</b>s</span>
+    <span id="precision-status" class="power-chip precision" hidden></span>
+  </div>
+  <div id="break-banner" class="break-banner" hidden>
+    <div id="break-title" class="break-title">WAVE CLEARED</div>
+    <div id="break-count" class="break-count">NEXT WAVE IN 7s</div>
+    <div class="break-hint">Reposition · Power-up timers on hold</div>
+  </div>
+  <div id="power-toast" class="power-toast" role="status" hidden><b id="power-name"></b><span id="power-detail"></span></div>
+  <div class="stage-bottom"><span id="phase-label">INITIALIZING</span><span id="best">BEST 00000</span></div>
+  <div id="notice" class="notice" role="status" hidden><small id="notice-type">SIMULATOR</small><b id="notice-title"></b><span id="notice-detail"></span></div>
+  <div id="flash" class="damage-flash"></div>
+  <div class="overlay" id="overlay">
+   <div class="modal">
+    <span class="eyebrow" id="dialog-label">ENGINE INITIALIZATION</span>
+    <h2 id="dialog-title">Loading arena.</h2>
+    <p id="dialog-text">Loading Three.js and Rapier physics. A connection is required for this prototype.</p>
+    <button class="primary" id="start" type="button" disabled>LOADING…</button>
+    <a id="fallback" href="https://empireofdirtstudio.github.io/Arcade/games/return-to-owner/classic.html" hidden>Open the original 2D game</a>
+   </div>
+  </div>
+ </section>
+ <div class="toolbar">
+  <div class="toolset"><button id="pause" class="secondary" disabled>PAUSE</button><button id="reset" class="secondary" disabled>RESET</button><button id="quality" class="secondary" disabled>DETAIL: HIGH</button><div class="zoomtool" aria-label="Camera zoom"><button id="zoom-out" class="secondary zoom-btn" aria-label="Zoom out" disabled>−</button><button id="zoom-reset" class="secondary zoom-readout" aria-label="Reset zoom" disabled>100%</button><button id="zoom-in" class="secondary zoom-btn" aria-label="Zoom in" disabled>+</button></div><button id="chaos" class="secondary" aria-pressed="true" disabled>CHAOS: ON</button><button id="sound" class="secondary" aria-pressed="false" disabled>SFX: OFF</button></div>
+  <div class="toolset scoretools"><label for="alias">ALIAS</label><input id="alias" placeholder="Guest" maxlength="20" autocomplete="off" spellcheck="false"><button class="secondary" id="scores" aria-expanded="false">TOP 5</button></div>
+ </div>
+ <div class="instructions"><span><b>WASD / ARROWS</b> Move</span><span><b>SPACE</b> Auto-return</span><span><b>TAP CLICK</b> Precision chain</span><span><b>HOLD CLICK</b> Full auto</span><span><b>WHEEL / + / −</b> Zoom</span><span><b>PICKUPS</b> Walk over to collect</span><span><b>ESC</b> Pause</span><span class="touch"><b>TOUCH</b> Left: move · right: aim</span></div>
+ <section class="scoreboard" id="scoreboard" hidden><div class="scorehead"><h2>LOCAL RECORDS</h2><span id="store-status"></span></div><table><thead><tr><th>Rank</th><th>Alias</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table></section>
+ <footer><span>AN ELSWEYR ORIGINAL BY EMPIRE OF DIRT</span><span>THREE.JS / RAPIER · EXPERIMENTAL BUILD</span></footer>
 </main>
-<script>
-'use strict';
-// ==================== MODEL: fixed-step, bounded simulation ====================
-const W=960,H=480,EDGE=34,TOP=55,BASE=H-30,STEP=1/120,MAX_JUNK=42,MAX_SHOTS=42,MAX_SPARKS=72;
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),radius=t=>[0,11,19,32][t];
-const aliasName=s=>String(s||'').trim().replace(/\s+/g,' ').slice(0,20)||'Guest';
-function topFive(rows,record){
- const valid=r=>r&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=20&&Number.isInteger(r.score)&&r.score>0&&r.score<=99999999;
- let out=(Array.isArray(rows)?rows:[]).filter(valid).sort((a,b)=>b.score-a.score);
- if(valid(record))out.push(record);
- const seen=new Set();return out.sort((a,b)=>b.score-a.score).filter(r=>{const key=r.name.toLowerCase();if(seen.has(key))return false;seen.add(key);return true;}).slice(0,5);
-}
-function createGame({random=Math.random,onEvent=()=>{},onFinish=()=>{}}={}){
- const s={phase:'ready',clock:0,elapsed:0,wave:1,score:0,lives:3,p:{x:W/2,y:H/2,vx:0,vy:0,angle:0,immune:0},junk:[],shots:[],sparks:[],waveDelay:0,shotDelay:0,flash:0,returned:0,id:0};
- const rand=(a,b)=>a+(b-a)*random(),pick=a=>a[Math.floor(random()*a.length)];
- function spark(x,y,color,count=12){for(let i=0;i<count&&s.sparks.length<MAX_SPARKS;i++){const a=rand(0,Math.PI*2),speed=rand(30,190);s.sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:rand(.22,.64),color});}}
- function addJunk(tier,x,y,vx,vy,kind){if(s.junk.length>=MAX_JUNK)return false;const r=radius(tier);s.junk.push({id:++s.id,tier,r,x:clamp(x,EDGE+r,W-EDGE-r),y:clamp(y,TOP+r,BASE-r),vx,vy,angle:rand(0,Math.PI*2),spin:rand(-2.6,2.6),kind:kind??Math.floor(rand(0,5))});return true;}
- function spawnWave(){
-  const count=Math.min(4+Math.floor(s.wave*1.1),14);
-  for(let i=0;i<count;i++){
-   const tier=s.wave<2?3:random()>.18?3:2,r=radius(tier),side=Math.floor(rand(0,4));let x,y;
-   if(side===0||side===1){x=side===0?EDGE+r:W-EDGE-r;y=rand(TOP+r,BASE-r);}
-   else{x=rand(EDGE+r,W-EDGE-r);y=side===2?TOP+r:BASE-r;}
-   // Always start well outside the avatar's immediate area.
-   if(Math.hypot(x-s.p.x,y-s.p.y)<145){x=s.p.x<W/2?W-EDGE-r:EDGE+r;y=s.p.y<H/2?BASE-r:TOP+r;}
-   const a=Math.atan2(H/2-y,W/2-x)+rand(-.66,.66),speed=Math.min(175,rand(39,63)+s.wave*7.5);addJunk(tier,x,y,Math.cos(a)*speed,Math.sin(a)*speed);
-  }
-  onEvent('wave',s.wave);
- }
- function reset(){
-  Object.assign(s,{phase:'ready',clock:0,elapsed:0,wave:1,score:0,lives:3,waveDelay:0,shotDelay:0,flash:0,returned:0,id:0});
-  Object.assign(s.p,{x:W/2,y:H/2,vx:0,vy:0,angle:0,immune:0});s.junk=[];s.shots=[];s.sparks=[];onEvent('ready');
- }
- function start(){reset();s.phase='play';s.p.immune=1.65;spawnWave();onEvent('start');}
- function pause(){if(s.phase==='play'){s.phase='paused';onEvent('pause');}else if(s.phase==='paused'){s.phase='play';onEvent('resume');}}
- function nearest(){let best=null,d=Infinity;for(const j of s.junk){const q=(j.x-s.p.x)**2+(j.y-s.p.y)**2;if(q<d){d=q;best=j;}}return best;}
- function fire(aim){
-  if(s.shotDelay>0||s.shots.length>=MAX_SHOTS)return;
-  const p=s.p,j=aim?null:nearest();if(!aim&&!j)return;
-  let tx=aim?.x??j.x,ty=aim?.y??j.y;
-  if(j){const lead=Math.min(.34,Math.hypot(j.x-p.x,j.y-p.y)/650);tx+=j.vx*lead;ty+=j.vy*lead;}
-  const a=Math.atan2(ty-p.y,tx-p.x);p.angle=a;s.shotDelay=.14;
-  s.shots.push({x:p.x+Math.cos(a)*16,y:p.y+Math.sin(a)*16,vx:Math.cos(a)*650,vy:Math.sin(a)*650,life:1.3});
-  onEvent('fire');
- }
- function returned(index,j){
-  s.junk.splice(index,1);s.returned++;s.score=Math.min(99999999,s.score+[0,100,60,30][j.tier]);spark(j.x,j.y,'#e6f4b0',10);
-  if(j.tier>1){const t=j.tier-1,r=radius(t),a=Math.atan2(j.vy,j.vx),speed=Math.min(225,Math.hypot(j.vx,j.vy)*1.28+24);
-   for(const side of [-1,1]){const b=a+side*1.15;addJunk(t,j.x+Math.cos(b)*(r+3),j.y+Math.sin(b)*(r+3),Math.cos(b)*speed,Math.sin(b)*speed,j.kind);}
-  }
-  onEvent('return',j.tier);
- }
- function step(dt,input={}){
-  if(s.phase!=='play')return;
-  s.clock+=dt;s.elapsed+=dt;s.flash=Math.max(0,s.flash-dt);s.shotDelay=Math.max(0,s.shotDelay-dt);
-  const p=s.p;p.immune=Math.max(0,p.immune-dt);
-  let dx=Number(input.dx)||0,dy=Number(input.dy)||0;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m;}
-  // Responsive acceleration, no forced lag or reversed input.
-  const ease=Math.min(1,dt*24);p.vx+=(dx*285-p.vx)*ease;p.vy+=(dy*285-p.vy)*ease;
-  p.x=clamp(p.x+p.vx*dt,EDGE+14,W-EDGE-14);p.y=clamp(p.y+p.vy*dt,TOP+14,BASE-14);
-  if(input.fire)fire(input.aim);else if(m>.05)p.angle=Math.atan2(dy,dx);
-  for(const j of s.junk){
-   j.x+=j.vx*dt;j.y+=j.vy*dt;j.angle+=j.spin*dt;
-   if(j.x<EDGE+j.r||j.x>W-EDGE-j.r){j.x=clamp(j.x,EDGE+j.r,W-EDGE-j.r);j.vx=-j.vx;}
-   if(j.y<TOP+j.r||j.y>BASE-j.r){j.y=clamp(j.y,TOP+j.r,BASE-j.r);j.vy=-j.vy;}
-  }
-  for(let i=s.shots.length-1;i>=0;i--){
-   const b=s.shots[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
-   if(b.x<EDGE||b.x>W-EDGE||b.y<TOP||b.y>BASE||b.life<=0){s.shots.splice(i,1);continue;}
-   for(let k=s.junk.length-1;k>=0;k--){const j=s.junk[k];if((j.x-b.x)**2+(j.y-b.y)**2<(j.r+3)**2){s.shots.splice(i,1);returned(k,j);break;}}
-  }
-  // Player contact is separate from renderer and cosmetic grief.
-  if(p.immune<=0)for(const j of s.junk){
-   if((j.x-p.x)**2+(j.y-p.y)**2<(j.r+12)**2){s.lives--;s.flash=.32;spark(p.x,p.y,'#ffb2bd',22);p.immune=1.95;onEvent('hit',s.lives);
-    if(s.lives<=0){s.phase='over';onFinish(s.score);onEvent('over',s.score);break;}const a=Math.atan2(p.y-j.y,p.x-j.x);p.x=clamp(p.x+Math.cos(a)*38,EDGE+14,W-EDGE-14);p.y=clamp(p.y+Math.sin(a)*38,TOP+14,BASE-14);break;}
-  }
-  for(let i=s.sparks.length-1;i>=0;i--){const q=s.sparks[i];q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.life<=0)s.sparks.splice(i,1);}
-  if(s.phase==='play'&&!s.junk.length){s.waveDelay+=dt;if(s.waveDelay>=1.4){s.wave++;s.waveDelay=0;spawnWave();}}
-  else s.waveDelay=0;
- }
- return {s,reset,start,pause,step};
-}
-// ==================== COSMETIC EVENT SCHEDULER ====================
-const EVENTS=[
- {name:'SCRIPT ERROR',tag:'STACK-HEAP COLLISION',title:'Script Warning / Error',head:'Run-time error',body:['Object: Object','Script: freebie_cleanup.lsl','Stack-Heap Collision'],button:'OK (sure)'},
- {name:'REGION RESTART',tag:'THE GRID IS FINE',title:'Region Message',head:'This region is restarting.',body:['You have approximately forever.','Please do not rez large objects.','All objects will be where you left them.*'],button:'Oh great'},
- {name:'PARTICLE GRIEF',tag:'ATTACHMENT SPAM'},
- {name:'INVENTORY FETCH',tag:'LOADING 99999 ITEMS',title:'Inventory',head:'Fetching items...',body:['42,069 items remaining','Object · Object · Object · Object','The asset server did not respond.'],button:'Refresh (lol)'},
- {name:'AVATAR BAKE FAIL',tag:'RUTHED / STILL BAKING'},
- {name:'GROUP NOTICES',tag:'FREE DANCE BALL',title:'Group Notice',head:'!!! MEGA FREEBIE MALL !!!',body:['FREE STUFF FREE STUFF FREE STUFF','DJ xXx is online (AFK)','You cannot decline this notice.'],button:'Ignore'},
- {name:'TEXTURE FAIL',tag:'ASSET SERVER AFK'},
- {name:'PERMISSION REQUEST',tag:'SUSPICIOUS FREEBIE',title:'Script Permissions',head:'Object wants to animate your avatar.',body:['Script: totally_safe.lsl','Permissions requested: all of them','Your animation override has feelings.'],button:'Absolutely NOT'}
-];
-function createFX({enabled=true,random=Math.random,onEvent=()=>{}}={}){
- let active=null,particles=[],next=3,index=0,lastSpawn=0,lastElapsed=0;
- const rand=(a,b)=>a+(b-a)*random();
- function reset(){active=null;particles=[];next=3;index=0;lastSpawn=0;lastElapsed=0;}
- function setEnabled(v){enabled=!!v;reset();return enabled;}
- function update(s){
-  const e=s.elapsed;if(e<lastElapsed){reset();}lastElapsed=e;
-  if(!enabled){return {active:null,particles:[],elapsed:e};}
-  particles=particles.filter(p=>e-p.born<p.life);
-  if(active&&e>=active.end){active=null;next=e+2.3;}
-  // Only start new events during active play; paused clocks preserve current state.
-  if(!active&&s.phase==='play'&&e>=next){
-   const spec=EVENTS[index++%EVENTS.length];active={...spec,start:e,end:e+4.8};lastSpawn=e;onEvent(spec.name,spec.tag);
-  }
-  if(active&&['PARTICLE GRIEF','TEXTURE FAIL'].includes(active.name)){
-   while(e-lastSpawn>.1&&particles.length<54){lastSpawn+=.1;particles.push({kind:active.name==='TEXTURE FAIL'?6:Math.floor(rand(0,6)),born:lastSpawn,life:rand(3.4,5.7),x:rand(EDGE,W-EDGE),y:rand(TOP,BASE),vx:rand(-37,37),vy:rand(-27,27),size:rand(25,60),angle:rand(-.32,.32)});}
-   if(particles.length>=54)lastSpawn=e;
-  }
-  return {active,particles,elapsed:e};
- }
- return {reset,update,setEnabled};
-}
-// ==================== CANVAS: original low-poly sandbox ====================
-function createRenderer(canvas){
- const c=canvas.getContext('2d',{alpha:false});
- const fill=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
- const text=(str,x,y,size=12,color='#e9e4cf',align='left')=>{c.font='bold '+size+'px monospace';c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(str,x,y);};
- function line(x,y,x2,y2,color,width=1){c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();}
- function poly(points,color,stroke){c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke();}}
- function circle(x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();}
- // Pre-render ugly mainland textures, no external assets.
- const bg=document.createElement('canvas');bg.width=W;bg.height=H;const g=bg.getContext('2d'),r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
- r(0,0,W,H,'#3c5036');
- for(let y=TOP;y<BASE;y+=24)for(let x=EDGE;x<W-EDGE;x+=24){const n=(x*17+y*31+x*y)%29;r(x,y,24,24,'rgb('+(105+n)+','+(115+n)+','+(69+n)+')');}
- for(let y=TOP;y<BASE;y+=48){r(EDGE,y,W-2*EDGE,1,'#687148');}for(let x=EDGE;x<W-EDGE;x+=48)r(x,TOP,1,BASE-TOP,'#6b724a');
- // Flattened parcel pavement, badly tiled streets, no collision with background.
- r(EDGE+1,TOP+1,120,BASE-TOP-2,'#918975');for(let y=TOP+1;y<BASE;y+=19){r(EDGE+2,y,117,1,'#a99e8c');r(EDGE+61,y,1,19,'#a99e8c');}
- r(W-EDGE-117,TOP+1,116,BASE-TOP-2,'#aaa18d');for(let y=TOP;y<BASE;y+=22)for(let x=W-EDGE-117;x<W-EDGE;x+=22){if((Math.floor((x-W+EDGE+117)/22)+Math.floor((y-TOP)/22))%2)r(x,y,22,22,'#99928a');}
- // Parcel markings and plywood stains.
- for(let i=0;i<16;i++){const x=170+(i*137)%605,y=89+(i*71)%320;r(x,y,30+(i%4)*14,23+(i%3)*11,['#8e8a6b','#a6a071','#89966b','#b6a27e'][i%4]);}
- r(0,0,W,TOP,'#292c38');r(0,BASE,W,H-BASE,'#292c38');r(0,TOP,EDGE,BASE-TOP,'#33362e');r(W-EDGE,TOP,EDGE,BASE-TOP,'#33362e');
- r(EDGE,TOP,W-2*EDGE,2,'#f9db3e');r(EDGE,BASE-1,W-2*EDGE,2,'#f9db3e');r(EDGE,TOP,2,BASE-TOP,'#f9db3e');r(W-EDGE-2,TOP,2,BASE-TOP,'#f9db3e');
- g.font='bold 10px monospace';g.fillStyle='#655324';g.textAlign='center';for(let x=EDGE+30;x<W-EDGE;x+=90){r(x-28,TOP+2,56,12,'#f6d948');g.fillStyle='#654f25';g.fillText('NO ENTRY',x,TOP+12);r(x-28,BASE-14,56,12,'#f6d948');g.fillStyle='#654f25';g.fillText('NO ENTRY',x,BASE-4);}
- g.font='bold 30px monospace';g.fillStyle='#465d3840';g.fillText('WELCOME TO THE SANDBOX',W/2,H/2);
- g.font='bold 13px monospace';g.fillText('PLEASE CLEAN UP YOUR OBJECTS',W/2,H/2+29);
- function wood(size){const r=size*.5;fill(-r,-r,size,size,'#c69a65');for(let i=0;i<6;i++)line(-r+2,-r+3+i*size/6,r-2,-r+3+i*size/6,i%2?'#e4c396':'#a9784d');c.strokeStyle='#67492f';c.lineWidth=1.5;c.strokeRect(-r,-r,size,size);fill(-r,-r,size,3,'#deb381');}
- function junk(j){
-  c.save();c.translate(j.x,j.y);c.rotate(j.angle);const d=j.r*1.63;fill(-d/2+4,-d/2+5,d,d,'#373b2f63');
-  if(j.kind===0||j.tier===1){wood(d);}
-  else if(j.kind===1){ // flying toilet
-   fill(-d*.43,-d*.45,d*.86,d*.28,'#dedbd0');c.strokeStyle='#847d73';c.strokeRect(-d*.43,-d*.45,d*.86,d*.28);c.fillStyle='#eeeeea';c.beginPath();c.ellipse(0,d*.07,d*.36,d*.37,0,0,Math.PI*2);c.fill();c.strokeStyle='#99999a';c.stroke();c.fillStyle='#7fadb7';c.beginPath();c.ellipse(0,d*.07,d*.22,d*.23,0,0,Math.PI*2);c.fill();
-  }else if(j.kind===2){ // giant shoe
-   poly([[-d*.46,-d*.18],[-d*.12,-d*.46],[d*.1,-d*.35],[d*.2,-d*.06],[d*.45,d*.03],[d*.46,d*.31],[-d*.46,d*.31]],'#544159','#302934');fill(-d*.45,d*.24,d*.9,d*.1,'#ddd0c1');fill(-d*.09,-d*.21,d*.16,d*.05,'#e9dcd6');fill(-d*.07,-d*.11,d*.16,d*.05,'#e9dcd6');
-  }else if(j.kind===3){ // cheap 16m2 ad board
-   fill(-d/2,-d*.35,d,d*.7,'#f1df6b');c.strokeStyle='#b4873c';c.strokeRect(-d/2,-d*.35,d,d*.7);text('L$0!',0,-d*.13,Math.max(8,d*.24),'#a54f7d','center');text('LAND',0,d*.11,Math.max(7,d*.18),'#68533c','center');
-  }else{ // questionably textured default prim
-   fill(-d/2,-d/2,d,d,'#a5a7ad');fill(-d/2,-d/2,d/2,d/2,'#dbd8d7');fill(0,0,d/2,d/2,'#dbd8d7');text('?',0,0,Math.max(12,d*.35),'#e34289','center');
-  }c.restore();
-  if(j.tier===3)text(j.kind===1?'Toilet':j.kind===2?'Shoe':j.kind===3?'FOR SALE':'Object',j.x,j.y-j.r-7,10,'#ffedb8','center');
- }
- function avatar(p,gray,elapsed){
-  c.save();c.translate(p.x,p.y);c.rotate(p.angle);
-  const faded=p.immune>0&&Math.floor(elapsed*14)%2;c.globalAlpha=faded?.58:1;
-  const skin=gray?'#a6a7ac':'#dab08b',shirt=gray?'#b8b8c0':'#e4e6dc',jeans=gray?'#8f929a':'#406996',hair=gray?'#85858a':'#5d4837';
-  // Original top-down test-noob silhouette, arms out, tool facing the target.
-  fill(-13,-9,7,6,jeans);fill(-13,3,7,6,jeans);fill(-17,-9,4,6,'#423932');fill(-17,3,4,6,'#423932');poly([[-8,-8],[5,-8],[10,-3],[10,3],[5,8],[-8,8]],shirt,'#62584d');
-  fill(-2,-13,5,5,skin);fill(-2,8,5,5,skin);circle(8,0,6.8,skin);fill(3,-6,7,4,hair);fill(12,-2,2,4,skin);fill(11,-3,1.6,1.6,'#3e3530');
-  fill(5,9,12,4,'#414d60');fill(13,8,6,5,'#92eded');c.restore();
-  c.beginPath();c.arc(p.x,p.y,13,0,Math.PI*2);c.strokeStyle=p.immune>0?'#f4e779':'#e8faf0';c.lineWidth=1;c.stroke();
- }
- function meme(p,x,y){
-  c.save();c.translate(x,y);c.rotate(p.angle);const d=p.size;
-  if(p.kind===6){fill(-d/2,-d/2,d,d,'#aaaab4');fill(-d/2,-d/2,d/2,d/2,'#e0e0e3');fill(0,0,d/2,d/2,'#e0e0e3');text('MISSING',0,0,Math.max(8,d*.16),'#ba3c76','center');}
-  else{
-   fill(-d/2,-d/2,d,d,'#f3e9d5');fill(-d/2+2,-d/2+2,d-4,d-4,['#d2b879','#e4abce','#affe99','#a6d9e8','#c8b7e9','#f5dc88'][p.kind]);
-   c.save();c.scale(d/48,d/48);
-   if(p.kind===0){ // crusty retro reaction cat, drawn from scratch
-    poly([[-14,-7],[-15,-17],[-5,-11],[5,-11],[15,-17],[14,-7],[13,9],[-13,9]],'#ba8f61','#6b493a');
-    fill(-9,-5,5,5,'#302935');fill(4,-5,5,5,'#302935');fill(-2,2,4,2,'#d88096');line(-9,5,9,5,'#634136');text('OH HAI',0,17,9,'#352e33','center');
-   }else if(p.kind===1){ // dancing banana
-    c.strokeStyle='#77582b';c.lineWidth=12;c.beginPath();c.arc(0,-3,12,.05,Math.PI-.05);c.stroke();
-    c.strokeStyle='#ffdf45';c.lineWidth=9;c.stroke();fill(-12,-6,3,3,'#41352a');fill(9,-6,3,3,'#41352a');line(-7,8,-10,16,'#483938',2);line(7,8,11,16,'#483938',2);text('DANCE!',0,-17,8,'#47303c','center');
-   }else if(p.kind===2){text('NO U',0,-8,14,'#342a40','center');text('!!!!!',0,7,13,'#7f354e','center');text('l33t',0,17,9,'#483544','center');}
-   else if(p.kind===3){text('O_o',0,-7,20,'#3a2e45','center');text('HAX?',0,14,12,'#70405c','center');}
-   else if(p.kind===4){circle(0,-3,14,'#efd457');fill(-8,-8,4,5,'#302c3c');fill(4,-8,4,5,'#302c3c');text('xD',0,1,17,'#302c3c','center');text('RAWR',0,17,9,'#4d3a53','center');}
-   else{text('LOL',0,-8,16,'#683b63','center');text('WUT',0,9,15,'#352b3e','center');}
-   c.restore();
-  }c.restore();
- }
- function popup(e,i){
-  const w=420,h=148,x=clamp(245+i*146,EDGE,W-EDGE-w),y=78+i*83;
-  fill(x+7,y+7,w,h,'#171522b8');fill(x,y,w,h,'#b8b8c7');fill(x+2,y+2,w-4,h-4,'#2b2d3b');fill(x+4,y+4,w-8,23,'#4c5373');text(e.title,x+10,y+16,14);fill(x+w-28,y+6,21,18,'#aaaec2');text('×',x+w-17,y+16,15,'#2c3245','center');
-  fill(x+14,y+40,30,31,'#e8ce95');text('!',x+29,y+54,22,'#5a4040','center');text(e.head,x+54,y+45,15,'#f4d69d');
-  c.save();c.beginPath();c.rect(x+54,y+56,w-66,53);c.clip();e.body.forEach((t,k)=>text(t,x+54,y+65+k*16,12,'#dcdde5'));c.restore();
-  fill(x+w-157,y+112,146,26,'#71788d');fill(x+w-155,y+114,142,22,'#454b60');text(e.button,x+w-84,y+125,12,'#f4eadb','center');
- }
- function draw(s,fx={active:null,particles:[],elapsed:0},touch=null){
-  c.drawImage(bg,0,0);text('SANDBOX // REGION '+String(s.wave).padStart(2,'0'),12,17,13,'#ddd7e4');text('PRIMS: '+s.junk.length+' / AUTO RETURN OFF',W-12,17,12,'#f2d76c','right');
-  text('PARCEL: NOT FOR SALE',12,36,10,'#b9b7c8');text('OBJECT RETURN TOOL',W-12,36,10,'#a8e8e6','right');
-  for(const j of s.junk)junk(j);
-  for(const b of s.shots){line(b.x-b.vx*.018,b.y-b.vy*.018,b.x,b.y,'#203d48',5);line(b.x-b.vx*.018,b.y-b.vy*.018,b.x,b.y,'#b5fff4',2);circle(b.x,b.y,2,'#f0fff5');}
-  for(const q of s.sparks){c.globalAlpha=Math.min(1,q.life*3);fill(q.x,q.y,3,3,q.color);}c.globalAlpha=1;
-  avatar(s.p,fx.active?.name==='AVATAR BAKE FAIL',s.elapsed);
-  if(s.waveDelay>0){fill(W/2-130,H/2-24,260,48,'#2a283ccf');text('SANDBOX CLEANED (for now)',W/2,H/2,15,'#f9d775','center');}
-  if(touch){c.globalAlpha=.65;circle(touch.x,touch.y,26,'#57617e');circle(touch.x+touch.dx*18,touch.y+touch.dy*18,10,'#eeeadc');c.globalAlpha=1;}
-  for(const p of fx.particles){const age=fx.elapsed-p.born;if(age<0)continue;c.globalAlpha=Math.min(1,(p.life-age)*3)*.88;meme(p,p.x+p.vx*age,p.y+p.vy*age);}c.globalAlpha=1;
-  if(fx.active){const e=fx.active,age=fx.elapsed-e.start;if(e.title){popup(e,0);if(age>1.3)popup(e,1);if(age>2.9&&e.name==='SCRIPT ERROR')popup(e,2);}
-   if(e.name==='AVATAR BAKE FAIL'){const p=s.p;c.globalAlpha=.27;for(let i=0;i<9;i++)circle(p.x+Math.sin(i*1.9+age)*20,p.y+Math.cos(i*1.9+age)*15,9+i%3*4,'#efdae5');c.globalAlpha=1;}
-   fill(W/2-174,5,348,39,'#222333');text('!! '+e.name+' !!',W/2,16,14,'#f5d68f','center');text(e.tag+' · VISUAL ONLY',W/2,32,10,'#f0bac8','center');
-  }
-  text('WASD / ARROWS  •  MOVE',12,H-14,11,'#d0cfdb');text('SPACE / HOLD MOUSE  •  RETURN',W-12,H-14,11,'#d0cfdb','right');
-  if(s.flash>0)fill(0,0,W,H,'rgba(246,78,104,'+Math.min(.33,s.flash)+')');
- }
- return {draw};
-}
-// ==================== BROWSER ADAPTER ====================
-(()=>{
- const $=id=>document.getElementById(id),canvas=$('court'),renderer=createRenderer(canvas),storageKey='elsweyr:return-to-owner:v1';
- const keys=new Set(),pointers=new Map();let stored=true,rows=[],visual=true,sfx=false,audio=null,alias='Guest',aim=null,touch=null;
- try{const d=JSON.parse(localStorage.getItem(storageKey)||'null');rows=topFive(d?.rows);visual=d?.visual!==false;sfx=!!d?.sfx;$('alias').value=d?.alias||'';}catch{stored=false;}
- function save(){try{localStorage.setItem(storageKey,JSON.stringify({rows,visual,sfx,alias:$('alias').value.slice(0,20)}));stored=true;}catch{stored=false;}}
- const chat=t=>{$('message').textContent=t;},clear=()=>{keys.clear();pointers.clear();touch=null;aim=null;};
- function beep(hz,duration=.05,shape='square'){if(!sfx)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain();o.type=shape;o.frequency.value=hz;g.gain.setValueAtTime(.022,audio.currentTime);g.gain.exponentialRampToValueAtTime(.002,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch{}}
- const fx=createFX({enabled:visual,onEvent:(n,t)=>chat('[OBJECT] '+n+' // '+t)});
- const game=createGame({onEvent:(type,value)=>{
-   if(type==='ready'){fx.reset();chat('[OBJECT] Your parcel is 1,873 prims over budget.');}
-   if(type==='wave')chat('[PARCEL] New junk has been rezzed. WAVE '+value+'.');
-   if(type==='start')chat('[SYSTEM] Return-to-owner enabled. Your inventory is not ready.');
-   if(type==='return'){chat('[OBJECT] Object returned to owner’s Lost & Found.');beep(value===1?660:450,.045,'triangle');}
-   if(type==='fire')beep(190,.025,'square');
-   if(type==='hit'){chat('[SYSTEM] You were hit by Object. Health: '+value);beep(85,.11,'sawtooth');}
-   if(type==='over'){clear();chat('[SYSTEM] You have been orbited. Thanks for cleaning up.');beep(75,.22,'triangle');}
-  },onFinish:score=>{rows=topFive(rows,{name:alias,score});save();scores();}}),s=game.s;
- const format=n=>String(n).padStart(5,'0');
- function scores(){const body=$('rows');body.textContent='';if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No sandbox records yet.';tr.appendChild(td);body.appendChild(tr);}for(const [i,r] of rows.entries()){const tr=document.createElement('tr');for(const value of [i+1,r.name,format(r.score)]){const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);}body.appendChild(tr);}$('storage-status').textContent=stored?'Five best results, saved in this browser only.':'Storage unavailable; scores last until this page closes.';}
- function update(){
-  $('score').textContent=format(s.score);$('best').textContent=format(Math.max(s.score,rows[0]?.score||0));$('wave').textContent=String(s.wave).padStart(2,'0');$('health').textContent='♥ '.repeat(s.lives).trim()+' '+ '♡ '.repeat(3-s.lives).trim();
-  $('pause').disabled=!['play','paused'].includes(s.phase);$('pause').textContent=s.phase==='paused'?'RESUME':'PAUSE';$('alias').disabled=['play','paused'].includes(s.phase);$('chaos').textContent='VISUAL CHAOS: '+(visual?'ON':'OFF');$('chaos').setAttribute('aria-pressed',String(visual));$('sound').textContent='SFX: '+(sfx?'ON':'OFF');$('sound').setAttribute('aria-pressed',String(sfx));
-  $('overlay').hidden=s.phase==='play';
-  if(s.phase==='ready'){ $('dialog-title').textContent='PLEASE CLEAN UP.';$('dialog-body').textContent='Return the world’s worst prim junk. Big objects split into smaller objects. Don’t get orbited.';$('start').textContent='[ REZ NOOB ]';}
-  if(s.phase==='paused'){ $('dialog-title').textContent='AFK IN SANDBOX.';$('dialog-body').textContent='Cleanup suspended. Your spam awaits.';$('start').textContent='[ RESUME ]';}
-  if(s.phase==='over'){ $('dialog-title').textContent='YOU HAVE BEEN ORBITED.';$('dialog-body').textContent='Returned '+s.returned+' objects. Score: '+format(s.score)+' // Wave '+s.wave+'.';$('start').textContent='[ REZ ANOTHER NOOB ]';}
- }
- function action(){clear();if(s.phase==='paused')game.pause();else if(s.phase==='ready'||s.phase==='over'){alias=aliasName($('alias').value);save();game.start();}update();canvas.focus({preventScroll:true});}
- $('start').addEventListener('click',action);$('pause').addEventListener('click',()=>{clear();game.pause();update();canvas.focus({preventScroll:true});});$('reset').addEventListener('click',()=>{clear();game.reset();update();canvas.focus({preventScroll:true});});
- $('alias').addEventListener('change',save);$('chaos').addEventListener('click',()=>{visual=fx.setEnabled(!visual);save();update();canvas.focus({preventScroll:true});});$('sound').addEventListener('click',()=>{sfx=!sfx;save();if(sfx)beep(600,.08,'triangle');update();canvas.focus({preventScroll:true});});
- $('scores').addEventListener('click',()=>{if(s.phase==='play'){clear();game.pause();}const d=$('drawer');d.hidden=!d.hidden;$('scores').setAttribute('aria-expanded',String(!d.hidden));scores();update();});
- function interactive(e){return /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target?.tagName||'');}
- const allowed=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'];
- window.addEventListener('keydown',e=>{if(interactive(e))return;if(e.code==='Escape'){e.preventDefault();if(!e.repeat){clear();game.pause();update();}return;}if(!allowed.includes(e.code))return;e.preventDefault();if(e.repeat)return;if(s.phase==='ready'||s.phase==='over'||s.phase==='paused')action();if(s.phase==='play')keys.add(e.code);});
- window.addEventListener('keyup',e=>keys.delete(e.code));
- function pos(e){const r=canvas.getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width*W,0,W),y:clamp((e.clientY-r.top)/r.height*H,0,H)};}
- canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(s.phase!=='play')action();if(s.phase!=='play')return;const p=pos(e),move=e.pointerType==='touch'&&p.x<W/2;pointers.set(e.pointerId,{move,x:p.x,y:p.y,dx:0,dy:0});if(move)touch={x:p.x,y:p.y,dx:0,dy:0};else aim=p;try{canvas.setPointerCapture(e.pointerId);}catch{}});
- canvas.addEventListener('pointermove',e=>{const q=pointers.get(e.pointerId);if(!q)return;const p=pos(e);if(q.move){const dx=p.x-q.x,dy=p.y-q.y,m=Math.max(30,Math.hypot(dx,dy));q.dx=dx/m;q.dy=dy/m;touch={x:q.x,y:q.y,dx:q.dx,dy:q.dy};}else{q.x=p.x;q.y=p.y;aim=p;}});
- function release(e){const q=pointers.get(e.pointerId);if(q?.move)touch=null;pointers.delete(e.pointerId);if(![...pointers.values()].some(q=>!q.move))aim=null;}
- for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,release);
- const pauseOnBlur=()=>{clear();if(s.phase==='play'){game.pause();update();}};window.addEventListener('blur',pauseOnBlur);document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnBlur();});
- function input(){let dx=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0),dy=(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0),manual=false;for(const p of pointers.values()){if(p.move){dx+=p.dx;dy+=p.dy;}else manual=true;}return {dx,dy,fire:manual||keys.has('Space'),aim:manual?aim:null};}
- let previous=null,acc=0,lastUI=0,lastPhase='';function frame(now){if(previous===null)previous=now;const dt=clamp((now-previous)/1000,0,.1);previous=now;acc+=dt;const controls=input();while(acc>=STEP){game.step(STEP,controls);acc-=STEP;}renderer.draw(s,fx.update(s),touch);if(now-lastUI>60||s.phase!==lastPhase){update();lastUI=now;lastPhase=s.phase;}requestAnimationFrame(frame);}
- update();scores();requestAnimationFrame(frame);
-})();
-</script>
-</body>
-</html>
+<script type="module" src="src/app.mjs"></script>
+</body></html>
