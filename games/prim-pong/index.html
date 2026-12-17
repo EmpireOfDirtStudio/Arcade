@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PRIMPONG — An Elsweyr Original by Empire of Dirt.">
+<meta name="author" content="Empire of Dirt">
+<title>PRIMPONG // SANDBOX REJECT</title>
+<link rel="stylesheet" href="./style.css">
+<style>.arcade-return{display:inline-block;margin:0 0 8px;color:#ffe66c;background:#202031;border:1px solid #777b98;padding:8px 12px;font:bold 13px monospace;text-decoration:none}.arcade-return:hover,.arcade-return:focus-visible{background:#ffe66c;color:#13131b;outline:2px solid #fff;outline-offset:2px}</style>
+</head>
+<body>
+<main class="shell">
+<a class="arcade-return" href="../../" aria-label="Back to Elsweyr Arcade game directory">← ARCADE DIRECTORY</a>
+  <div class="topbar"><span>PRIMPONG.EXE — SANDBOX REJECT</span><div class="window-buttons" aria-hidden="true"><span>_</span><span>▣</span><span>×</span></div></div>
+  <header class="header"><div class="brand"><div class="brand-mark" aria-hidden="true">P.</div><div><h1>PRIMPONG</h1><p>THE LEAST USEFUL PRIM IN THE REGION.</p><p class="publisher-credit">An Elsweyr Original by Empire of Dirt</p></div></div><div class="stamp">NOT FOR<br>RESALE<br>v0.6 ALPHA</div></header>
+  <section class="main" aria-label="Arcade game">
+    <div class="scoreboard">
+      <div class="team"><strong id="score-left">00</strong><div><b id="left-name">YOU / P1</b><small>FULL PERM</small></div></div>
+      <div class="versus"><em>VS.</em><span>FIRST TO 7</span></div>
+      <div class="team right"><strong id="score-right">00</strong><div><b id="right-name">AFK BOT</b><small id="right-sub">NO MOD</small></div></div>
+    </div>
+    <div class="match-setup" aria-label="Player names"><label for="p1-alias">P1 ALIAS</label><input id="p1-alias" maxlength="20" placeholder="Guest (practice)" autocomplete="off"><label id="p2-label" for="p2-alias" hidden>P2 ALIAS</label><input id="p2-alias" maxlength="20" placeholder="Guest (practice)" autocomplete="off" hidden><span id="board-name" class="board-name" title="Region and rezzed arcade scope"></span><span id="rank-state" class="rank-state">GUEST · PRACTICE</span></div>
+    <div class="screen">
+      <canvas id="court" width="960" height="430" tabindex="0" aria-label="Prim paddle arena. W and S move player one. Up and down move player two. Mouse or touch controls the paddle."></canvas>
+      <div class="script-floaters" id="script-floaters" aria-label="Simulated viewer script errors" hidden></div>
+      <div class="overlay" id="overlay">
+        <div class="dialog"><div class="dialog-bar"><span>!! REGION RESTART REQUIRED !!</span><span aria-hidden="true">[×]</span></div><div class="dialog-body">
+        <h2 id="dialog-title">REZ THE BALL.</h2><p id="dialog-text">First to 7. Move with W / S, mouse or touch. Enter an alias to rank.</p><button class="start" id="start">[ REZ GAME ]</button></div></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="mode"><label for="mode">OPPONENT:</label><select id="mode"><option value="bot">AFK BOT</option><option value="local">LOCAL P2</option></select></div>
+      <button type="button" class="control" id="chaos" aria-pressed="true">CHAOS: ON</button>
+      <button type="button" class="control" id="test-chaos" title="Trigger the next chaos event immediately" disabled>TEST CHAOS</button>
+      <button type="button" class="control sound" id="sound" aria-pressed="false">SFX: OFF</button>
+      <button type="button" class="control" id="pause">PAUSE</button>
+      <button type="button" class="control" id="reset">RESET</button>
+      <button type="button" class="control" id="scores-open">SCORES</button>
+      <button type="button" class="control" id="instructions-open">HOW TO PLAY</button>
+      <span class="spacer"></span><span class="kbd" id="help">W / S • instant mouse / touch</span>
+    </div>
+    <div class="ticker"><span class="ticker-label">LOCAL CHAT</span><span id="log" role="status" aria-live="polite">[SYSTEM] You are now playing on a questionable parcel.</span></div>
+    <section class="utility" id="utility" hidden aria-label="Game information">
+      <div class="utility-header"><h2 id="utility-title">PERSISTENT SCOREBOARD</h2><button type="button" id="utility-close" class="control">CLOSE</button></div>
+      <div id="scores-panel">
+        <div class="score-filters"><button type="button" id="refresh-scores" class="control">REFRESH MACHINE</button><span id="score-status" role="status">Loading…</span></div>
+        <div id="bridge-actions" hidden><p class="small-note" id="bridge-message">Waiting for the arcade script…</p><button type="button" id="retry-bridge" class="control">RETRY</button> <button type="button" id="cancel-bridge" class="control">RETURN TO GAME</button></div>
+        <div class="table-scroll"><table class="leaderboard"><thead><tr><th>#</th><th>ALIAS</th><th>RESULT</th><th>TIME</th></tr></thead><tbody id="leaderboard-body"></tbody></table></div>
+        <p class="small-note">Top five solo chaos wins, one best result per alias. Fewest points conceded, then fastest match. Aliases and results are player-reported. The arcade saves only five entries; no external database.</p>
+      </div>
+      <div id="instructions-panel" hidden>
+        <div class="instruction-grid"><div><h3>CONTROLS</h3><ul><li><b>Solo:</b> W / S or ↑ / ↓; mouse or touch tracks your paddle.</li><li><b>Local 2P:</b> P1 W / S; P2 ↑ / ↓; drag respective court halves on touch.</li><li><b>Space:</b> start / pause / resume. <b>Esc:</b> pause / resume.</li><li><b>Reset:</b> abandon the current match. <b>SFX:</b> toggle sound.</li></ul></div><div><h3>WIN CONDITION</h3><ul><li>First to seven points wins. Only the outlined main cube scores when copies appear.</li><li>Enter a 1–20 character alias (letters, numbers, space, dot, underscore, hyphen). Win solo chaos without test events to qualify. Use SAVE SCORE after the win. Classic and local 2P remain playable but unranked.</li><li>Leaving the page saves the score. Resuming starts a fresh serve.</li><li>Open Scores to view the machine’s top five. Refresh asks its LSL script for the latest snapshot. One active player per arcade.</li></ul></div><div><h3>REGION CHAOS</h3><ul><li><b>SIM LAG:</b> paddle freezes and rubber-bands.</li><li><b>GRIEFER:</b> meme particles and three decoy cubes.</li><li><b>SCRIPT ERROR:</b> obstructive debug notices. Dismiss with OK or ×.</li><li><b>PHYS GRIEF:</b> controls invert and cube velocity reverses.</li><li><b>MEGAPRIM:</b> temporary oversize paddles.</li></ul></div></div>
+      </div>
+    </section>
+    <footer class="footer"><span>SIM FPS: <strong id="fps">--</strong> • NOT ACTUAL SIM FPS</span><span>NO REFUNDS. NO TRANSFER. NO SHAME.</span></footer>
+  </section>
+</main>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

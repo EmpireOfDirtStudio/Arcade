@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BAN EVADER — An Elsweyr Original by Empire of Dirt. Fly through an imaginary broken grid.">
+<title>BAN EVADER // GRIDWIDE DISCONNECT // 2007 EDITION</title>
+<style>
+:root{color-scheme:dark;--ink:#06070d;--paper:#e9ebff;--panel:#111321;--line:#3b3e5c;--cyan:#69e4f0;--amber:#fdc942;--hot:#fa486b;--dim:#a2aac4;font-family:Consolas, "Courier New", monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 8%,#252644 0,#0c0d1b 49%,#05060b 100%);color:var(--paper);min-height:100vh;display:grid;place-items:center;padding:18px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}button:disabled{opacity:.48;cursor:default}.cabinet{width:min(1040px,100%);background:#141522;border:2px solid #777a98;box-shadow:0 20px 70px #000b,5px 5px 0 #030409,inset 0 0 0 2px #232640;padding:7px}.window{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#333847,#5d6274);padding:5px 9px;font-size:12px;color:#edf2ff;letter-spacing:1px;border-bottom:2px solid #777a98}.window-controls{display:flex;gap:3px;align-items:center}.window-controls span{border:1px solid #acafc9;width:15px;height:15px;background:#303556;text-align:center;line-height:11px;color:#dde1f7}
+.header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #484b69;padding:17px 14px 12px}.brand{display:flex;align-items:center;gap:13px}.mark{width:54px;height:54px;background:#11121c;border:2px solid var(--amber);display:grid;place-items:center;transform:rotate(-4deg);box-shadow:4px 4px 0 #080913;color:var(--amber);font-size:26px;font-weight:900;letter-spacing:-4px}.header h1{font-size:clamp(29px,6vw,55px);margin:0;font-weight:900;line-height:.89;letter-spacing:-.085em;color:#eeeef1;text-shadow:2px 2px 0 #f24476,4px 4px 0 #1d2940}.sub{font-size:11px;color:#9cb9d6;letter-spacing:1px;margin:8px 0 0}.credit{font-size:11px;color:#dad4fc;margin:4px 0 0}.display-chip{border:1px solid #5b5677;background:#1c1a2d;padding:8px 10px;text-align:center;font-size:11px;line-height:1.3;color:var(--amber);min-width:112px;transform:rotate(2deg)}.stats{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.4fr;gap:5px;padding:8px 0}.stat{background:#0c0f1c;border:1px solid #3a405b;min-width:0;padding:8px 11px}.stat small{display:block;font-size:10px;color:var(--dim);letter-spacing:.07em;white-space:nowrap}.stat strong{font-size:clamp(15px,3.4vw,28px);font-weight:900;letter-spacing:-.05em;white-space:nowrap;color:var(--cyan)}.stat:last-child strong{font-size:clamp(12px,2.2vw,18px);color:var(--amber);line-height:1.8}
+.screen{position:relative;isolation:isolate;border:2px solid #737e99;background:#070a12;overflow:hidden;box-shadow:inset 0 0 15px #000}.screen canvas{image-rendering:auto;display:block;width:100%;height:auto;aspect-ratio:2/1;touch-action:none;outline-offset:-3px}.crt{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px);pointer-events:none;z-index:1;opacity:.52}.overlay{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;background:#0507153b}.overlay[hidden]{display:none}.dialog{pointer-events:auto;width:min(450px,86%);border:2px solid #9495b7;background:#121525;box-shadow:8px 8px 0 #0009;transform:translateY(-3%)}.dialog-title{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#313968,#4a4565);padding:6px 10px;color:#eee;font-size:12px;border-bottom:1px solid #929bc1}.dialog-title span:last-child{border:1px solid #abaad0;padding:0 4px;background:#35334d}.dialog-body{text-align:center;padding:17px 19px 20px}.dialog h2{font-size:clamp(20px,3.8vw,36px);line-height:1.02;margin:4px 0 11px;letter-spacing:-.054em;color:var(--amber);text-shadow:2px 2px 0 #3c2534}.dialog p{font:clamp(12px,1.8vw,15px)/1.45 Consolas,monospace;color:#d7dcf0;margin:9px 0 16px}.launch{background:var(--cyan);border:2px solid #cfebf9;box-shadow:4px 4px 0 #080912;color:#0a1824;padding:10px 22px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.launch:hover{background:#acf5fc}.launch:active{box-shadow:none;transform:translate(3px,3px)}.notice{position:absolute;top:11px;right:13px;z-index:1;padding:8px 10px;border:1px solid #a56371;background:#481827dc;color:#ffd3d6;font-size:11px;box-shadow:3px 3px 0 #160b15;pointer-events:none;max-width:55%;white-space:normal}.notice[hidden]{display:none}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}.control{background:linear-gradient(#35384e,#242638);color:#dfe3f7;border:1px solid #777b97;padding:8px 11px;font-size:12px;font-weight:700;box-shadow:2px 2px 0 #080a10}.control:hover{background:#43476b}.control:active{transform:translate(1px,1px);box-shadow:none}.controls label{font-size:11px;color:var(--dim);margin-left:auto}.controls input{width:138px;min-width:85px;background:#070a15;color:var(--paper);border:1px solid #636b88;padding:7px 8px;font-size:12px}.instructions{color:#b6c2dc;font-size:12px;margin:11px 1px 4px;line-height:1.45}.statusline{display:flex;align-items:center;gap:8px;background:#090b15;border:1px solid #40445d;margin-top:8px;padding:8px 10px;min-height:32px;color:#a9bedc;font-size:12px}.statusline strong{color:#e4c961;flex-shrink:0}.statusline span{overflow-wrap:anywhere}.drawer{border:1px solid #505773;background:#0c0f1c;margin-top:8px;padding:12px}.drawer[hidden]{display:none}.drawer h2{font-size:16px;margin:0 0 9px;color:var(--cyan)}.drawer p{font-size:12px;color:var(--dim);line-height:1.5;margin:7px 0}.drawer table{width:100%;border-collapse:collapse;font-size:13px}.drawer th{text-align:left;color:var(--dim);background:#262b40;padding:6px 8px}.drawer td{padding:6px 8px;border-bottom:1px solid #34384c;color:#e2e9f5;overflow-wrap:anywhere}.drawer td:last-child,.drawer th:last-child{text-align:right}.footer{display:flex;justify-content:space-between;color:#7e88a6;font-size:10px;letter-spacing:.06em;margin:12px 2px 3px;gap:9px;flex-wrap:wrap}
+@media(max-width:600px){body{padding:7px;align-content:start}.header{padding:12px 6px;gap:6px}.mark{width:38px;height:38px;font-size:21px}.brand{gap:8px}.display-chip{min-width:0;padding:6px 5px;font-size:9px}.sub,.credit{font-size:9px}.stat{padding:7px 5px}.stat small{font-size:9px}.dialog-body{padding:10px 12px 12px}.dialog h2{margin:0 0 6px}.dialog p{margin:6px 0 10px}.launch{padding:7px 12px;font-size:12px}.control{padding:7px 9px;font-size:11px}.controls label{margin-left:0}.controls input{flex:1}.notice{font-size:9px;top:5px;right:6px;padding:4px 6px}.footer{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.crt{opacity:.18}}
+
+.avatar-setting{display:flex;align-items:center;gap:5px;color:var(--dim);font-size:11px}.controls .avatar-setting label{margin:0}.avatar-setting select{max-width:180px;background:#101322;color:#e9ebff;border:1px solid #777b97;padding:7px 6px;font-size:12px}.avatar-setting select:disabled{opacity:.68}
+</style>
+<style>.arcade-return{display:inline-block;margin:0 0 8px;color:#ffe66c;background:#202031;border:1px solid #777b98;padding:8px 12px;font:bold 13px monospace;text-decoration:none}.arcade-return:hover,.arcade-return:focus-visible{background:#ffe66c;color:#13131b;outline:2px solid #fff;outline-offset:2px}</style>
+</head>
+<body>
+<main class="cabinet" aria-label="BAN EVADER arcade game">
+<a class="arcade-return" href="../../" aria-label="Back to Elsweyr Arcade game directory">← ARCADE DIRECTORY</a>
+<div class="window"><span>BANEVADE.EXE // [UNVERIFIED SIMULATOR]</span><div class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div></div>
+<header class="header"><div class="brand"><div class="mark" aria-hidden="true">B/</div><div><h1>BAN EVADER</h1><p class="sub">GRIDWIDE DISCONNECT // 2007 EDITION</p><p class="credit">An Elsweyr Original by Empire of Dirt</p></div></div><div class="display-chip">ACCOUNT STATUS<br>PLS UNBAN ME xD<br>v0.10 ALPHA</div></header>
+<div class="stats" aria-label="Flight statistics"><div class="stat"><small>DISTANCE</small><strong id="dist">00000m</strong></div><div class="stat"><small>PERSONAL BEST</small><strong id="best">00000m</strong></div><div class="stat"><small>BANLINES</small><strong id="gates">00</strong></div><div class="stat"><small>GRID STATUS</small><strong id="state">OFFLINE</strong></div></div>
+<div class="screen">
+<canvas id="court" width="960" height="480" tabindex="0" aria-label="Fly through yellow banlines and avoid orange-outlined physical prims that can knock you upward or downward. Avoid red-outlined Dimdum Labs staff; contact ends the run. Popups and particles remain visual distractions. Hold Space, W, Up arrow, mouse or touch to climb. Release to descend."></canvas>
+<div class="crt" aria-hidden="true"></div><div id="notice" class="notice" hidden></div>
+<div id="overlay" class="overlay"><div class="dialog"><div class="dialog-title"><span>Connection Manager // BAN EVADER</span><span>×</span></div><div class="dialog-body"><h2 id="dialogTitle">YOU HAVE BEEN ORBITED.</h2><p id="dialogText">Hold to climb. Release to fall.<br>Fly through the gaps in the banlines. How far can you make it?</p><button type="button" id="start" class="launch">[ REZ URSELF ]</button></div></div></div>
+</div>
+<div class="controls"><button id="pause" class="control" disabled>PAUSE</button><button id="reset" class="control">RESET</button><button id="sound" class="control" aria-pressed="false">SFX: OFF</button><button id="chaos" class="control" aria-pressed="true">VISUAL CHAOS: ON</button><button id="scores" class="control" aria-expanded="false">TOP FIVE</button><div class="avatar-setting"><label for="avatar">AVATAR</label><select id="avatar" title="Starter avatar appearance" aria-label="Starter avatar appearance"><option value="male">TEST MALE</option><option value="female">TEST FEMALE</option></select></div><label for="alias">PILOT ALIAS</label><input id="alias" placeholder="Guest" maxlength="20" autocomplete="off" spellcheck="false"></div>
+<p class="instructions"><b>HOLD</b> Space / W / ↑ / mouse / touch to climb &nbsp;·&nbsp; <b>RELEASE</b> to descend &nbsp;·&nbsp; Esc to pause. <b>AVATAR:</b> switch between Test Male and Test Female before flying or while paused. <b>PHYS GRIEF:</b> orange prims shove you. Counter with lift or gravity. <b>STAFF:</b> red Dimdum Labs employees ban on contact. <b>VISUAL CHAOS</b> toggles increasingly long and overlapping cosmetic events; physical collisions remain active.</p>
+<div class="statusline"><strong>LOCAL CHAT</strong><span id="message" role="status">[SYSTEM] Your avatar has been reported for being an avatar.</span></div>
+<section id="drawer" class="drawer" hidden><h2>LOCAL TOP FIVE</h2><table><thead><tr><th>RANK</th><th>PILOT</th><th>DISTANCE</th></tr></thead><tbody id="rows"></tbody></table><p id="storageStatus">Five best pilot results, stored in this browser only.</p></section>
+<footer class="footer"><span>SIMULATED GRID · FICTIONAL ARCADE</span><span>NO MOD / NO TRANS / NO SHAME</span></footer>
+</main>
+<script>
+'use strict';
+// ===== Fixed-step game model. No DOM, storage, or network dependencies. =====
+const W=960,H=480,MIN_Y=58,MAX_Y=426,PX=178,R=13,STEP=1/120;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const format=n=>String(Math.floor(n)).padStart(5,'0')+'m';
+function cleanAlias(s){return String(s||'').trim().replace(/\s+/g,' ').slice(0,20)||'Guest';}
+function topFive(rows,candidate){
+ const valid=r=>r&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=20&&Number.isInteger(r.distance)&&r.distance>0&&r.distance<=99999999;
+ const stored=Array.isArray(rows)?rows.filter(valid):[];
+ const map=new Map();for(const r of stored.concat(valid(candidate)?[candidate]:[])){const k=r.name.toLowerCase();const old=map.get(k);if(!old||r.distance>old.distance)map.set(k,{name:r.name,distance:r.distance});}
+ return [...map.values()].sort((a,b)=>b.distance-a.distance).slice(0,5);
+}
+// ===== Physical grief: bounded, deterministic-step nonlethal contact impulses. =====
+// Separate from the visual scheduler. Pop-ups do not change flight physics.
+const PHYS_MAX_OBJECTS=4,PHYS_IMPULSE=175,PHYS_FORCE=430,PHYS_NUDGE=28;
+function newPhysicalState(){return {active:false,next:9.5,spawnUntil:0,nextSpawn:0,objects:[],force:0,cooldown:0,hitTime:0,dir:0,hits:0};}
+function stepPhysical(s,dt,random,onEvent){
+ const p=s.phys,e=s.elapsed;
+ p.cooldown=Math.max(0,p.cooldown-dt);p.hitTime=Math.max(0,p.hitTime-dt);
+ // Decaying shove is weaker than either normal flight acceleration.
+ p.force*=Math.max(0,1-dt*3.65);if(Math.abs(p.force)<.5)p.force=0;
+ if(!p.active&&!s.staff?.active&&e>=p.next){
+  p.active=true;p.spawnUntil=e+4.65;p.nextSpawn=e;
+  onEvent('physStart');
+ }
+ if(p.active&&e<p.spawnUntil&&e>=p.nextSpawn){
+  p.nextSpawn+=1.55;
+  if(p.objects.length<PHYS_MAX_OBJECTS){
+   const sign=random()<.5?-1:1,r=22+Math.floor(random()*8),approach=sign*(20+random()*14);
+   // Spawn ahead, on a fixed visible trajectory, never homing on the avatar.
+   const y=clamp(s.y+approach,MIN_Y+r+9,MAX_Y-r-9);
+   p.objects.push({x:W-36,y,r,vy:0,angle:random()*Math.PI,spin:(random()<.5?-1:1)*1.9,hit:false,kind:Math.floor(random()*3)});
+  }
+ }
+ for(const o of p.objects){
+  o.x-=(s.speed+112)*dt;o.y+=o.vy*dt;o.angle+=o.spin*dt;
+  if(!o.hit&&(o.x-PX)**2+(o.y-s.y)**2<(o.r+R)**2){
+   o.hit=true;const dir=s.y>=o.y?1:-1;
+   o.vy=-dir*155; // deflect away; one shove maximum per object
+   if(p.cooldown<=0){
+    p.dir=dir;p.force=dir*PHYS_FORCE;p.cooldown=.78;p.hitTime=1.15;p.hits++;
+    // Visible immediate offset, even if velocity was already capped in this direction.
+    s.y+=dir*PHYS_NUDGE;
+    s.vy=clamp(s.vy+dir*PHYS_IMPULSE,-245,260);
+    s.alert=dir>0?'PUSHED DOWN // HOLD TO CLIMB':'PUSHED UP // RELEASE TO FALL';s.alertTime=.9;
+    onEvent('physHit',dir);
+   }
+  }
+ }
+ p.objects=p.objects.filter(o=>o.x>-70&&o.y>MIN_Y-70&&o.y<MAX_Y+70);
+ if(p.active&&e>=p.spawnUntil&&!p.objects.length&&p.hitTime<=0&&Math.abs(p.force)<1){
+  p.active=false;p.next=e+10.8;onEvent('physEnd');
+ }
+ return p.force;
+}
+
+// ===== Fictional moderator patrol: contact causes a ban, not a push. =====
+const STAFF_MAX=2,STAFF_RADIUS=21;
+function newStaffState(){return {active:false,next:18.5,spawnUntil:0,nextSpawn:0,objects:[],contacts:0};}
+function stepStaff(s,dt,random,onEvent,onBan){
+ const q=s.staff,e=s.elapsed;
+ // Real hazards take turns so the warning/approach path is always readable.
+ if(!q.active&&!s.phys.active&&e>=q.next){
+  q.active=true;q.spawnUntil=e+3.7;q.nextSpawn=e;
+  onEvent('staffStart');
+ }
+ if(q.active&&e<q.spawnUntil&&e>=q.nextSpawn){
+  q.nextSpawn+=1.95;
+  if(q.objects.length<STAFF_MAX){
+   const side=random()<.5?-1:1,offset=side*(22+random()*55),r=STAFF_RADIUS;
+   q.objects.push({x:W-42,y:clamp(s.y+offset,MIN_Y+r+12,MAX_Y-r-12),r,look:Math.floor(random()*3)});
+  }
+ }
+ for(const o of q.objects){
+  o.x-=(s.speed+84)*dt;
+  if((o.x-PX)**2+(o.y-s.y)**2<(o.r+R)**2){
+   q.contacts++;onEvent('staffContact');onBan('BANNED BY DIMDUM LABS');return;
+  }
+ }
+ q.objects=q.objects.filter(o=>o.x>-65);
+ if(q.active&&e>=q.spawnUntil&&!q.objects.length){q.active=false;q.next=e+18;onEvent('staffEnd');}
+}
+
+function createGame({random=Math.random,physRandom=Math.random,staffRandom=Math.random,onEvent=()=>{},onFinish=()=>{}}={}){
+ const s={phase:'ready',y:240,vy:0,distance:0,gates:0,elapsed:0,clock:0,speed:222,scroll:0,obstacles:[],cause:'',flash:0,sector:0,alert:'',alertTime:0,launchTime:0,lastCenter:240,spawnId:0,phys:newPhysicalState(),staff:newStaffState()};
+ const makeObstacle=x=>{const level=clamp(s.distance/1300,0,1),gap=lerp(218,149,level),half=gap/2;
+  const center=clamp(s.lastCenter+(random()-.5)*150,MIN_Y+half+14,MAX_Y-half-14);s.lastCenter=center;
+  return {id:s.spawnId++,x,width:56,center,gap,passed:false};
+ };
+ function reset(){
+  Object.assign(s,{phase:'ready',y:240,vy:0,distance:0,gates:0,elapsed:0,clock:0,speed:222,scroll:0,obstacles:[],cause:'',flash:0,sector:0,alert:'',alertTime:0,launchTime:.72,lastCenter:240,spawnId:0,phys:newPhysicalState(),staff:newStaffState()});
+  s.obstacles.push(makeObstacle(790));for(let i=0;i<2;i++)s.obstacles.push(makeObstacle(s.obstacles.at(-1).x+358));onEvent('ready');
+ }
+ function start(){if(s.phase==='over')reset();if(s.phase!=='ready')return false;s.phase='play';s.launchTime=.72;onEvent('start');return true;}
+ function pause(){if(s.phase==='play'){s.phase='paused';onEvent('pause');return true;}if(s.phase==='paused'){s.phase='play';onEvent('resume');return true;}return false;}
+ function fail(cause){if(s.phase!=='play')return;s.phase='over';s.cause=cause;s.flash=.32;onEvent('over',cause);onFinish(Math.floor(s.distance));}
+ function collision(o){const nearX=clamp(PX,o.x,o.x+o.width),dx=PX-nearX;if(Math.abs(dx)>R)return false;const rad=Math.sqrt(Math.max(0,R*R-dx*dx));return s.y-rad<o.center-o.gap/2||s.y+rad>o.center+o.gap/2;}
+ function step(dt,held){
+  s.clock+=dt;s.flash=Math.max(0,s.flash-dt);
+  if(s.phase!=='play')return;
+  s.elapsed+=dt;s.alertTime=Math.max(0,s.alertTime-dt);
+  // A short initial grace period, then continuous lift and gravity.
+  if(held)s.launchTime=0;const grace=s.launchTime>0;s.launchTime=Math.max(0,s.launchTime-dt);
+  const force=stepPhysical(s,dt,physRandom,onEvent);
+  const accel=held?-820:800;
+  s.vy=clamp(s.vy+((grace&&!held?80:accel)+force)*dt,-245,260);
+  s.y+=s.vy*dt;
+  stepStaff(s,dt,staffRandom,onEvent,fail);if(s.phase!=='play')return;
+  s.speed=222+Math.min(190,s.distance*.11);
+  s.scroll+=s.speed*dt;s.distance+=s.speed*dt/8;
+  const sector=Math.floor(s.distance/260);
+  if(sector>s.sector){s.sector=sector;s.alert='SIM CROSSING // REGION HANDOFF';s.alertTime=2.4;onEvent('cross');}
+  if(s.y-R<MIN_Y||s.y+R>MAX_Y){fail('OUT OF BOUNDS');return;}
+  for(const o of s.obstacles){
+   o.x-=s.speed*dt;
+   if(collision(o)){fail('BANLINE COLLISION');return;}
+   if(!o.passed&&o.x+o.width<PX-R){o.passed=true;s.gates++;s.alert='PARCEL CLEARED +1';s.alertTime=.85;onEvent('pass');}
+  }
+  s.obstacles=s.obstacles.filter(o=>o.x+o.width>-36);
+  while(s.obstacles.at(-1).x<W+100){const spacing=clamp(358+s.speed*.24-222*.24,358,408);s.obstacles.push(makeObstacle(s.obstacles.at(-1).x+spacing));}
+ }
+ reset();return {s,reset,start,pause,step,fail,collision};
+}
+// ===== Cosmetic grief layer. It observes elapsed time but never mutates flight state. =====
+const VISUAL_EVENTS=[
+ {name:'PARTICLE GRIEF',tag:'ATTACHMENT SPAM',duration:5.8},
+ {name:'TELEPORT FAILED',tag:'DESTINATION COULD NOT BE REACHED',duration:4.6},
+ {name:'SCRIPT ERROR',tag:'STACK-HEAP COLLISION',duration:4.8},
+ {name:'ATTACHMENT FAIL',tag:'WRONG ATTACHMENT POINT',duration:4.4},
+ {name:'INVENTORY FETCH',tag:'INVENTORY STILL LOADING',duration:4.7},
+ {name:'PERMISSION REQUEST',tag:'FREE DANCE HUD WANTS EVERYTHING',duration:4.5},
+ {name:'SIM LAG',tag:'TIME DILATION 0.01',duration:4.1},
+ {name:'GROUP IM FLOOD',tag:'L$0 FREEBIES FOR EVERYONE',duration:4.7},
+ {name:'GREY GOO',tag:'PHYSICAL OBJECTS (NOT REALLY)',duration:5.6},
+ {name:'TEXTURE FAIL',tag:'MISSING IMAGE',duration:5.5},
+ {name:'PARCEL RESTRICTIONS',tag:'YOU CANNOT REZ THAT HERE',duration:4.5},
+];
+function createVisualChaos({enabled=true,onNotice=()=>{}}={}){
+ let events=[],index=0,next=2.8,overlapAt=Infinity,cluster=0,lastElapsed=0,phase='ready',seed=0x5a17b00b,particles=[];
+ const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296;};
+ const randRange=(a,b)=>a+rand()*(b-a);
+ const clear=()=>{events=[];particles=[];overlapAt=Infinity;};
+ function reset(){clear();index=0;cluster=0;next=2.8;lastElapsed=0;phase='ready';seed=0x5a17b00b;}
+ const notices={
+  'TELEPORT FAILED':[
+   {title:'Teleport failed',head:'Unable to complete teleport.',body:['The destination region may be offline.','Your travel request timed out.','Please try again in 17 years.'],button:'OK'},
+   {title:'Teleport request',head:'A region is not responding.',body:['Contacting simulator…','Resolving destination…','You are still exactly where you were.'],button:'Cancel'},
+  ],
+  'INVENTORY FETCH':[
+   {title:'Inventory — Fetching…',head:'Inventory is still loading.',body:['Fetched 3 of 34,927 items','Lost And Found: (loading…)','My favorite outfit: (missing)'],button:'Wait'},
+   {title:'Inventory Warning',head:'Unable to create requested item.',body:['Object could not be located.','It was literally just in your inventory.','Try again later. Probably.'],button:'OK'},
+  ],
+  'PERMISSION REQUEST':[
+   {title:'Script Permissions',head:'Object: FREE DANCE HUD v9',body:['Requesting permission to animate you.','Requesting permission to attach.','u want a free dance, dont u? xD'],button:'Allow / Deny'},
+   {title:'Script Permissions',head:'Object: (no name)',body:['Requesting permission to take controls.','It came from a freebie box in 2007.','Definitely trust this object.'],button:'Absolutely NOT'},
+   {title:'Group Invitation',head:'Membership offer',body:['xXx DANCE ANGELS xXx','L$0 to join, L$500 to leave (jk)','Plz accept!!!!'],button:'Ignore'},
+  ],
+  'PARCEL RESTRICTIONS':[
+   {title:'Land Restrictions',head:'You cannot rez objects here.',body:['The parcel is full.','Building is disabled on this land.','Your lovely plywood cube is unwanted.'],button:'OK'},
+   {title:'Parcel Warning',head:'You are on restricted land.',body:['No entry. No scripts. No build.','Your object has been returned.','Your dignity could not be returned.'],button:'OK'},
+  ],
+  'ATTACHMENT FAIL':[
+   {title:'Attachment Warning',head:'Attachment location could not load.',body:['Your shoe has attached to your HEAD.','Your hair has attached to your HAND.','At least your AO thinks you are fine.'],button:'OK'},
+  ],
+  'SCRIPT ERROR':[
+   {title:'Script Warning / Error',head:'Run-time error',body:['Object: FREEBIE MEGA HUD v4.2','Script: actual_final_FINAL2','Stack-Heap Collision'],button:'OK (whatever)'},
+   {title:'Script Warning / Error',head:'Math Error',body:['Object: free flight attachment','Script: dont_touch.lsl','Attempt to divide by zero'],button:'OK'},
+   {title:'Script Warning / Error',head:'Permissions error',body:['Object: untitled prim','Script: totally safe','Script trying to trigger animations'],button:'OK'},
+  ],
+  'GROUP IM FLOOD':[
+   {title:'Group Notice — FREEBIES_4_EVAR',head:'FREE L$0 GIFT!!!',body:['xXx 100% REAL FREEBIE xXx','Pls invite all ur friends!!','rawr xD'],button:'Whatever'},
+   {title:'Instant Message — Object',head:'Autoreply enabled',body:['hi!!!! wanna join our group?','we have free gestures :3','(sent to everybody in region)'],button:'Ignore'},
+   {title:'Group Invitation',head:'<3 VIP NOOB LOUNGE <3',body:['Join the hottest club on the grid','DJ AWOL is now playing','Membership: L$0'],button:'Decline'},
+  ],
+ };
+ function setEnabled(value){enabled=!!value;clear();next=lastElapsed+2.8;return enabled;}
+ function begin(elapsed,distance){
+  const e=VISUAL_EVENTS[index++%VISUAL_EVENTS.length],slot=events.length;
+  const scale=1+.55*clamp(distance/1800,0,1);
+  const event={...e,start:elapsed,duration:e.duration*scale,lastParticle:elapsed-.16,lastTrail:-99,windows:[],trail:[]};
+  if(notices[e.name])event.windows=notices[e.name].map((entry,i)=>({...entry,at:i*.76,x:clamp([322,260,454][i]-(slot?160:0),34,W-[448,432,421][i]-18),y:[75,154,232][i]+(slot?20:0),w:[448,432,421][i]}));
+  events.push(event);onNotice(e.name,e.tag);
+ }
+ function concealed(elapsed){return {enabled,active:null,activeEvents:[],windows:[],particles:[],trail:[],elapsed};}
+ function update(s){
+  if(s.phase==='ready'){if(phase!=='ready'||s.elapsed<lastElapsed)reset();phase=s.phase;return view(s.elapsed);}
+  if(s.phase==='paused'){phase=s.phase;return (s.phys?.active||s.staff?.active)?concealed(s.elapsed):view(s.elapsed);}
+  if(s.phase==='over'){if(phase!=='over')clear();phase=s.phase;return view(s.elapsed);}
+  if(s.elapsed<lastElapsed)reset();
+  phase=s.phase;const e=s.elapsed,delta=Math.max(0,e-lastElapsed),distance=s.distance||0;lastElapsed=e;
+  if(!enabled)return view(e);
+  // Temporarily hide and suspend cosmetic chaos during a real physical-grief event.
+  // Its clocks resume afterwards; no visual event is silently skipped.
+  if(s.phys?.active||s.staff?.active){
+   next+=delta;overlapAt+=delta;
+   for(const a of events){a.start+=delta;a.lastParticle+=delta;a.lastTrail+=delta;for(const p of a.trail)p.born+=delta;}
+   for(const p of particles)p.born+=delta;
+   return concealed(e);
+  }
+  particles=particles.filter(p=>e-p.born<p.life);
+  const wasActive=events.length;
+  events=events.filter(a=>e-a.start<a.duration);
+  if(wasActive&&!events.length){next=e+2.2;overlapAt=Infinity;}
+  if(!events.length&&e>=next){
+   cluster++;
+   begin(e,distance);
+   // One event at first, occasional double grief at 800m, frequent double grief at 1600m.
+   overlapAt=distance>=1600||(distance>=800&&cluster%2===0)?e+1.8:Infinity;
+  }
+  if(events.length===1&&e>=overlapAt){
+   begin(e,distance);overlapAt=Infinity;
+  }
+  for(const a of events){
+   if(['PARTICLE GRIEF','GREY GOO','TEXTURE FAIL'].includes(a.name)){
+    while(e-a.lastParticle>=.16&&particles.length<56){
+     a.lastParticle+=.16;
+     const kind=a.name==='GREY GOO'?'cube':a.name==='TEXTURE FAIL'?'missing':'sticker';
+     // Big authentic billboard-style particle textures, across the ENTIRE air corridor.
+     // Some land near the current flight path, but never track the player afterwards.
+     const near=rand()<.15,x=near?randRange(PX+15,PX+240):randRange(18,W+90),y=near?clamp(s.y+randRange(-115,115),MIN_Y+6,MAX_Y-6):randRange(MIN_Y+4,MAX_Y-4);
+     particles.push({kind,style:Math.floor(rand()*6),x,y,vx:-randRange(14,43),vy:randRange(-14,14),born:a.lastParticle,life:randRange(4.4,6.8),size:randRange(kind==='cube'?72:58,kind==='cube'?130:110),angle:randRange(-.44,.44)});
+    }
+    // Hard global memory cap even with a stacked particle event.
+    if(particles.length>=56)a.lastParticle=e;
+   }
+   if(a.name==='SIM LAG'&&e-a.lastTrail>.10){a.lastTrail=e;a.trail.push({y:s.y,vy:s.vy,born:e});if(a.trail.length>7)a.trail.shift();}
+  }
+  return view(e);
+ }
+ function view(elapsed){
+  const windows=events.flatMap(a=>a.windows.filter(w=>elapsed-a.start>=w.at)).slice(-4),trail=events.find(a=>a.name==='SIM LAG')?.trail||[];
+  return {enabled,active:events[0]||null,activeEvents:events,windows,particles,trail,elapsed};
+ }
+ return {reset,update,setEnabled,view};
+}
+
+// ===== Original procedural arcade artwork. =====
+function renderer(canvas){
+ const c=canvas.getContext('2d',{alpha:false}),particles=[];let lastPhase='ready',oldTime=0;
+ function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h));}
+ function text(t,x,y,color='#b6cde6',size=12,align='left'){c.font='bold '+size+'px monospace';c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y);c.textAlign='left';}
+ function line(x,y,x2,y2,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();}
+ function background(s){
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7aafe5');g.addColorStop(.58,'#bdd8e2');g.addColorStop(1,'#b8bb8c');c.fillStyle=g;c.fillRect(0,0,W,H);
+  // Badly tiled sky and lumpy mainland terrain, like a default midday windlight.
+  for(let i=0;i<5;i++){const x=((i*243-s.scroll*.045)%1220+1220)%1220-120,y=83+i%3*21;rect(x,y,113,13,'#f0f1e39c');rect(x+15,y-8,80,12,'#e9efe8b5');}
+  c.fillStyle='#82975e';c.beginPath();c.moveTo(0,350);for(let x=0;x<=W;x+=56)c.lineTo(x,263+Math.sin((x+s.scroll*.09)*.013)*46+Math.sin((x+s.scroll*.09)*.027)*24);c.lineTo(W,414);c.lineTo(0,414);c.fill();
+  c.fillStyle='#8f8a51';c.beginPath();c.moveTo(0,395);for(let x=0;x<=W;x+=48)c.lineTo(x,324+Math.sin((x+s.scroll*.18)*.019)*29+Math.sin((x+s.scroll*.18)*.032)*20);c.lineTo(W,445);c.lineTo(0,445);c.fill();
+  rect(0,364,W,63,'#4a939b');for(let i=0;i<10;i++){const y=366+i*6;line(0,y,W,y,i%2?'#80afba':'#46898e');}
+  // Floating objects: an unpaid skybox, accidental plywood cube, billboard and random platform.
+  const far=s.scroll*.17%680;
+  for(let i=-1;i<3;i++){
+   const x=i*680-far;
+   rect(x+24,130,117,10,'#717079');rect(x+35,104,92,26,'#d7d0bc');rect(x+42,111,80,9,'#9e9993');
+   text('SKYBOX 3500m',x+82,91,'#554f57',10,'center');
+   plywood(x+310,173,34,8);text('Object',x+327,145,'#53634d',10,'center');
+   rect(x+503,113,58,27,'#d7d8c6');rect(x+509,119,47,15,'#aeaaa2');rect(x+520,143,24,6,'#89877b');
+  }
+  // Clashing parcels, garish storefronts, cookie-cutter builds and untextured prims.
+  const offset=s.scroll*.35%228,base=385;
+  for(let i=-1;i<6;i++){
+   const x=i*228-offset,idx=i+Math.floor(s.scroll*.35/228),kind=((idx%8)+8)%8;
+   rect(x-5,base+4,218,13,['#788c43','#b6a276','#5b924c','#a59364'][((idx%4)+4)%4]);rect(x+2,base+11,211,4,'#a9a15b');
+   // Property line with a badly textured tiny road.
+   rect(x+198,base-1,13,22,'#727071');rect(x+204,base+1,1,20,'#f2dc96');
+   if(kind===0){
+    // Default plywood megaprim warehouse with abandoned freebies and no roof.
+    plywood(x+15,base-99,68,14);plywood(x+88,base-57,52,10);plywood(x+145,base-35,30,7);
+    rect(x+16,base-24,148,22,'#ad9b7f');text('FREE CRAP',x+90,base-13,'#803c50',13,'center');text('Object',x+52,base-119,'#564943',11,'center');
+   }else if(kind===1){
+    // Cheap club with deliberately incompatible neon and stretched checker tiles.
+    rect(x+9,base-75,179,75,'#834b94');rect(x+15,base-69,165,12,'#ef31d5');
+    for(let j=0;j<8;j++)for(let k=0;k<3;k++)rect(x+16+j*20,base-53+k*15,20,15,(j+k)%2?'#39314b':'#c19fce');
+    rect(x+86,base-42,26,42,'#3b223e');rect(x+16,base-119,166,35,'#db2296');rect(x+20,base-115,158,27,'#5f3469');
+    text('~~ CLUB xXx ~~',x+99,base-106,'#ffb4e7',13,'center');text('DJ AFK | TIP PLZ',x+99,base-93,'#afff98',10,'center');
+   }else if(kind===2){
+    // Windmill of giant rotating classifieds.
+    rect(x+20,base-31,150,31,'#8da951');rect(x+92,base-172,5,143,'#999078');
+    const w=95+48*Math.cos(s.scroll*.013+idx);rect(x+94-w/2,base-177,w,45,'#e6d438');rect(x+97-w/2,base-174,w-6,39,'#f1ef92');
+    c.save();c.beginPath();c.rect(x+94-w/2,base-177,w,45);c.clip();text('LAND 4 SALE',x+94,base-165,'#b03b42',14,'center');text('L$999999',x+94,base-150,'#327f4f',12,'center');c.restore();
+    rect(x+11,base-25,53,20,'#c8d16b');text('16m²',x+38,base-15,'#6a713d',10,'center');rect(x+132,base-50,36,50,'#795a7c');
+   }else if(kind===3){
+    rect(x+9,base-81,169,81,'#dcc286');rect(x+9,base-85,169,15,'#a6af39');
+    for(let j=0;j<5;j++){rect(x+16+j*32,base-58,27,30,'#427a96');rect(x+18+j*32,base-55,10,23,'#8ac0c4');}
+    rect(x+29,base-104,137,19,'#ed7748');text('FREEBIE MEGAMALL',x+97,base-94,'#fff2af',10,'center');text('EVERYTHING L$0',x+98,base-12,'#a25285',11,'center');
+   }else if(kind===4){
+    // A bizarre narrow apartment tower standing alone on sixteen square metres.
+    rect(x+44,base-183,65,183,'#a7a9a0');rect(x+109,base-183,23,183,'#858c86');
+    for(let j=0;j<9;j++){rect(x+50,base-172+j*18,51,7,j%2?'#597c94':'#398aa6');rect(x+112,base-172+j*18,13,7,'#456d84');}
+    rect(x+33,base-190,99,8,'#baa676');text('LUXURY CONDOS',x+82,base-203,'#705146',10,'center');text('NO REFUNDS',x+81,base-8,'#8b394b',10,'center');
+   }else if(kind===5){
+    // Giant scuffed default prefab castle with oversaturated lawn.
+    rect(x+5,base-20,185,20,'#73b638');rect(x+26,base-79,142,79,'#a2948c');rect(x+15,base-103,31,103,'#bab0a4');rect(x+150,base-107,30,107,'#bab0a4');
+    for(let j=0;j<5;j++){rect(x+15+j*6,base-111,3,9,'#bab0a4');rect(x+150+j*6,base-115,3,9,'#bab0a4');}
+    for(let j=0;j<5;j++)line(x+27,base-14-j*13,x+168,base-14-j*13,'#79746c');
+    rect(x+81,base-35,31,35,'#645852');text('VAMPIRE RP',x+97,base-91,'#923b56',12,'center');
+   }else if(kind===6){
+    // Unfinished shop, giant missing texture and mis-scaled ad.
+    rect(x+8,base-65,180,65,'#949b9b');
+    for(let j=0;j<8;j++)for(let k=0;k<4;k++)rect(x+9+j*22,base-64+k*16,22,16,(j+k)%2?'#bcb9bb':'#dedbdd');
+    rect(x+18,base-105,161,35,'#65bd6d');text('TEXTURE BARN',x+98,base-93,'#eff6c8',14,'center');text('(VENDOR OFFLINE)',x+98,base-80,'#5b7150',10,'center');
+   }else{
+    rect(x+10,base-28,185,28,'#756770');rect(x+12,base-32,182,7,'#ff80b3');
+    rect(x+24,base-75,8,45,'#92928a');rect(x+165,base-72,8,43,'#92928a');rect(x+9,base-88,184,21,'#e181a9');text('BREEDABLES!!!',x+100,base-77,'#5e3c74',13,'center');
+    for(let j=0;j<4;j++){plywood(x+23+j*40,base-25,22,6);text('MEERO',x+35+j*40,base-35,'#e8e7ab',8,'center');}
+   }
+  }
+  rect(0,MAX_Y-2,W,H-MAX_Y+2,'#283e32');
+  for(let i=0;i<8;i++){const y=MAX_Y+4+i*i*.9;line(0,y,W,y,'#47604c');}
+  for(let i=-7;i<15;i++){const x=i*125-s.scroll*.5%125;line(480+(x-480)*.22,MAX_Y,x,480,'#526c51');}
+  rect(0,0,W,MIN_Y,'#0e1429');rect(0,0,W,3,'#798eb2');
+  rect(0,MIN_Y-5,W,5,'#33435f');rect(0,MAX_Y,W,4,'#465475');
+  for(let i=0;i<22;i++){let x=(i*64-s.scroll*.9%64);rect(x,MIN_Y-5,31,3,'#8a6b52');rect(x,MAX_Y,31,3,'#a36b68');}
+  text('REGION // '+String(s.sector+1).padStart(2,'0'),17,28,'#8fa6c7',13);
+  text('SIM ACCESS: REVOKED',W-17,28,'#e68496',13,'right');
+  for(let i=0;i<4;i++)rect(W-240+i*10,23-i*2,5,9+i*2,i<3?'#817d55':'#413b43');
+ }
+ function barrier(o){
+  const top=o.center-o.gap/2,bottom=o.center+o.gap/2,x=o.x,w=o.width;
+  for(const [y,h,end] of [[MIN_Y,top-MIN_Y,top],[bottom,MAX_Y-bottom,bottom]]){
+   if(h<=0)continue;
+   // Translucent yellow exclusion tape: retro parcel-boundary look.
+   rect(x,y,w,h,'#ffe23830');
+   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+   for(let k=-h;k<w+h;k+=27){line(x+k,y,x+k+h,y+h,'#ffe646a8',2);line(x+k,y+h,x+k+h,y,'#ffe64660',1);}
+   for(let k=y+9;k<y+h;k+=31){
+    rect(x,k,w,14,'#e3bf26d9');
+    text('NO ENTRY',x+w/2,k+7,'#312b12',9,'center');
+   }
+   c.restore();
+   rect(x,y,2,h,'#ffe738');rect(x+w-2,y,2,h,'#ffe738');
+   const edge=y===MIN_Y?end-4:end;rect(x,edge,w,4,'#fff064');
+  }
+  c.save();c.shadowColor='#ffe438';c.shadowBlur=6;line(x+w/2,top,x+w/2,top+12,'#ffe438',2);line(x+w/2,bottom-12,x+w/2,bottom,'#ffe438',2);c.restore();
+  const labelY=top>MIN_Y+28?top-18:bottom+12;
+  text('BAN',x+w/2,labelY,'#fff7af',12,'center');
+  // Dashed opening guides clearly indicate the safe passage.
+  for(let j=0;j<3;j++){rect(x+w/2-3,top+18+j*7,6,2,'#f3c866');rect(x+w/2-3,bottom-21-j*7,6,2,'#f3c866');}
+ }
+ // Original low-poly starter avatars (not imported viewer assets). Coordinates
+ // center the torso on the unchanged 13-pixel gameplay collision circle.
+ function avatarShape(s,appearance){
+  const female=appearance==='female',skin=female?'#eab48e':'#dcb18a',
+   shade=female?'#b98166':'#b18163',
+   hair=female?'#79493a':'#634936',
+   shirt=female?'#d37a9d':'#e2e2d6',
+   shirtShade=female?'#9e516f':'#9aa5ab',
+   jeans=female?skin:'#426fa4',
+   jeansShade=female?shade:'#324e75',
+   shoe='#453f3c',ink='#39373b';
+  function poly(points,fill){
+   c.fillStyle=fill;c.strokeStyle=ink;c.lineWidth=.8;c.beginPath();
+   c.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)c.lineTo(points[i][0],points[i][1]);
+   c.closePath();c.fill();c.stroke();
+  }
+  const tilt=clamp(s.vy/450,-.43,.43);
+  c.save();c.translate(PX,s.y);c.rotate(tilt);
+  // Far leg and shoe, trailing behind a slightly chest-up flying pose.
+  poly([[-8,2],[-19,7],[-25,7],[-26,12],[-18,13],[-5,9]],jeansShade);
+  poly([[-27,7],[-23,8],[-23,13],[-31,13],[-32,10]],shoe);
+  // Far arm held out to the side; fingers and sleeve are visible.
+  poly([[1,-7],[-5,-13],[-15,-15],[-17,-12],[-5,-7]],shade);
+  poly([[2,-8],[-3,-12],[-8,-10],[-4,-5]],shirtShade);
+  // Main trailing leg and shoe.
+  poly([[-8,-2],[-20,2],[-25,5],[-24,11],[-16,9],[-3,7]],jeans);
+  poly([[-26,5],[-23,6],[-23,11],[-31,12],[-33,9],[-30,6]],shoe);
+  line(-24,9,-30,10,'#bfb7a6',1);
+  if(female){
+   // Flared pink skirt follows the flight pose; dots are clipped to the cloth.
+   const skirt=[[-8,-4],[-17,-8],[-26,-4],[-23,11],[-17,16],[-5,7]],
+    pink='#ed82b0',hem='#b64e83';
+   poly(skirt,pink);
+   c.save();c.beginPath();c.moveTo(skirt[0][0],skirt[0][1]);
+   for(let i=1;i<skirt.length;i++)c.lineTo(skirt[i][0],skirt[i][1]);
+   c.closePath();c.clip();
+   line(-24,10,-17,15,hem,2);
+   {
+    c.fillStyle='#fff7fc';
+    for(let row=0;row<4;row++)for(let col=0;col<4;col++){
+     c.beginPath();c.arc(-24+col*6+(row%2)*3,-5+row*6,1.65,0,Math.PI*2);c.fill();
+    }
+   }
+   line(-9,-3,-5,6,hem,1);c.restore();
+  }
+
+  poly([[-10,-3],[-3,-10],[6,-10],[11,-5],[8,3],[-4,8],[-10,4]],shirt);
+  poly([[-8,3],[-4,8],[8,3],[10,-1],[-2,4]],shirtShade);
+  line(-10,0,-6,6,female?'#b64e83':'#586781',1);
+  // The near shoulder and outward arm; no wings, propeller or chassis.
+  poly([[3,-7],[8,-3],[2,3],[-2,0]],shirt);
+  poly([[2,3],[-2,0],[-10,10],[-15,12],[-13,16],[-6,13],[5,3]],skin);
+  rect(-14,13,4,2,shade);
+  // Neck, face, primitive sculpted hair. Face turned in direction of flight.
+  poly([[7,-10],[13,-13],[16,-7],[10,-4]],shade);
+  if(female)poly([[8,-20],[21,-18],[20,-6],[13,-2],[8,-6],[5,-12]],hair);
+  poly([[11,-20],[19,-20],[23,-16],[23,-11],[20,-8],[14,-8],[11,-12]],skin);
+  poly([[10,-21],[18,-22],[22,-19],[22,-16],[17,-18],[12,-15],[11,-12],[9,-15]],hair);
+  if(female){
+   poly([[9,-20],[12,-17],[12,-10],[14,-3],[10,-2],[6,-8],[6,-15]],hair);
+   line(8,-15,10,-6,'#a46e51',1);
+  }else{
+   poly([[10,-21],[16,-23],[21,-21],[22,-18],[17,-19],[12,-17],[10,-14]],hair);
+   line(13,-21,18,-21,'#96724d',1);
+  }
+  rect(19,-16,2,2,ink);rect(22,-13,2,2,skin);line(19,-11,21,-11,shade,1);
+  c.restore();
+ }
+ function hitCue(s,color='#e9e6ab99'){
+  c.strokeStyle=color;c.lineWidth=1;c.beginPath();c.arc(PX,s.y,R,0,Math.PI*2);c.stroke();
+ }
+ function pilot(s,appearance,ghost=false){
+  avatarShape(s,appearance);
+  if(!ghost)hitCue(s);
+ }
+ function plywood(x,y,size,depth=12){
+  rect(x,y,size,size,'#bb986e');
+  for(let n=1;n<6;n++)line(x+2,y+size*n/6,x+size-2,y+size*n/6,'#d0ad7e',1);
+  c.fillStyle='#e0c09a';c.beginPath();c.moveTo(x,y);c.lineTo(x+depth,y-depth);c.lineTo(x+size+depth,y-depth);c.lineTo(x+size,y);c.fill();
+  c.fillStyle='#866649';c.beginPath();c.moveTo(x+size,y);c.lineTo(x+size+depth,y-depth);c.lineTo(x+size+depth,y+size-depth);c.lineTo(x+size,y+size);c.fill();
+  c.strokeStyle='#674f3d';c.lineWidth=1;c.strokeRect(x,y,size,size);
+ }
+ function sticker(style,x,y,size){
+  c.save();c.translate(x,y);c.scale(size/48,size/48);rect(-24,-24,48,48,'#f3eedd');rect(-22,-22,44,44,['#aad9da','#ffbc74','#c3b5e6','#b2df88','#ffd77d','#f8b9d3'][style]);rect(-22,-22,44,3,'#fff');
+  if(style===0){ // deliberately crusty original pixel cat
+   rect(-14,-8,28,17,'#b88c59');rect(-15,-13,7,9,'#b88c59');rect(8,-13,7,9,'#b88c59');rect(-9,-4,4,4,'#232137');rect(5,-4,4,4,'#232137');rect(-2,2,4,2,'#e293aa');rect(-11,8,22,2,'#553b38');
+   text('OH HAI',0,17,'#342534',9,'center');
+  }else if(style===1){ // banana dude, drawn from scratch
+   c.strokeStyle='#83602d';c.lineWidth=12;c.beginPath();c.arc(0,-2,11,.15,Math.PI-.15);c.stroke();c.strokeStyle='#f7e858';c.lineWidth=9;c.stroke();
+   rect(-11,-2,3,3,'#242125');rect(7,-2,3,3,'#242125');line(-6,12,-9,18,'#372824',2);line(7,12,10,18,'#372824',2);text('DANCE',0,-15,'#492339',8,'center');
+  }else if(style===2){c.fillStyle='#fbd85b';c.beginPath();c.arc(0,-2,14,0,Math.PI*2);c.fill();rect(-7,-8,3,4,'#292037');rect(4,-8,3,4,'#292037');text('xD',0,4,'#292037',19,'center');text('RAW R',0,18,'#2f2842',8,'center');
+  }else if(style===3){text('NO U',0,-8,'#28352a',12,'center');text('!!!!!',0,5,'#af3348',12,'center');text('l33t',0,17,'#264344',9,'center');
+  }else if(style===4){text('LOL',0,-8,'#6b315a',16,'center');text('WUT',0,8,'#382632',14,'center');}
+  else {text('O_o',0,-5,'#482d58',20,'center');text('HAX?',0,15,'#562d55',11,'center');}
+  c.restore();
+ }
+ function popup(w){
+  const x=w.x,y=w.y,width=w.w,h=145;
+  rect(x+7,y+7,width,h,'#080911b8');rect(x,y,width,h,'#b8baca');rect(x+2,y+2,width-4,h-4,'#2b2d3c');rect(x+4,y+4,width-8,24,'#4f5575');rect(x+width-29,y+7,22,18,'#a8acc4');text('×',x+width-18,y+15,'#232838',16,'center');
+  c.save();c.beginPath();c.rect(x+7,y+4,width-41,24);c.clip();text(w.title,x+11,y+16,'#ededf7',14);c.restore();
+  rect(x+12,y+38,29,29,'#ead2a4');text('!',x+26,y+52,'#5c3f3d',23,'center');
+  c.save();c.beginPath();c.rect(x+50,y+32,width-62,79);c.clip();text(w.head,x+50,y+44,'#ffe7b9',16);
+  for(let i=0;i<w.body.length;i++)text(w.body[i],x+50,y+64+i*16,'#d9deec',13);c.restore();
+  const bw=Math.min(160,width-18);rect(x+width-bw-10,y+110,bw,25,'#72788e');rect(x+width-bw-9,y+111,bw-2,23,'#44495d');text(w.button,x+width-bw/2-10,y+122,'#f3f4fb',13,'center');
+ }
+ function attachmentFail(s,elapsed){
+  // Stupid attachment positions. They never become colliders.
+  const x=PX,y=s.y,wiggle=Math.sin(elapsed*3)*4;
+  c.save();c.translate(x,y);c.rotate(clamp(s.vy/450,-.43,.43));c.translate(22,0);c.rotate(-.3);
+  // A huge shoe attached to the head.
+  rect(-25,-38,32,12,'#272332');rect(-27,-29,39,7,'#726479');rect(-25,-24,38,3,'#c6aa98');
+  rect(-10,-39,12,5,'#494050');rect(-7,-36,13,2,'#d3c8b4');
+  c.restore();
+  c.save();c.translate(x+30,y+10+wiggle);c.rotate(.2);rect(-18,-17,36,13,'#5f372e');rect(-13,-7,26,27,'#a67a4b');for(let i=0;i<6;i++)line(-11+i*4,-7,-14+i*6,19,'#5f372e',2);c.restore();
+  rect(x-76,y+38,158,23,'#252638d9');text('ATTACHMENTS: ???',x+3,y+49,'#ffdb9e',10,'center');
+ }
+ function drawChaos(fx,s,appearance){
+  if(!fx||(!fx.active&&!fx.particles.length))return;
+  const events=fx.activeEvents||(fx.active?[fx.active]:[]),names=events.map(e=>e.name),elapsed=fx.elapsed;
+  if(names.includes('SIM LAG')){
+   // Deliberately fake ghost sprites. The real pilot is rendered separately at its true coordinates.
+   for(let i=0;i<fx.trail.length-1;i++){const p=fx.trail[i],a=.07+.025*i;c.save();c.globalAlpha=a;pilot({y:p.y,vy:p.vy,phase:'ready'},appearance,true);c.restore();}
+   c.globalAlpha=.20;for(let j=0;j<5;j++){const y=70+j*72+Math.sin(elapsed*1.8+j)*12;rect(0,y,W,3,'#cfd3ef');}c.globalAlpha=1;
+   rect(27,69,190,38,'#172333ce');text('SIM FPS: 0.7 (FAKE)',36,81,'#ecd28e',12);text('PACKET LOSS: YES',36,95,'#c4d7ef',10);
+   rect(W-253,380,225,28,'#34364dcc');text('Viewer is thinking really hard…',W-243,394,'#dae0f3',11);
+  }
+  if(names.includes('ATTACHMENT FAIL'))attachmentFail(s,elapsed);
+  for(const p of fx.particles){
+   const age=elapsed-p.born,x=p.x+p.vx*age,y=p.y+p.vy*age;if(age<0||age>p.life)continue;
+   c.save();c.globalAlpha=Math.min(1,(p.life-age)*2.5)*.91;
+   if(p.kind==='cube'){plywood(x,y,p.size*.7,10);text('Object',x+p.size*.35,y-19,'#f9ffdc',10,'center');}
+   else if(p.kind==='missing'){rect(x,y,p.size,p.size,'#bbbfc2');rect(x+2,y+2,p.size-4,p.size-4,'#3c3c46');rect(x+3,y+3,(p.size-6)/2,(p.size-6)/2,'#d9d9de');rect(x+(p.size)/2,y+(p.size)/2,(p.size-6)/2,(p.size-6)/2,'#d9d9de');text('MISSING',x+p.size/2,y+p.size/2,'#ed408a',Math.max(8,p.size*.17),'center');}
+   else {c.translate(x,y);c.rotate(p.angle);sticker(p.style,0,0,p.size);}
+   c.restore();
+  }
+  for(const w of fx.windows)popup(w);
+  // Clearly identify all grief as a visual simulation, outside the playable air corridor.
+  if(events.length>1){
+   rect(272,7,416,42,'#382535');rect(272,7,416,2,'#e48778');
+   text('!! DOUBLE GRIEF !!',480,18,'#ffdf9b',14,'center');
+   text(names.join(' + '),480,36,'#ffd1cf',11,'center');
+  }else if(fx.active){rect(294,7,372,42,'#26263a');rect(294,7,372,2,'#dc9269');text('!! '+fx.active.name+' !!',480,19,'#ffe2a3',14,'center');text(fx.active.tag+' • VISUAL ONLY',480,36,'#f0c8d2',10,'center');}
+ }
+
+ function physicalObjects(s){
+  const p=s.phys;if(!p?.active)return;
+  for(const o of p.objects){
+   if(!o.hit&&o.x>PX+o.r){
+    // The actual collider is visible; dotted horizontal approach path is truthful.
+    c.save();c.setLineDash([6,7]);line(Math.max(PX,o.x-155),o.y,o.x-o.r-3,o.y,'#d83c4baf',2);c.restore();
+   }
+   c.save();c.translate(o.x,o.y);c.rotate(o.angle);c.globalAlpha=o.hit?.52:1;
+   const d=o.r*1.48;
+   if(o.kind===1){
+    rect(-d/2,-d/2,d,d,'#a8adb0');rect(-d/2,-d/2,d/2,d/2,'#dedce1');rect(0,0,d/2,d/2,'#dedce1');text('?',0,0,'#ab3b73',19,'center');
+   }else if(o.kind===2){
+    plywood(-d/2,-d/2,d,6);rect(-d/2,-d/2,d,7,'#dcad39');text('L$0',0,0,'#63392d',11,'center');
+   }else plywood(-d/2,-d/2,d,7);
+   c.restore();
+   if(!o.hit){c.strokeStyle='#ff684d';c.lineWidth=2;c.beginPath();c.arc(o.x,o.y,o.r,0,Math.PI*2);c.stroke();rect(o.x-29,o.y-o.r-18,58,13,'#3f2436d9');text('PHYSICAL',o.x,o.y-o.r-11,'#ffdfac',9,'center');}
+  }
+ }
+ function physicalHUD(s){
+  const p=s.phys;if(!p?.active)return;
+  rect(272,5,416,44,'#411e2b');rect(272,5,416,2,'#ff9c4c');
+  text('!! PHYS GRIEF !!',W/2,17,'#ffd69a',15,'center');
+  text(p.hitTime>0?(p.dir>0?'PUSHED DOWN — HOLD TO CLIMB':'PUSHED UP — RELEASE TO FALL'):'ROGUE PHYSICAL PRIMS • REAL KNOCKBACK',W/2,36,'#fff1d2',11,'center');
+  if(p.hitTime>0){
+   const y=clamp(s.y+p.dir*38,MIN_Y+12,MAX_Y-12),a=clamp(p.hitTime*2,.18,1);
+   c.save();c.globalAlpha=a;line(PX-40,y-p.dir*15,PX-40,y,'#ff684d',4);line(PX-47,y-p.dir*8,PX-40,y,'#ff684d',4);line(PX-33,y-p.dir*8,PX-40,y,'#ff684d',4);c.restore();
+  }
+ }
+
+ function staffObjects(s){
+  if(!s.staff?.active)return;
+  for(const o of s.staff.objects){
+   if(o.x>PX+o.r){
+    c.save();c.setLineDash([5,7]);line(Math.max(PX,o.x-155),o.y,o.x-o.r,o.y,'#b81437ca',2);c.restore();
+   }
+   c.save();c.translate(o.x,o.y);
+   // Original corporate employee avatar, not an identifiable real-world individual.
+   rect(-22,-5,10,8,'#2d3340');rect(-25,-3,6,6,'#252a32');
+   rect(-21,5,10,7,'#2d3340');rect(-25,7,6,5,'#252a32');
+   rect(-13,-9,17,20,'#3c5269');rect(-12,-8,5,17,'#56718a');rect(0,-8,5,17,'#223347');
+   rect(-5,-9,3,15,'#dce4de');rect(-5,-4,3,9,'#e27b80');
+   rect(-5,0,8,6,'#e6e2cd');text('STAFF',-1,3,'#343345',4,'center');
+   rect(3,-12,6,8,'#526a7d');rect(6,-14,7,6,'#d4a984');
+   rect(3,8,6,7,'#526a7d');rect(7,11,6,6,'#d4a984');
+   rect(6,-18,14,15,o.look===1?'#b98965':'#ddb18d');rect(5,-20,16,6,o.look===2?'#85858c':'#69503e');
+   rect(8,-15,12,4,'#242735');rect(9,-15,4,2,'#6e8c99');rect(16,-15,3,2,'#6e8c99');
+   rect(18,-12,3,4,'#d3a181');line(14,-7,18,-7,'#80563f');
+   c.restore();
+   c.strokeStyle='#ec1648';c.lineWidth=3;c.beginPath();c.arc(o.x,o.y,o.r,0,Math.PI*2);c.stroke();
+   rect(o.x-53,o.y-o.r-22,106,17,'#780e2f');text('DIMDUM LABS STAFF',o.x,o.y-o.r-13,'#fff2c8',9,'center');
+   text('BAN ON CONTACT',o.x,o.y+o.r+9,'#7b0a25',9,'center');
+  }
+ }
+ function staffHUD(s){
+  if(!s.staff?.active)return;
+  rect(272,5,416,44,'#57142a');rect(272,5,416,2,'#f1949c');
+  text('!! DIMDUM LABS PATROL !!',W/2,17,'#fff0ba',15,'center');
+  text('AVOID STAFF • CONTACT = INSTANT BAN',W/2,36,'#fff0da',11,'center');
+ }
+
+ function draw(s,held,fx,appearance='male'){
+  const dt=clamp(s.clock-oldTime,0,.1);oldTime=s.clock;
+  if(s.phase==='ready'&&lastPhase!=='ready')particles.length=0;
+  if(s.phase==='over'&&lastPhase!=='over')for(let i=0;i<24;i++)particles.push({x:PX,y:s.y,vx:(Math.random()-.5)*280,vy:(Math.random()-.5)*240,life:.7+Math.random()*.4,col:i%2?'#f86d83':'#e9d28c'});
+  lastPhase=s.phase;background(s);
+  for(const o of s.obstacles)barrier(o);
+  physicalObjects(s);
+  staffObjects(s);
+  for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.life<=0){particles.splice(i,1);continue;}c.globalAlpha=Math.min(1,p.life*3);rect(p.x,p.y,4,3,p.col);c.globalAlpha=1;}
+  if(s.phase!=='over')pilot(s,appearance);else{c.globalAlpha=.62;pilot(s,appearance);c.globalAlpha=1;}
+  text('HOLD ▲',16,H-24,'#d1d7d5',12);text('RELEASE ▼',W-16,H-24,'#d1d7d5',12,'right');
+  text('X:'+String(Math.floor(s.distance)).padStart(5,'0')+'  /  Z:'+String(Math.floor(H-s.y)).padStart(3,'0'),W/2,H-24,'#9e9aba',12,'center');
+  drawChaos(fx,s,appearance);
+  physicalHUD(s);
+  staffHUD(s);
+  if(s.flash>0){c.fillStyle='rgba(250,67,95,'+Math.min(.3,s.flash)+')';c.fillRect(0,0,W,H);}
+ }
+ return {draw,particles};
+}
+// ===== Browser adapter: input, five-entry local scores, overlays, sound. =====
+(()=>{
+ const $=id=>document.getElementById(id),canvas=$('court'),ctx=renderer(canvas);
+ const keys=new Set(),pointers=new Set();let rows=[],stored=true,sfx=false,visualOn=true,audio=null,alias='Guest',appearance='male';
+ const storageKey='elsweyr:ban-evader:v1';
+ try{const data=JSON.parse(localStorage.getItem(storageKey)||'null');rows=topFive(data?.rows);sfx=!!data?.sfx;visualOn=data?.visualChaos!==false;$('alias').value=data?.alias||'';appearance=data?.appearance==='female'?'female':'male';}catch{stored=false;}
+ $('avatar').value=appearance;
+ function save(){try{localStorage.setItem(storageKey,JSON.stringify({rows,sfx,visualChaos:visualOn,appearance,alias:$('alias').value.slice(0,20)}));stored=true;}catch{stored=false;}}
+ const held=()=>keys.size>0||pointers.size>0;
+ const clearInput=()=>{keys.clear();pointers.clear();};
+ function beep(hz,duration=.06,type='square'){if(!sfx)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch{}}
+ const chat=t=>{$('message').textContent=t;};
+ const fx=createVisualChaos({enabled:visualOn,onNotice:(name,tag)=>chat('[OBJECT] '+name+' // '+tag+' (cosmetic grief)')});
+ const setDialog=(title,body,action)=>{$('dialogTitle').textContent=title;$('dialogText').textContent=body;$('start').textContent=action;};
+ function event(kind,cause){
+  if(kind==='ready'){fx.reset();chat('[SYSTEM] Your avatar has been reported for being an avatar.');}
+  if(kind==='start'){chat('[SYSTEM] Object: u cant ban dis lol xD // just a fictional arcade.');beep(520,.07);}
+  if(kind==='pause'){chat('[SYSTEM] Away from keyboard. Flight suspended.');}
+  if(kind==='resume'){chat('[SYSTEM] Flight resumed. Nothing to see here.');}
+  if(kind==='cross'){chat('[REGION] You are entering another region. Please wait approximately forever.');beep(620,.07,'triangle');}
+  if(kind==='pass'){chat('[OBJECT] Security Orb: HOW DID U GET IN HERE');beep(730,.045);}
+  if(kind==='physStart'){chat('[OBJECT] PHYS GRIEF: Rogue physical objects incoming. Counter the shove!');beep(330,.10,'triangle');}
+  if(kind==='physHit'){chat('[OBJECT] PHYS GRIEF: '+(cause>0?'Pushed DOWN — HOLD to climb.':'Pushed UP — RELEASE to fall.'));beep(110,.11,'sawtooth');}
+  if(kind==='physEnd'){chat('[REGION] Rogue prims cleared. For now.');}
+  if(kind==='staffStart'){chat('[DIMDUM LABS] Staff patrol in progress. Contact = BAN.');beep(410,.11,'triangle');}
+  if(kind==='staffContact'){chat('[DIMDUM LABS] Your account has been permanently temporarily suspended.');}
+  if(kind==='staffEnd'){chat('[SYSTEM] Staff went AFK.');}
+  if(kind==='over'){clearInput();chat('[SYSTEM] '+cause+'. Your object has been returned to Lost & Found. (lol)');beep(90,.24,'sawtooth');}
+ }
+ const game=createGame({onEvent:event,onFinish:distance=>{rows=topFive(rows,{name:alias,distance});save();updateScores();}}),s=game.s;
+ function updateScores(){const body=$('rows');body.textContent='';if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No flight records yet.';tr.appendChild(td);body.appendChild(tr);}for(const [i,r] of rows.entries()){const tr=document.createElement('tr');for(const v of [i+1,r.name,format(r.distance)]){const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td);}body.appendChild(tr);}$('storageStatus').textContent=stored?'Five best pilots, saved in this browser only.':'Browser storage unavailable; scores last until this page closes.';}
+ function update(){
+  $('dist').textContent=format(s.distance);$('best').textContent=format(Math.max(rows[0]?.distance||0,Math.floor(s.distance)));$('gates').textContent=String(s.gates).padStart(2,'0');
+  $('state').textContent=s.phase==='play'?'ON THE RUN':s.phase==='over'?(s.cause==='BANNED BY DIMDUM LABS'?'BANNED':'EJECTED'):s.phase==='paused'?'AFK':'OFFLINE';
+  $('pause').disabled=!['play','paused'].includes(s.phase);$('pause').textContent=s.phase==='paused'?'RESUME':'PAUSE';$('alias').disabled=['play','paused'].includes(s.phase);$('avatar').disabled=s.phase==='play';$('sound').textContent='SFX: '+(sfx?'ON':'OFF');$('sound').setAttribute('aria-pressed',String(sfx));$('chaos').textContent='VISUAL CHAOS: '+(visualOn?'ON':'OFF');$('chaos').setAttribute('aria-pressed',String(visualOn));
+  $('notice').hidden=!(s.phase==='play'&&s.alertTime>0);$('notice').textContent=s.alert;
+  $('overlay').hidden=s.phase==='play';
+  if(s.phase==='ready')setDialog('YOU HAVE BEEN ORBITED.','Hold to climb. Release to fall. Dodge yellow banlines. Orange physical prims shove you. Avoid red Dimdum Labs staff — contact means BAN. Other grief is cosmetic.','[ REZ URSELF ]');
+  else if(s.phase==='over')setDialog(s.cause==='BANNED BY DIMDUM LABS'?'YOU HAVE BEEN BANNED.':'YOU HAVE BEEN EJECTED lol','Distance: '+format(s.distance)+'  //  Banlines cleared: '+s.gates+'. '+s.cause+'.','[ REZ ANOTHER ALT? ]');
+  else if(s.phase==='paused')setDialog('AWAY FROM KEYBOARD.','Flight suspended. Resume when your questionable activities are ready.','[ RESUME ]');
+ }
+ function startAction(){clearInput();if(s.phase==='paused'){game.pause();}else if(s.phase==='ready'||s.phase==='over'){alias=cleanAlias($('alias').value);save();game.start();}update();canvas.focus({preventScroll:true});}
+ $('start').addEventListener('click',startAction);
+ $('pause').addEventListener('click',()=>{clearInput();game.pause();update();canvas.focus({preventScroll:true});});
+ $('reset').addEventListener('click',()=>{clearInput();game.reset();update();canvas.focus({preventScroll:true});});
+ $('sound').addEventListener('click',()=>{sfx=!sfx;save();if(sfx)beep(500,.1,'triangle');update();});
+ $('chaos').addEventListener('click',()=>{visualOn=fx.setEnabled(!visualOn);save();update();canvas.focus({preventScroll:true});});
+ $('alias').addEventListener('change',save);
+ $('avatar').addEventListener('change',()=>{appearance=$('avatar').value==='female'?'female':'male';$('avatar').value=appearance;clearInput();save();canvas.focus({preventScroll:true});});
+ $('scores').addEventListener('click',()=>{if(s.phase==='play'){clearInput();game.pause();update();}const d=$('drawer');d.hidden=!d.hidden;$('scores').setAttribute('aria-expanded',String(!d.hidden));updateScores();});
+ function interactive(e){return /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target?.tagName||'');}
+ window.addEventListener('keydown',e=>{
+  if(interactive(e))return;
+  if(e.code==='Escape'){e.preventDefault();if(!e.repeat){clearInput();game.pause();update();}return;}
+  if(!['Space','KeyW','ArrowUp'].includes(e.code))return;e.preventDefault();
+  if(e.repeat)return;
+  if(s.phase==='ready'||s.phase==='over'||s.phase==='paused')startAction();
+  if(s.phase==='play')keys.add(e.code);
+ });
+ window.addEventListener('keyup',e=>keys.delete(e.code));
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(s.phase!=='play')startAction();if(s.phase==='play'){pointers.add(e.pointerId);try{canvas.setPointerCapture(e.pointerId);}catch{}}});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>pointers.delete(e.pointerId));
+ window.addEventListener('blur',()=>{clearInput();if(s.phase==='play'){game.pause();update();}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();if(s.phase==='play'){game.pause();update();}}});
+ let previous=null,acc=0,lastUI=0,lastPhase="";function frame(now){
+  if(previous===null)previous=now;const dt=clamp((now-previous)/1000,0,.1);previous=now;acc+=dt;
+  while(acc>=STEP){game.step(STEP,held());acc-=STEP;}
+  ctx.draw(s,held(),fx.update(s),appearance);if(now-lastUI>65||s.phase!==lastPhase){update();lastUI=now;lastPhase=s.phase;}requestAnimationFrame(frame);
+ }
+ updateScores();update();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

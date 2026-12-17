@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Elsweyr Arcade — an Empire of Dirt collection of Second Life-inspired comedy games.">
+<title>ELSWEYR ARCADE // Empire of Dirt</title>
+<link rel="stylesheet" href="./arcade.css">
+<script defer src="./catalog.js"></script>
+<script defer src="./launcher.js"></script>
+</head>
+<body>
+<main class="cabinet">
+  <header class="header">
+    <div class="titlebar"><span>ELSWEYR_ARCADE.EXE</span><span class="online" id="catalog-count">GAMES</span></div>
+    <div class="heading"><div class="brand"><span class="publisher">EMPIRE OF DIRT PRESENTS</span><h1>ELSWEYR<span> ARCADE</span></h1><p>Questionable entertainment. Guaranteed mainland quality.</p></div><div class="seal" aria-label="An Elsweyr Original"><span>E/D</span><small>ORIGINALS</small></div></div>
+  </header>
+  <section class="library" aria-labelledby="library-heading">
+    <div class="library-bar"><h2 id="library-heading">SELECT A GAME</h2><label id="search-label" hidden>FIND GAME <input id="search" type="search" placeholder="Search titles…" autocomplete="off"></label></div>
+    <div id="games" class="cards"></div>
+    <p class="empty" id="empty" hidden>No matching games.</p>
+    <noscript><p>JavaScript is needed for the game directory. <a href="./games/prim-pong/">PRIMPONG</a> · <a href="./games/ban-evader/">BAN EVADER</a> · <a href="./games/return-to-owner/">RETURN TO OWNER</a></p></noscript>
+  </section>
+  <footer><span>AN ELSWEYR ORIGINAL BY EMPIRE OF DIRT</span><span>FREE TO PLAY · NO REFUNDS LOL</span></footer>
+</main>
+</body>
+</html>
