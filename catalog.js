@@ -5,9 +5,9 @@ const ELSWEYR_GAMES = [
   {
     slug: 'prim-pong',
     title: 'PRIMPONG',
-    version: 'HARMONIC 05.2',
+    version: 'HARMONIC 06.0',
     genre: 'RHYTHM PADDLE · SOLO / LOCAL 2P',
-    description: 'A dark physics chamber. Rally a prim to the built-in eight-track soundtrack, through sim lag, physical grief and visual corruption.'
+    description: 'Choose a soundtrack, preview its music and difficulty, then rally a prim through rhythmic physics and sim grief. Race to seven or survive the full track.'
   },
   {
     slug: 'ban-evader',
