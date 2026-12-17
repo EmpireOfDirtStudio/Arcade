@@ -19,8 +19,8 @@ const ELSWEYR_GAMES = [
   {
     slug: 'return-to-owner',
     title: 'RETURN TO OWNER',
-    version: '0.1',
+    version: '0.5',
     genre: 'SANDBOX SURVIVAL · SOLO',
-    description: 'Return the worst sandbox junk on the grid. Big objects multiply, inventory fails, and nobody ever cleans up.'
+    description: 'A 3D sandbox reclamation game. Survive increasingly aggressive prims, chain accurate shots and collect power-ups.'
   }
 ];
