@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zwBz4kylkmkdaA79cjle9XpXxyaHF8xLhphrIqZEM18=' 'sha256-54FFhvTaFmePCg3/ETFNelKJvVr6xQ7zqreoCFMm27k=' 'sha256-7OdRWMHSy9SGuX4khcSOWf1Ok1Jxnte2sguZmUUJRwI=' 'sha256-UgARcglWyzTtkZeCDjv9DommfCwlWNfZ5kz408afh0I=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pAeJeUNeXnHtkCsB6HaM3FjYfYDLvzJkVJul0SN2wHQ='; style-src 'sha256-+18egWpDpwvHVc7oKbG9dcmE1wWiDaxc1eXikWACtCw='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>PRIMPONG / ORBIT — Resonance Records Playtest</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zwBz4kylkmkdaA79cjle9XpXxyaHF8xLhphrIqZEM18=' 'sha256-RY4YbBe0++k0Ntl9ghAmR4lnzXc7NtJpga2yJmHsCBI=' 'sha256-qlNY1zWqkabzZRfh0mQNHxT2b0tihudji9AMXQHGHxc=' 'sha256-ighfpdjxDkcsbIz9XBUhZZMyq3kmJ0eqJXhSmlPQk6o=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pAeJeUNeXnHtkCsB6HaM3FjYfYDLvzJkVJul0SN2wHQ='; style-src 'sha256-8bnMC9cjUALJHJdvlcpjBBqcyKEh7RwWCYCLDEfx4ig='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PRIMPONG / ORBIT — Resonance Calibration Playtest</title>
 <meta name="description" content="PRIMPONG / ORBIT — a rhythm-reactive prim rally. An Elsweyr original by Empire of Dirt.">
 <link rel="canonical" href="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
 <meta property="og:type" content="website">
@@ -264,10 +264,20 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
 #records tr:first-child td{color:#f1e2a8}
 #records p{color:#b1c2df;font:11px/1.5 var(--mono);margin:8px 0 0}
 #record-result{color:#fff0af;font:bold 12px var(--mono);margin:4px 0 0}
+
+/* Segmented charge display and frame-driven strike readiness. */
+.strike-side{grid-template-rows:auto 8px}
+.res-meter{height:8px;background:#101f3d;position:relative}
+.res-meter:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#071628 0 10%)}
+.res-meter span{background:linear-gradient(90deg,#306ad1,#8cdcfd,#f9e7a9)}
+.strike-grade{font-weight:bold;color:#c4cfe6;flex-shrink:0}
+.strike-grade[data-good=true]{color:#f9e7a9}
+.strike-side button[data-open=true]{background:#fff0b3;color:#09152e;box-shadow:0 0 13px #f7c86090}
+@media(max-width:640px){.strike-info{white-space:normal}.strike-grade{font-size:9px}}
 </style>
 </head>
 <body class="orbit-lobby"><main class="wrap">
-<div class="line-top"><a href="https://empireofdirtstudio.github.io/Arcade/">← ELSWEYR ARCADE</a><span class="brand-lockup"><span class="eod-mark">E/D</span> EMPIRE OF DIRT</span><span class="version">ORBIT / RESONANCE PLAYTEST</span></div>
+<div class="line-top"><a href="https://empireofdirtstudio.github.io/Arcade/">← ELSWEYR ARCADE</a><span class="brand-lockup"><span class="eod-mark">E/D</span> EMPIRE OF DIRT</span><span class="version">ORBIT / RESONANCE CALIBRATION</span></div>
 <header class="identity"><div><h1 class="arena-wordmark"><img src="assets/wordmark.webp" width="2172" height="724" alt="PRIMPONG"></h1><p>HARMONIC PHYSICS PARCEL</p></div><div class="identity-meta"><div class="rules"><b>ELSWEYR ARCADE</b> SOLO / LOCAL 2P</div><div class="seal">E/D<small>ORIGINAL</small></div></div></header>
 <section id="lobby" class="lobby" aria-label="Track directory">
  <div class="orbit-screen">
@@ -294,7 +304,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
     <div class="preview-meter"><progress id="preview-progress" max="1" value="0" aria-label="Preview progress"></progress><span id="preview-time">15 SECOND SAMPLE</span></div>
    </div>
   </div>
-  <p class="lobby-status" id="lobby-status" role="status">Position your paddle; strike to the music.</p>
+  <p class="lobby-status" id="lobby-status" role="status">Return on beat to charge; strike on the cue to amplify.</p>
   <nav class="orbit-command" aria-label="Match commands">
     <button type="button" id="orbit-preview" aria-pressed="false" aria-label="Preview selected track"><i class="orbit-icon orbit-play" aria-hidden="true"></i><span id="orbit-preview-label">SAMPLE</span></button>
     <button type="button" id="orbit-config-open" aria-expanded="false" aria-controls="orbit-config"><i class="orbit-icon orbit-tool" aria-hidden="true"></i><span>MATCH SETUP</span></button>
@@ -328,8 +338,8 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
 </div>
 <div class="harmonic-readout" aria-live="off"><span id="harmonic-clock">HARMONIC / PLAYLIST READY</span><span id="harmonic-collision">AWAITING COLLISION</span><span class="integrity">INTENSITY <strong id="intensity-number">0%</strong><span class="integrity-meter"><span id="intensity-bar"></span></span></span><strong id="rhythm-strike">TRACK THE PRIM</strong><span class="integrity">INTEGRITY <strong id="integrity-number">100%</strong><span class="integrity-meter"><span id="integrity-bar"></span></span></span></div>
 <div class="strike-deck" id="strike-deck">
- <div class="strike-side"><div class="strike-info"><span>P1 RESONANCE</span><strong id="resonance-1">0%</strong><span id="strike-combo-1">0× · — HIT</span></div><div class="res-meter"><span id="resonance-bar-1"></span></div><button id="strike-p1" type="button" aria-label="Player one beat strike" title="Space or mouse click just before impact">STRIKE <kbd>SPACE</kbd></button></div>
- <div class="strike-side side2" id="strike-side2" hidden><div class="strike-info"><span>P2 RESONANCE</span><strong id="resonance-2">0%</strong><span id="strike-combo-2">0× · — HIT</span></div><div class="res-meter"><span id="resonance-bar-2"></span></div><button id="strike-p2" type="button" aria-label="Player two beat strike" title="Enter or mouse click just before impact">STRIKE <kbd>ENTER</kbd></button></div>
+ <div class="strike-side"><div class="strike-info"><span>P1 RESONANCE</span><strong id="resonance-1">0%</strong><span id="strike-combo-1">0× · — HIT</span><span id="strike-grade-1" class="strike-grade">READY</span></div><div class="res-meter"><span id="resonance-bar-1"></span></div><button id="strike-p1" type="button" aria-label="Player one beat strike" title="Space or mouse click just before impact">STRIKE <kbd>SPACE</kbd></button></div>
+ <div class="strike-side side2" id="strike-side2" hidden><div class="strike-info"><span>P2 RESONANCE</span><strong id="resonance-2">0%</strong><span id="strike-combo-2">0× · — HIT</span><span id="strike-grade-2" class="strike-grade">READY</span></div><div class="res-meter"><span id="resonance-bar-2"></span></div><button id="strike-p2" type="button" aria-label="Player two beat strike" title="Enter or mouse click just before impact">STRIKE <kbd>ENTER</kbd></button></div>
  </div>
 <div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="test-pickup" title="Spawn a collectible pickup after the first return">TEST PICKUP</button><button id="sound" aria-pressed="false">SFX OFF</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false" aria-controls="records">TOP FIVE</button></div></div>
 <section class="media-dock" id="media-dock" hidden aria-label="Match audio settings"><div class="media-head"><h2>MATCH AUDIO / VIDEO</h2><button id="media-done" class="primary">DONE</button></div><div class="catalog-options"><label for="track-volume">VOLUME <input id="track-volume" type="range" min="0" max="100" value="45"></label><label for="media-brightness">VIDEO BRIGHTNESS <input id="media-brightness" type="range" min="30" max="100" value="62"></label></div><p id="track-status" role="status"></p></section><audio id="music-track" preload="none" controlslist="nodownload noremoteplayback" disableremoteplayback draggable="false" hidden></audio>
@@ -466,27 +476,28 @@ root.PrimRecords=Object.freeze({KEY,LEGACY,LIMIT,clean,top,fromMatch,read,save,s
 
 (function(root){
 'use strict';
-const W=Object.freeze({approach:.85,early:.145,perfect:.065,late:.095,contact:.165});
+const W=Object.freeze({approach:.85,early:.245,perfect:.09,late:.155,contact:.27});
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-function fresh(){return {resonance:0,combo:0,best:0,opportunities:0,hits:0,perfects:0,last:'READY'};}
+function fresh(){return {resonance:0,combo:0,best:0,opportunities:0,hits:0,perfects:0,last:'READY',lastDelta:0};}
 function realCue(plan){return plan&&['ACCENT','ONSET','BEAT'].includes(plan.kind)&&Number.isFinite(plan.target);}
 function judge(attempt,contact){
  const delta=(attempt.time-contact.cueTime)/contact.rate,physical=(attempt.time-contact.time)/contact.rate;
  if(attempt.revision!==contact.revision||Math.abs(physical)>W.contact||delta < -W.early||delta>W.late)return 'OFF BEAT';
- return Math.abs(delta)<=W.perfect&&Math.abs(physical)<=.105?'PERFECT':'BEAT';
+ return Math.abs(delta)<=W.perfect&&Math.abs(physical)<=.145?'PERFECT':'BEAT';
 }
 function resolve(p,grade){
- if(grade==='FREE')return {grade,factor:1};
+ if(grade==='FREE')return {grade,factor:1,delta:0};
+ const before=p.resonance;
  p.opportunities++;p.last=grade;
  if(grade==='PERFECT'||grade==='BEAT'){
   p.hits++;if(grade==='PERFECT')p.perfects++;
   p.combo++;p.best=Math.max(p.best,p.combo);
-  p.resonance=clamp(p.resonance+(grade==='PERFECT'?17:10),0,100);
- }else{p.combo=0;p.resonance=clamp(p.resonance-(grade==='OFF BEAT'?18:10),0,100);}
+  p.resonance=clamp(p.resonance+(grade==='PERFECT'?22:14),0,100);
+ }else{p.combo=0;p.resonance=clamp(p.resonance+(grade==='OFF BEAT'?-6:4),0,100);}
  const factor=grade==='PERFECT'?1.45+p.resonance*.003:grade==='BEAT'?1.22+p.resonance*.002:grade==='OFF BEAT'?.80:1;
- return {grade,factor};
+ p.lastDelta=p.resonance-before;return {grade,factor,delta:p.lastDelta};
 }
-function miss(p){p.combo=0;p.resonance=Math.max(0,p.resonance-34);p.last='MISS';}
+function miss(p){const before=p.resonance;p.combo=0;p.resonance=Math.max(0,p.resonance-18);p.last='MISS';p.lastDelta=p.resonance-before;return p.lastDelta;}
 root.PrimStrike={W,fresh,realCue,judge,resolve,miss};
 })(typeof window==='object'?window:globalThis);
 (function(root){
@@ -592,7 +603,7 @@ function createGame(random=Math.random){
    if(v>.001){b.vx*=p.desired/v;b.vz*=p.desired/v;}
    b.attackFactor=factor;b.rhythmRevision=null;b.rhythmPlan=null;
   }
-  events.push({type:'strikeResult',side,grade:result.grade,factor:result.factor,combo:state.strikes[side].combo,resonance:state.strikes[side].resonance,x:contact.x,z:contact.z});
+  events.push({type:'strikeResult',side,grade:result.grade,factor:result.factor,combo:state.strikes[side].combo,resonance:state.strikes[side].resonance,delta:result.delta,x:contact.x,z:contact.z});
   return result;
  }
  function settlePending(b){
@@ -605,13 +616,16 @@ function createGame(random=Math.random){
   const attempt={time:rhythm.time,revision:rhythm.revision};
   const pending=b.pendingStrike;
   if(pending&&pending.side===side&&state.elapsed<=pending.expires&&pending.revision===attempt.revision){
-   b.pendingStrike=null;const grade=Strike.judge(attempt,pending);
+   const grade=Strike.judge(attempt,pending);if(grade==='OFF BEAT')return false;
+   b.pendingStrike=null;
    publishStrike(side,grade,b,pending,true,rhythm);return true;
   }
   const imp=H.nextImpact(b,C,.001),plan=b.rhythmPlan;
   if(!imp||imp.side!=='paddle'||imp.time>Strike.W.approach||side!==(b.vx<0?0:1)||!Strike.realCue(plan)||plan.side!=='paddle'||b.strikeAttempt||b.rhythmRevision!==rhythm.revision)return false;
+  const until=(plan.target-attempt.time)/rhythm.rate;
+  if(until>Strike.W.early||until< -Strike.W.late||imp.time>Strike.W.contact){events.push({type:'strikeWait',side,early:until>Strike.W.early});return false;}
   b.strikeAttempt={...attempt,side,cueTime:plan.target};
-  events.push({type:'strikeArm',side,early:(plan.target-attempt.time)/rhythm.rate>Strike.W.early});return true;
+  events.push({type:'strikeArm',side});return true;
  }
  function step(dt,input={keys:[0,0],targets:[null,null]}){
   if(!['play','serve'].includes(state.phase))return;state.elapsed+=dt;
@@ -653,7 +667,7 @@ function createGame(random=Math.random){
       let grade='AUTO',factor=1;
       if(b.main){settlePending(b);const attempt=b.strikeAttempt;b.strikeAttempt=null;
        if(enabled&&human&&Strike.realCue({kind:timing.cue,target:timing.cueTime})&&Math.abs(rhythm.time+contactT*rhythm.rate-timing.cueTime)<=.13*rhythm.rate){
-        const contact={side:i,x:b.x,z:b.z,time:rhythm.time+contactT*rhythm.rate,cueTime:timing.cueTime,rate:rhythm.rate,revision:rhythm.revision,expires:state.elapsed+Strike.W.late};
+        const contact={side:i,x:b.x,z:b.z,time:rhythm.time+contactT*rhythm.rate,cueTime:timing.cueTime,rate:rhythm.rate,revision:rhythm.revision,expires:state.elapsed+Math.max(0,Math.min(Strike.W.late,(timing.cueTime-rhythm.time-contactT*rhythm.rate)/rhythm.rate+Strike.W.late))};
         if(attempt){const hit=publishStrike(i,Strike.judge(attempt,contact),b,contact);grade=hit.grade;factor=hit.factor;}
         else{b.pendingStrike=contact;grade='PENDING';}
        }else if(enabled&&human)grade='FREE';
@@ -670,7 +684,7 @@ function createGame(random=Math.random){
     else if(cross&&b.main&&power.affects('phantom',i)){events.push({type:'phantomPass',side:i,x:b.x,z:contactZ});power.contact(b,i);}
     if(Math.abs(b.x)>C.halfX+.55){if(b.main){point=b.x>0?0:1;break;}b.x=b.x>0?-C.halfX:C.halfX;}
   }
-  if(point>=0){settlePending(main);Strike.miss(state.strikes[1-point]);state.score[point]++;state.serve=point===0?-1:1;events.push({type:'point',side:point,miss:{...state.balls[0]}});if(state.matchRule==='seven'&&state.score[point]>=C.maxScore)finish('seven');else beginServe();}
+  if(point>=0){settlePending(main);const resonanceDelta=Strike.miss(state.strikes[1-point]);state.score[point]++;state.serve=point===0?-1:1;events.push({type:'point',side:point,resonanceDelta,miss:{...state.balls[0]}});if(state.matchRule==='seven'&&state.score[point]>=C.maxScore)finish('seven');else beginServe();}
  }
  reset();return {state,reset,start,pause,finish,step,strike,trigger,half,clearEvent,spawnPickup:(kind)=>power.spawn(kind,true),drain:()=>events.splice(0)};
 }
@@ -704,12 +718,12 @@ function sourceFor(track,base){
  const url=resolveURL(track.url,base);if(!url)throw Error('Invalid media source');return {url,objectUrl:null};
 }
 function next(index,direction,length){return ((index+direction)%length+length)%length;}
-// The rating estimates track challenge using the same intensity envelope that drives collision speed.
+// Offline estimates from actual spectral drive, sustained speed, changes and onset density; two ratings are calibrated by playtest.
+const difficulty={"thompsontwinsxpumpupthejam":3,"joshwinkxbloodrave":3,"no4matxaphextwin":3,"darudexdahool":4,"onlyxcamebackhaunted":5,"blackmerlinxrythmdevice":3,"sebaxomnitrio":5,"disturbedxnin":5,"egguwugywhoamitoyou":3,"egguwugyopticalinfinity":3,"frontierpyshxpumpupthevolume":2,"keifergr33njetset1999":3,"danceinspace":3,"fsolwehaveexplosive":2,"gloomcvlt":2,"flukeatombomb":2,"comtruisesubsonic":2,"graphics":4,"1800umenmadonna":2,"simianmobilediscotitsandacidalteredstates":2,"gesaffelsteinhateorglory":4,"virtualself":3};
 function describe(track){
  const a=Uint8Array.from(atob(track.intensity||''),c=>c.charCodeAt(0)),hz=track.intensityHz||5;
  let mean=.42,high=0;if(a.length){mean=a.reduce((s,v)=>s+v,0)/(255*a.length);high=a.reduce((s,v)=>s+(v>=200),0)/a.length;}
- const tempo=Math.max(0,Math.min(1,(track.bpm-110)/65)),score=.52*mean+.28*high+.20*tempo+(track.grid===false?.09:0);
- const rating=score<.46?2:score<.55?3:score<.64?4:5;
+ const rating=difficulty[track.id]??(mean<.32?2:mean<.55?3:4);
  const seconds=Math.max(0,Number(track.seconds)||0),length=Math.min(15,seconds),window=Math.max(1,Math.round(length*hz)),lo=Math.min(a.length,Math.round(Math.min(10,seconds*.1)*hz)),hi=Math.max(lo,a.length-window-Math.round(Math.min(6,seconds*.04)*hz));
  let best=0,peak=-1;for(let i=lo;i<=hi&&i+window<=a.length;i+=Math.max(1,Math.round(hz))){let v=0;for(let j=i;j<i+window;j++)v+=a[j];if(v>peak){peak=v;best=i;}}
  return {rating,label:['','LOW','MODERATE','CHALLENGING','HARD','EXTREME'][rating],mean,seconds,previewStart:Math.min(Math.max(0,seconds-length),best/hz),previewLength:length};
@@ -720,7 +734,7 @@ root.EODCatalog={tracks:catalog,sourceFor,resolveURL,next,describe};
 <script id="app">
 (()=>{
 'use strict';
-const {C,clamp,spec,createGame}=window.PrimPongConcept,$=id=>document.getElementById(id);
+const {C,clamp,spec,createGame,topFive}=window.PrimPongConcept,$=id=>document.getElementById(id);
 const Power=window.PrimPower,game=createGame(),s=game.state,cv=$('court'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
 const keys=new Set(),targets=[null,null],particles=[],sparks=[];const pointers=new Map();let chaos=true,sound=false,audio=null,mode='bot',last=performance.now(),acc=0,recorded=false,mediaEditing=false,mediaActive=false;let screen='lobby',matchRule='seven',matchLoading=false,buffering=false,preview=null,matchEndTime=0,matchGeneration=0,loadDeadline=0;
  const video=$('backdrop-video'),music=$('music-track');
@@ -995,13 +1009,17 @@ function drawPings(dt){
  }
 }
 function receiving(){
- const b=s.balls[0];if(!harmonicEnabled||s.phase!=='play'||!b)return null;
+ const b=s.balls[0],source=trackSource();if(!harmonicEnabled||s.phase!=='play'||!b||!source||buffering)return null;
+ const rate=Number(source.playbackRate)||1,clock=source.currentTime,pending=b.pendingStrike;
+ if(pending&&pending.revision===revision&&s.elapsed<=pending.expires){
+  const until=(pending.cueTime-clock)/pending.rate;
+  if(until>=-Strike.W.late&&until<=Strike.W.early)return {side:pending.side,time:0,z:pending.z,aligned:true,cue:true,until,open:true,armed:false,late:true};
+ }
  const imp=Harm.nextImpact(b,C,.001);if(!imp||imp.side!=='paddle')return null;
  const side=b.vx<0?0:1;if(side===1&&s.mode==='bot')return null;
- const rate=trackSource()?.playbackRate||1,plan=b.rhythmPlan,clock=trackSource()?.currentTime??s.elapsed;
- const cue=Strike.realCue(plan)&&plan.side==='paddle',until=cue?(plan.target-clock)/rate:Infinity;
+ const plan=b.rhythmPlan,cue=b.rhythmRevision===revision&&Strike.realCue(plan)&&plan.side==='paddle',until=cue?(plan.target-clock)/rate:Infinity;
  const z=b.z+b.vz*imp.time,aligned=Math.abs(z-s.paddles[side].z)<=game.half(side)+C.ball*.7&&(!s.power.active||s.power.active.kind!=='phantom'||s.power.active.target!==side||(z-s.paddles[side].z)/game.half(side)<=-.55);
- return {side,time:imp.time,z,aligned,cue,until,open:cue&&until<=Strike.W.early&&until>=-.035&&imp.time<=.20,armed:!!b.strikeAttempt};
+ return {side,time:imp.time,z,aligned,cue,until,open:cue&&until<=Strike.W.early&&until>=-Strike.W.late&&imp.time<=Strike.W.contact,armed:!!b.strikeAttempt,late:false};
 }
 function drawInterceptCue(){
  const r=receiving();if(!r||r.time>Strike.W.approach)return;
@@ -1012,7 +1030,7 @@ function drawInterceptCue(){
  ctx.beginPath();ctx.arc(p[0],p[1],12+(1-f)*42,0,2*Math.PI);ctx.stroke();
  ctx.beginPath();ctx.arc(p[0],p[1],17,-Math.PI/2,-Math.PI/2+Math.PI*2*f);ctx.stroke();
  ctx.globalAlpha=1;ctx.fillStyle=ctx.strokeStyle;ctx.font='bold 15px monospace';ctx.textAlign=r.side===0?'left':'right';
- const label=r.armed?'STRIKE ARMED':!r.aligned?'ALIGN PADDLE':!r.cue?'FREE RETURN':r.open?'STRIKE NOW':'STRIKE IN '+Math.max(0,Math.ceil(r.until*1000))+' ms';
+ const label=r.armed?'STRIKE ARMED':!r.aligned?'ALIGN PADDLE':!r.cue?'FREE RETURN':r.open?'STRIKE NOW':'STRIKE IN '+Math.max(0,Math.ceil((r.until-Strike.W.early)*1000))+' ms';
  ctx.fillText(label,p[0]+(r.side===0?25:-25),p[1]-23);ctx.restore();
 }
 function strikeInput(side){
@@ -1022,16 +1040,20 @@ function strikeInput(side){
  events();return accepted;
 }
 function syncStrikeDeck(r){
- $('strike-deck').hidden=!harmonicEnabled;$('strike-side2').hidden=s.mode!=='local';
+ const deck=$('strike-deck'),side2=$('strike-side2');if(deck.hidden===harmonicEnabled)deck.hidden=!harmonicEnabled;if(side2.hidden===(s.mode==='local'))side2.hidden=s.mode!=='local';
  for(let i=0;i<2;i++){
-  const stat=s.strikes[i],n=i+1,button=$(i===0?'strike-p1':'strike-p2'),active=r?.side===i&&r.open&&!r.armed;
-  $('resonance-'+n).textContent=Math.round(stat.resonance)+'%';$('resonance-bar-'+n).style.width=stat.resonance+'%';
-  $('strike-combo-'+n).textContent=stat.combo+'× · '+(stat.opportunities?Math.round(stat.hits/stat.opportunities*100)+'% HIT':'— HIT');
-  button.disabled=!harmonicEnabled||!canAdvance()||s.phase!=='play';button.dataset.open=String(!!active);
+  const stat=s.strikes[i],n=i+1,button=$(i===0?'strike-p1':'strike-p2'),active=r?.side===i&&r.open&&r.aligned&&!r.armed,disabled=!harmonicEnabled||!canAdvance()||s.phase!=='play';
+  const put=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value;};
+  put('resonance-'+n,Math.round(stat.resonance)+'%');const bar=$('resonance-bar-'+n),width=stat.resonance+'%';if(bar.style.width!==width)bar.style.width=width;
+  put('strike-combo-'+n,stat.combo+'× · '+(stat.opportunities?Math.round(stat.hits/stat.opportunities*100)+'% HIT':'— HIT'));
+  const delta=stat.lastDelta||0,grade=stat.last==='READY'?'READY':stat.last+(delta?' '+(delta>0?'+':'')+delta+'%':'');
+  put('strike-grade-'+n,active?'STRIKE NOW':r?.side===i&&r.armed?'ARMED':grade);
+  const gradeEl=$('strike-grade-'+n),good=String(active||delta>0);if(gradeEl.dataset.good!==good)gradeEl.dataset.good=good;
+  if(button.disabled!==disabled)button.disabled=disabled;const flag=String(!!active);if(button.dataset.open!==flag)button.dataset.open=flag;
  }
 }
 function harmonicStatus(){
- const r=receiving(),open=!!(r?.open&&r.aligned&&!r.armed);syncStrikeDeck(r);
+ const r=receiving(),open=!!(r?.open&&r.aligned&&!r.armed);
  $('intensity-number').textContent=harmonicEnabled?Math.round(intensityLevel*100)+'% · '+Math.hypot(s.balls[0]?.vx||0,s.balls[0]?.vz||0).toFixed(1)+' u/s':'CLASSIC';
  $('intensity-bar').style.width=(harmonicEnabled?intensityLevel*100:0)+'%';
  $('rhythm-strike').textContent=!harmonicEnabled?'CLASSIC RETURN':r?.armed?'STRIKE ARMED':open?'STRIKE NOW':s.elapsed<returnFeedbackUntil?returnFeedback:r&&r.time<.85?(r.cue?'WAIT FOR CUE':'FREE RETURN'):'TRACK THE PRIM';
@@ -1238,7 +1260,7 @@ for(const el of [video,music]){
  el.addEventListener('ended',()=>{if(activeElement!==el||trackFailed)return;if(preview){stopPreview('Sample complete.');return;}if(screen==='match'&&['serve','play','pause'].includes(s.phase)){matchEndTime=Number.isFinite(el.duration)?el.duration:el.currentTime;game.finish('track');events();status();}else if(matchLoading)abortMedia('Track ended before the match could start.');});
 }
 function clearRound(){$('record-result').hidden=true;clearHarmonic();staleAt=-100;recorded=false;particles.length=sparks.length=trail.length=0;trailClock=0;artifactGate=-1;clearErrors();resetInput();acc=0;matchEndTime=0;}
-function showLobby(msg='Position your paddle; strike to the music.',error=false){
+function showLobby(msg='Return on beat to charge; strike on the cue to amplify.',error=false){
  matchGeneration++;matchLoading=false;resumePending=false;preview=null;loadDeadline=0;mediaEditing=false;releaseTrack();screen='lobby';game.reset(mode,chaos,matchRule);clearRound();$('cabinet').hidden=true;$('lobby').hidden=false;$('match-instructions').hidden=true;$('media-dock').hidden=true;toggleRecords(false);$('media-open').setAttribute('aria-expanded','false');syncLobby();lobbyMessage(msg,error);
 }
 function launchRound(){
@@ -1250,7 +1272,7 @@ function beginRound(){
  if(!matchLoading||!activeElement||activeElement.paused||activeElement.readyState<2||activeElement.ended)return;
  matchLoading=false;screen='match';buffering=false;mediaEditing=false;resumePending=false;loadDeadline=0;
  $('lobby').hidden=true;$('cabinet').hidden=false;$('match-instructions').hidden=false;$('media-dock').hidden=true;syncLobby();
- $('match-track').textContent=(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+' / '+(tracks[trackIndex].credit||'Artist credit not supplied');$('match-difficulty').textContent='DIFFICULTY '+trackInfo[trackIndex].rating+'/5';activeElement.muted=false;mediaActive=activeElement===video;video.hidden=!mediaActive;game.reset(mode,chaos,matchRule);clearRound();game.start();cv.focus({preventScroll:true});status();harmonicStatus();mediaMessage('Playing '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'.');
+ $('match-track').textContent=(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+' / '+(tracks[trackIndex].credit||'Artist credit not supplied');$('match-difficulty').textContent='DIFFICULTY '+trackInfo[trackIndex].rating+'/5';activeElement.muted=false;mediaActive=activeElement===video;video.hidden=!mediaActive;game.reset(mode,chaos,matchRule);clearRound();game.start();cv.focus({preventScroll:true});status();syncStrikeDeck(receiving());harmonicStatus();mediaMessage('Playing '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'.');
 }
 function matchClock(){if(s.phase==='over')return matchEndTime;return Math.max(0,Number(activeElement?.currentTime)||0);}
 function canAdvance(){return screen==='match'&&['play','serve'].includes(s.phase)&&activeElement&&!activeElement.paused&&!activeElement.ended&&activeElement.readyState>=2&&!buffering&&!trackFailed;}
@@ -1279,10 +1301,10 @@ $('track-volume').addEventListener('input',()=>{volume=clamp(Number($('track-vol
 $('media-brightness').addEventListener('input',()=>{video.style.filter='brightness('+clamp(Number($('media-brightness').value)/100,.3,1)+') saturate(.80)';});
 window.addEventListener('pagehide',e=>{if(!e.persisted)releaseTrack();});
 
-function events(){for(const e of game.drain()){if(e.type==='hit'&&e.main&&e.grade&&e.grade!=='AUTO'){if(e.grade==='FREE'){returnFeedback='FREE RETURN';returnFeedbackUntil=s.elapsed+.7;}}if(e.type==='strikeArm'){returnFeedback=e.early?'EARLY INPUT':'STRIKE ARMED';returnFeedbackUntil=s.elapsed+.85;}
- if(e.type==='strikeResult'){returnFeedback='P'+(e.side+1)+' / '+e.grade+(e.factor>1?' · +'+Math.round((e.factor-1)*100)+'% POWER':'');returnFeedbackUntil=s.elapsed+1.25;if(e.factor>1){addSparks(e.x,e.z);cubePulse=1;tone('event');}}
+function events(){for(const e of game.drain()){if(e.type==='hit'&&e.main&&e.grade&&e.grade!=='AUTO'){if(e.grade==='FREE'){returnFeedback='FREE RETURN';returnFeedbackUntil=s.elapsed+.7;}}if(e.type==='strikeWait'){returnFeedback='WAIT FOR CUE';returnFeedbackUntil=s.elapsed+.35;}if(e.type==='strikeArm'){returnFeedback='STRIKE ARMED';returnFeedbackUntil=s.elapsed+.85;}
+ if(e.type==='strikeResult'){returnFeedback='P'+(e.side+1)+' / '+e.grade+(e.delta?' · '+(e.delta>0?'+':'')+e.delta+'% RES':'')+(e.factor>1?' · +'+Math.round((e.factor-1)*100)+'% POWER':'');returnFeedbackUntil=s.elapsed+1.25;if(e.factor>1){addSparks(e.x,e.z);cubePulse=1;tone('event');}}
  if(e.type==='power'){addSparks(e.x,e.z);tone('event');if(e.kind==='particle')particleBurst(e.target);}if(e.type==='powerEnd'){particles.length=0;}if(e.type==='phantomPass'){returnFeedback='PHANTOM: TOP EDGE';returnFeedbackUntil=s.elapsed+1.1;}if(e.type==='event'){artifactGate=-1;if(e.kind==='error')showErrors();else clearErrors();if(e.kind==='grief')particleBurst();tone('event');}if(e.type==='eventEnd'){clearErrors();if(s.event!=='grief')particles.length=0;}if(e.type==='hit'){addSparks(e.x,e.z);if(e.main){tone('hit');if(harmonicEnabled&&(e.side===0||s.mode==='local'))integrity=Harm.integrity(integrity,'hit',e.side,s.mode);}}
- if(harmonicEnabled&&e.main&&(e.type==='hit'||e.type==='wall')){collisionText=(e.type==='wall'?'WALL':'RETURN')+' / '+(e.synced?e.cue+' LOCKED':e.cue?'OFF GRID':'FREE');impactPing(e);if(e.synced&&e.type==='wall'){addSparks(e.x,e.z);tone('hit');}}if(e.type==='point'){if(harmonicEnabled){integrity=Harm.integrity(integrity,'point',e.side,s.mode);if(e.side===1||s.mode==='local'){warpAge=0;missGhost=e.miss;artifactGate=-1;collisionText='SYNC LOST';setRate(1);}else collisionText='REGION RECOVERING';}trail.length=0;trailClock=0;tone('point');clearErrors();particles.length=0;}if(e.type==='over'){finishRound();saveWin();}if(e.type==='upgrade')tone('event');}}
+ if(harmonicEnabled&&e.main&&(e.type==='hit'||e.type==='wall')){collisionText=(e.type==='wall'?'WALL':'RETURN')+' / '+(e.synced?e.cue+' LOCKED':e.cue?'OFF GRID':'FREE');impactPing(e);if(e.synced&&e.type==='wall'){addSparks(e.x,e.z);tone('hit');}}if(e.type==='point'){if(harmonicEnabled){integrity=Harm.integrity(integrity,'point',e.side,s.mode);if(e.side===1||s.mode==='local'){warpAge=0;missGhost=e.miss;artifactGate=-1;collisionText='SYNC LOST';returnFeedback='MISS'+(e.resonanceDelta?' · '+e.resonanceDelta+'% RES':'');returnFeedbackUntil=s.elapsed+1.4;setRate(1);}else collisionText='REGION RECOVERING';}trail.length=0;trailClock=0;tone('point');clearErrors();particles.length=0;}if(e.type==='over'){finishRound();saveWin();}if(e.type==='upgrade')tone('event');}}
 function start(){if(mediaEditing||screen!=='match')return;if(s.phase==='pause'){resumeRound();return;}if(s.phase==='over'){launchRound();}}
 function reset(){if(screen==='match')showLobby('Round reset. Select a track to play.');}
 $('start').addEventListener('click',start);$('pause').addEventListener('click',()=>{if(mediaEditing)return;if(s.phase==='pause')resumeRound();else pauseRound();});
@@ -1323,6 +1345,7 @@ let ui=0,lastDraw=-Infinity,renderAge=0,renderKey="";function frame(now){
   }
   renderAge=Math.min(.10,renderAge+dt);const key=s.phase+'|'+mediaActive+'|'+harmonicEnabled,active=s.phase==='play'||s.phase==='serve'||warpAge<1.38;
   if(key!==renderKey||(active&&now-lastDraw>=1000/60-.8)){draw(s.phase==='pause'||buffering?0:renderAge);renderKey=key;renderAge=0;lastDraw=now;}
+  syncStrikeDeck(receiving());
   if(now-ui>80){ui=now;status();harmonicStatus();}
  }else{acc=0;renderKey='';}
  requestAnimationFrame(frame);
