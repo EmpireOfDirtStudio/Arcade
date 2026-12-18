@@ -5,9 +5,9 @@ const ELSWEYR_GAMES = [
   {
     slug: 'prim-pong',
     title: 'PRIMPONG',
-    version: 'HARMONIC 06.1',
+    version: 'ORBIT ARENA PLAYTEST',
     genre: 'RHYTHM PADDLE · SOLO / LOCAL 2P',
-    description: 'Choose a soundtrack, preview its music and difficulty, then rally a prim through rhythmic physics and sim grief. Race to seven or survive the full track.'
+    description: 'Choose a soundtrack and rally through a beat-reactive chamber, complete with original orbital graphics, harmonic impacts and sim grief. Race to seven or survive the full track.'
   },
   {
     slug: 'ban-evader',

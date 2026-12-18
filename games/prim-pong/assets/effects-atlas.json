@@ -1,0 +1,1 @@
+{"image":"effects-atlas.webp","width":1536,"height":1024,"grid":{"columns":4,"rows":3,"bounds":"rounded cell boundaries"},"indices":["wall-shockwave","paddle-hit","intercept-reticle","harmonic-lock","scanline-corruption","electrical-burst","checker-corruption","fragmented-cubes","grief-smiley","grief-skull","grief-angry","grief-warning"]}
