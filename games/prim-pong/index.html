@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zwBz4kylkmkdaA79cjle9XpXxyaHF8xLhphrIqZEM18=' 'sha256-r1YAkt1LukXr8FPdmgOdxtgmoIwuPerXQ8RFtH1l/yA=' 'sha256-7OdRWMHSy9SGuX4khcSOWf1Ok1Jxnte2sguZmUUJRwI=' 'sha256-nojv4/FkQUBTeykz7d3TMq9Wor6YIzgR1939WDxMHi8=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pAeJeUNeXnHtkCsB6HaM3FjYfYDLvzJkVJul0SN2wHQ='; style-src 'sha256-IMdZsb099ztYx5jXZsjJHHwMiF7co+KvKddw8eKPG88='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>PRIMPONG / ORBIT — Resonance Playtest</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zwBz4kylkmkdaA79cjle9XpXxyaHF8xLhphrIqZEM18=' 'sha256-54FFhvTaFmePCg3/ETFNelKJvVr6xQ7zqreoCFMm27k=' 'sha256-7OdRWMHSy9SGuX4khcSOWf1Ok1Jxnte2sguZmUUJRwI=' 'sha256-UgARcglWyzTtkZeCDjv9DommfCwlWNfZ5kz408afh0I=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pAeJeUNeXnHtkCsB6HaM3FjYfYDLvzJkVJul0SN2wHQ='; style-src 'sha256-+18egWpDpwvHVc7oKbG9dcmE1wWiDaxc1eXikWACtCw='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PRIMPONG / ORBIT — Resonance Records Playtest</title>
 <meta name="description" content="PRIMPONG / ORBIT — a rhythm-reactive prim rally. An Elsweyr original by Empire of Dirt.">
 <link rel="canonical" href="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
 <meta property="og:type" content="website">
@@ -249,6 +249,21 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
 .strike-side button:disabled{opacity:.4}
 .strike-side kbd{font:9px var(--mono);padding-left:6px}
 @media(max-width:640px){.strike-side{padding:3px;gap:3px}.strike-info{font-size:8px;gap:5px;flex-wrap:wrap}.strike-side button{font-size:9px;padding:4px}.strike-side kbd{display:none}}
+
+/* One shared compact records panel, available from the lobby or arena. */
+#records[hidden],#record-result[hidden]{display:none!important}
+#records{padding:12px 16px;background:linear-gradient(135deg,#08142b,#18284e);border:1px solid #7693cf;color:#d6e5ff;box-shadow:inset 0 0 0 2px #0e1839}
+#records header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#records h2{font:400 clamp(14px,2vw,23px)/1 var(--orbit-display);color:#c7e8ff}
+#records button,#lobby-scores{background:#142951;color:#eff2c5;border:1px solid #6d92c7;font:11px var(--orbit-display);padding:7px 12px;cursor:pointer}
+#records button:hover,#lobby-scores:hover{background:#d5e1ef;color:#12284a}
+#records .records-table{overflow:auto}
+#records th,#records td{border-color:#48628a;padding:8px 9px;vertical-align:middle}
+#records th{color:#8aafde;white-space:nowrap}
+#records td:nth-child(2),#records td:nth-child(4),#records td:nth-child(5){white-space:nowrap;font-variant-numeric:tabular-nums}
+#records tr:first-child td{color:#f1e2a8}
+#records p{color:#b1c2df;font:11px/1.5 var(--mono);margin:8px 0 0}
+#record-result{color:#fff0af;font:bold 12px var(--mono);margin:4px 0 0}
 </style>
 </head>
 <body class="orbit-lobby"><main class="wrap">
@@ -296,7 +311,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
    </div>
   </section>
  </div>
- <div class="orbit-keys"><span><b>↑ / ↓</b> TRACK</span><span><b>P</b> SAMPLE</span><span><b>M</b> MATCH SETUP</span><span><b>ENTER</b> PLAY</span><span><b>W/S · ↑/↓</b> PADDLES</span><span><b>SPACE / CLICK</b> STRIKE · <b>ESC</b> PAUSE</span></div>
+ <div class="orbit-keys"><button id="lobby-scores" type="button" aria-expanded="false" aria-controls="records">TOP FIVE</button><span><b>↑ / ↓</b> TRACK</span><span><b>P</b> SAMPLE</span><span><b>M</b> MATCH SETUP</span><span><b>ENTER</b> PLAY</span><span><b>W/S · ↑/↓</b> PADDLES</span><span><b>SPACE / CLICK</b> STRIKE · <b>ESC</b> PAUSE</span></div>
 </section>
 
 <div class="cabinet-grid" id="cabinet" hidden>
@@ -309,19 +324,19 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
 <div class="event" id="event" hidden></div>
 <div class="stage-bottom"><span id="status">PADDLE CONTROL READY</span><span id="speed">PRIM VELOCITY —</span></div>
 <div class="notice-stack" id="notice" hidden aria-label="Simulated script debug errors"></div>
-<div class="dialog" id="dialog"><div><b id="dialog-title">Rez the prim.</b><p id="dialog-copy">Move the paddle to intercept the cube. The music drives speed and impact timing. First to seven. SPACE / ESC pauses.</p></div><div class="dialog-actions"><button class="primary" id="start">RESUME</button><button id="return-lobby">TRACK DIRECTORY</button><button id="media-open-pause" class="media-open">AUDIO SETTINGS</button></div></div>
+<div class="dialog" id="dialog"><div><b id="dialog-title">Rez the prim.</b><p id="dialog-copy">Move the paddle to intercept the cube. The music drives speed and impact timing. First to seven. SPACE / ESC pauses.</p><p id="record-result" role="status" hidden></p></div><div class="dialog-actions"><button class="primary" id="start">RESUME</button><button id="return-lobby">TRACK DIRECTORY</button><button id="media-open-pause" class="media-open">AUDIO SETTINGS</button></div></div>
 </div>
 <div class="harmonic-readout" aria-live="off"><span id="harmonic-clock">HARMONIC / PLAYLIST READY</span><span id="harmonic-collision">AWAITING COLLISION</span><span class="integrity">INTENSITY <strong id="intensity-number">0%</strong><span class="integrity-meter"><span id="intensity-bar"></span></span></span><strong id="rhythm-strike">TRACK THE PRIM</strong><span class="integrity">INTEGRITY <strong id="integrity-number">100%</strong><span class="integrity-meter"><span id="integrity-bar"></span></span></span></div>
 <div class="strike-deck" id="strike-deck">
  <div class="strike-side"><div class="strike-info"><span>P1 RESONANCE</span><strong id="resonance-1">0%</strong><span id="strike-combo-1">0× · — HIT</span></div><div class="res-meter"><span id="resonance-bar-1"></span></div><button id="strike-p1" type="button" aria-label="Player one beat strike" title="Space or mouse click just before impact">STRIKE <kbd>SPACE</kbd></button></div>
  <div class="strike-side side2" id="strike-side2" hidden><div class="strike-info"><span>P2 RESONANCE</span><strong id="resonance-2">0%</strong><span id="strike-combo-2">0× · — HIT</span></div><div class="res-meter"><span id="resonance-bar-2"></span></div><button id="strike-p2" type="button" aria-label="Player two beat strike" title="Enter or mouse click just before impact">STRIKE <kbd>ENTER</kbd></button></div>
  </div>
-<div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="test-pickup" title="Spawn a collectible pickup after the first return">TEST PICKUP</button><button id="sound" aria-pressed="false">SFX OFF</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false">TOP FIVE</button></div></div>
+<div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="test-pickup" title="Spawn a collectible pickup after the first return">TEST PICKUP</button><button id="sound" aria-pressed="false">SFX OFF</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false" aria-controls="records">TOP FIVE</button></div></div>
 <section class="media-dock" id="media-dock" hidden aria-label="Match audio settings"><div class="media-head"><h2>MATCH AUDIO / VIDEO</h2><button id="media-done" class="primary">DONE</button></div><div class="catalog-options"><label for="track-volume">VOLUME <input id="track-volume" type="range" min="0" max="100" value="45"></label><label for="media-brightness">VIDEO BRIGHTNESS <input id="media-brightness" type="range" min="30" max="100" value="62"></label></div><p id="track-status" role="status"></p></section><audio id="music-track" preload="none" controlslist="nodownload noremoteplayback" disableremoteplayback draggable="false" hidden></audio>
 </section>
 </div>
 <div class="instructions" id="match-instructions" hidden><span><b>W / S</b> P1</span><span><b>↑ / ↓</b> P2 / solo</span><span><b>MOUSE / TOUCH</b> Direct control</span><span><b>SPACE / CLICK</b> P1 strike · <b>ENTER</b> P2 strike · <b>ESC</b> Pause</span><span><b>4 RETURNS</b> Paddle upgrade</span><span><b>TRACK END</b> Leading score wins</span></div>
-<section class="records" id="records" hidden><h2>LOCAL MATCH RECORDS</h2><table><thead><tr><th>ALIAS</th><th>RESULT</th><th>BEST RALLY</th></tr></thead><tbody id="rows"></tbody></table><p>Classic-mode records are browser-local only. Harmonic playtests are unranked; the existing SL region scoreboard is not connected.</p></section>
+<section class="records" id="records" hidden aria-label="Top five local match records"><header><h2>TOP FIVE / MATCH RECORDS</h2><button id="records-close" type="button">CLOSE ×</button></header><div class="records-table"><table><thead><tr><th>RANK / ALIAS</th><th>SCORE</th><th>TRACK / MODE</th><th>BEAT HIT</th><th>RALLY</th></tr></thead><tbody id="rows"></tbody></table></div><p>Ranked solo wins with grief on. Sorted by point share, points won, beat hit rate, then best rally. Test events and local 2P are excluded.</p><p id="record-storage" role="status"></p></section>
 <footer class="footer"><span>AN ELSWEYR ORIGINAL BY EMPIRE OF DIRT</span><span>ORBIT · ARENA PLAYTEST</span></footer>
 </main>
 <script id="harmonic-rules">
@@ -414,6 +429,41 @@ root.PrimHarmonic={parseCues,nextImpact,plan,retime,lastPulse,warpRate,integrity
 })(typeof window==='object'?window:globalThis);
 </script>
 <script id="rules">
+(function(root){
+'use strict';
+const LIMIT=5,KEY='elsweyr.primpong.orbit.top5.v1',LEGACY='elsweyr.primpong.2d5.concept';
+const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+const clip=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'';
+function clean(r){
+ if(!r||typeof r!=='object')return null;
+ const legacy=r.won===undefined&&integer(r.conceded,0,6);
+ const name=clip(r.name,20),won=legacy?7:r.won,lost=r.conceded,rally=r.rally,hits=legacy?0:r.hits,attempts=legacy?0:r.attempts;
+ const mode=legacy?'classic':r.mode,rule=legacy?'seven':r.rule,reason=legacy?'seven':r.reason;
+ if(!name||!integer(won,1,100000)||!integer(lost,0,won-1)||!integer(rally,0,100000)||!integer(attempts,0,100000)||!integer(hits,0,attempts)||!['rhythm','classic'].includes(mode)||!['seven','track'].includes(rule)||!['seven','track'].includes(reason)||reason==='seven'&&(rule!=='seven'||won!==7)||rule==='seven'&&reason==='track'&&won>=7||mode==='classic'&&(hits||attempts))return null;
+ return {name,won,conceded:lost,rally,hits,attempts,mode,rule,reason,track:legacy?'Legacy match':clip(r.track,120)||'Unknown track'};
+}
+function share(r){return r.won/(r.won+r.conceded);}
+function accuracy(r){return r.attempts?r.hits/r.attempts:0;}
+function compare(a,b){return share(b)-share(a)||b.won-a.won||accuracy(b)-accuracy(a)||b.rally-a.rally;}
+function top(list,entry){
+ const rows=(Array.isArray(list)?list:[]).slice(0,1000).map(clean).filter(Boolean),newRow=clean(entry);if(newRow)rows.push(newRow);
+ rows.sort(compare);const seen=new Set(),out=[];for(const r of rows){const alias=r.name.toLowerCase();if(seen.has(alias))continue;seen.add(alias);out.push(r);if(out.length===LIMIT)break;}return out;
+}
+function fromMatch(state,meta){
+ if(!state||state.phase!=='over'||state.mode!=='bot'||state.tested||!state.chaos||!Array.isArray(state.score)||state.score[0]<=state.score[1])return null;
+ const stat=state.strikes?.[0];
+ return clean({name:clip(meta.name,20)||'Guest',won:state.score[0],conceded:state.score[1],rally:state.best,hits:meta.rhythm?stat?.hits:0,attempts:meta.rhythm?stat?.opportunities:0,mode:meta.rhythm?'rhythm':'classic',rule:state.matchRule,reason:state.endReason,track:meta.track});
+}
+function read(storage){
+ try{const current=storage.getItem(KEY);if(current!==null)return {rows:top(JSON.parse(current)),persistent:true};const legacy=storage.getItem(LEGACY);return {rows:top(legacy?JSON.parse(legacy):[]),persistent:true};}catch{return {rows:[],persistent:false};}
+}
+function save(storage,previous,entry){
+ const current=read(storage),rows=top([...current.rows,...(Array.isArray(previous)?previous:[])],entry);
+ try{storage.setItem(KEY,JSON.stringify(rows));return {rows,persistent:true};}catch{return {rows,persistent:false};}
+}
+root.PrimRecords=Object.freeze({KEY,LEGACY,LIMIT,clean,top,fromMatch,read,save,share,accuracy});
+})(typeof window==='object'?window:globalThis);
+
 (function(root){
 'use strict';
 const W=Object.freeze({approach:.85,early:.145,perfect:.065,late:.095,contact:.165});
@@ -624,8 +674,7 @@ function createGame(random=Math.random){
  }
  reset();return {state,reset,start,pause,finish,step,strike,trigger,half,clearEvent,spawnPickup:(kind)=>power.spawn(kind,true),drain:()=>events.splice(0)};
 }
-function topFive(list,entry){const valid=r=>r&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=20&&Number.isInteger(r.conceded)&&r.conceded>=0&&r.conceded<7&&Number.isFinite(r.rally)&&r.rally>=0;const rows=(Array.isArray(list)?list:[]).filter(valid);if(valid(entry))rows.push(entry);rows.sort((a,b)=>a.conceded-b.conceded||b.rally-a.rally);const used=new Set();return rows.filter(r=>{const k=r.name.toLowerCase();if(used.has(k))return false;used.add(k);return true;}).slice(0,5);}
-root.PrimPongConcept={C,clamp,spec,types,createGame,topFive};
+root.PrimPongConcept={C,clamp,spec,types,createGame,topFive:root.PrimRecords.top};
 })(typeof window==='object'?window:globalThis);
 </script>
 <script id="catalog-rules">
@@ -671,7 +720,7 @@ root.EODCatalog={tracks:catalog,sourceFor,resolveURL,next,describe};
 <script id="app">
 (()=>{
 'use strict';
-const {C,clamp,spec,createGame,topFive}=window.PrimPongConcept,$=id=>document.getElementById(id);
+const {C,clamp,spec,createGame}=window.PrimPongConcept,$=id=>document.getElementById(id);
 const Power=window.PrimPower,game=createGame(),s=game.state,cv=$('court'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
 const keys=new Set(),targets=[null,null],particles=[],sparks=[];const pointers=new Map();let chaos=true,sound=false,audio=null,mode='bot',last=performance.now(),acc=0,recorded=false,mediaEditing=false,mediaActive=false;let screen='lobby',matchRule='seven',matchLoading=false,buffering=false,preview=null,matchEndTime=0,matchGeneration=0,loadDeadline=0;
  const video=$('backdrop-video'),music=$('music-track');
@@ -1079,9 +1128,31 @@ function draw(dt){
  drawPowerReadout();
 }
 function tone(kind){if(!sound||!audio)return;try{const o=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;o.type='triangle';o.frequency.setValueAtTime(kind==='hit'?380:kind==='point'?190:620,now);o.frequency.exponentialRampToValueAtTime(kind==='hit'?150:kind==='point'?90:460,now+.12);gain.gain.setValueAtTime(.075,now);gain.gain.exponentialRampToValueAtTime(.001,now+.14);o.connect(gain);gain.connect(audio.destination);o.start(now);o.stop(now+.15);}catch{}}
-let records=[];try{records=topFive(JSON.parse(localStorage.getItem('elsweyr.primpong.2d5.concept')||'[]'));}catch{}
-function updateRecords(){const rows=$('rows');rows.replaceChildren();if(!records.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No completed solo wins.';tr.append(td);rows.append(tr);}else records.forEach(r=>{const tr=document.createElement('tr');for(const x of [r.name,'7 – '+r.conceded,String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});}
-function saveWin(){if(harmonicEnabled)return;if(recorded||s.matchRule!=='seven'||s.mode!=='bot'||s.score[0]!==7||s.tested||!s.chaos)return;recorded=true;const name=$('alias').value.trim().slice(0,20)||'Guest';records=topFive(records,{name,conceded:s.score[1],rally:s.best});try{localStorage.setItem('elsweyr.primpong.2d5.concept',JSON.stringify(records));}catch{}updateRecords();}
+const RecordRules=window.PrimRecords;
+const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
+let board=RecordRules.read(storage),rankAlias='';
+function updateRecords(){
+ const rows=$('rows');rows.replaceChildren();
+ $('record-storage').textContent=board.persistent?'Saved in this browser/viewer. Not shared between avatars or regions.':'Storage unavailable. Records last only for this session.';
+ if(!board.rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No completed ranked solo wins.';tr.append(td);rows.append(tr);return;}
+ board.rows.forEach((r,i)=>{const tr=document.createElement('tr');for(const x of [String(i+1).padStart(2,'0')+' / '+r.name,r.won+' – '+r.conceded,r.track+' · '+(r.mode==='rhythm'?'RHYTHM':'CLASSIC')+' · '+(r.rule==='seven'?'TO 7':'FULL TRACK'),r.mode==='rhythm'&&r.attempts?Math.round(100*RecordRules.accuracy(r))+'% ('+r.hits+'/'+r.attempts+')':'—',String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});
+}
+function toggleRecords(force){
+ const open=typeof force==='boolean'?force:$('records').hidden;
+ $('records').hidden=!open;for(const id of ['scores','lobby-scores'])$(id).setAttribute('aria-expanded',String(open));if(open){const disk=RecordRules.read(storage);if(disk.persistent)board={rows:RecordRules.top([...disk.rows,...board.rows]),persistent:board.persistent};updateRecords();try{$('records').scrollIntoView({block:'nearest'});}catch{}}
+}
+function saveWin(){
+ if(recorded)return;recorded=true;
+ const t=tracks[trackIndex],entry=RecordRules.fromMatch(s,{name:rankAlias,rhythm:harmonicEnabled,track:t.displayTitle||t.title});
+ if(!entry){
+  $('record-result').textContent=s.tested?'UNRANKED · Test event or pickup used':s.mode!=='bot'?'UNRANKED · Local 2P':!s.chaos?'UNRANKED · Grief disabled':'NO RECORD · Solo win required';
+  $('record-result').hidden=false;return;
+ }
+ board=RecordRules.save(storage,board.rows,entry);updateRecords();
+ const rank=board.rows.findIndex(r=>r.name.toLowerCase()===entry.name.toLowerCase()&&JSON.stringify(r)===JSON.stringify(entry));
+ $('record-result').textContent=rank>=0?'TOP FIVE · #'+(rank+1):'MATCH COMPLETE · Existing top five retained';
+ $('record-result').hidden=false;
+}
 function resetInput(){keys.clear();targets.fill(null);pointers.clear();}
 function status(){const pickup=s.power.pickup,active=s.power.active;const phases={ready:'READY TO REZ',serve:'OBJECT REZZING',play:'LIVE / RALLY '+String(s.rally).padStart(2,'0'),pause:'SIM PAUSED',over:'MATCH COMPLETE'};$('score1').textContent=s.score[0];$('score2').textContent=s.score[1];$('phase').textContent=buffering&&['play','serve'].includes(s.phase)?'SYNC BUFFERING':phases[s.phase];$('rally').textContent='BEST RALLY '+String(s.best).padStart(2,'0')+' · '+(s.matchRule==='track'?'FULL TRACK':'FIRST TO 7');$('match-clock').textContent=formatTime(matchClock())+' / '+formatTime(trackInfo[trackIndex].seconds);$('match-progress').value=Math.min(1,matchClock()/Math.max(1,trackInfo[trackIndex].seconds));$('charge').style.width=(s.paddles[0].streak%4*25)+'%';$('name1').textContent=$('alias').value.trim().slice(0,20)||'P1 / LOCAL';$('name2').textContent=s.mode==='bot'?'AFK BOT':'P2 / LOCAL';$('pause').disabled=!['play','serve','pause'].includes(s.phase);$('pause').textContent=s.phase==='pause'?'RESUME':'PAUSE';$('test').disabled=s.phase!=='play';$('test-pickup').disabled=s.phase!=='play'||!Number.isInteger(s.balls[0]?.lastHit)||!!(pickup||active||s.event)||Math.abs(s.balls[0]?.x||0)>3.9;$('world-status').textContent=s.phase==='pause'?'REGION / PAUSED':s.event?'REGION / '+spec[s.event].name:'REGION / ONLINE';$('speed').textContent=s.phase==='play'?'PRIM VELOCITY '+Math.hypot(s.balls[0]?.vx||0,s.balls[0]?.vz||0).toFixed(1)+' m/s':'PRIM VELOCITY —';$('status').textContent=s.paddles[0].boost>0?'P1 UPGRADE '+s.paddles[0].boost.toFixed(1)+'s':s.phase==='serve'?'REZZING IN '+Math.max(1,Math.ceil(s.delay))+'s':'PADDLE CONTROL '+(active?.kind==='invert'&&active.target===0?'REVERSED':s.event==='lag'?'UNSTABLE':'ONLINE');$('event').hidden=!(s.event||pickup||active);$('event').textContent=s.event?spec[s.event].detail+' · '+Math.max(0,s.eventLeft).toFixed(1)+'s':active?Power.spec[active.kind].name+' / P'+(active.target+1)+' · '+Power.spec[active.kind].detail+' · '+active.remaining.toFixed(1)+'s':pickup?Power.spec[pickup.kind].name+' / STRIKE PICKUP':'';$('dialog').hidden=mediaEditing||!(s.phase==='ready'||s.phase==='pause'||s.phase==='over');if(s.phase==='ready'){$('dialog-title').textContent='Rez the prim.';$('dialog-copy').textContent=harmonicEnabled?'Move the paddle to intercept the cube. Position the paddle, then press SPACE or click just before the incoming musical impact. Normal returns still work.':'First to seven. Keep the outlined cube in play.';$('start').textContent='REZ MATCH';}if(s.phase==='pause'){$('dialog-title').textContent='Simulation paused.';$('dialog-copy').textContent='No active clocks are running.';$('start').textContent='RESUME';}if(s.phase==='over'){$('dialog-title').textContent=s.score[0]===s.score[1]?'Draw.':s.score[0]>s.score[1]?'Parcel A wins.':'Parcel B wins.';$('dialog-copy').textContent=s.score.join(' – ')+' · '+(s.endReason==='track'?'TRACK COMPLETE':'SEVEN POINTS')+' · Best rally '+s.best;$('start').textContent='PLAY AGAIN';}}
 const errorMessages=[
@@ -1166,14 +1237,14 @@ for(const el of [video,music]){
  el.addEventListener('error',()=>{if(activeElement!==el||!el.error)return;trackFailed=true;abortMedia('Track unavailable or unsupported. No result recorded; choose another track.');});
  el.addEventListener('ended',()=>{if(activeElement!==el||trackFailed)return;if(preview){stopPreview('Sample complete.');return;}if(screen==='match'&&['serve','play','pause'].includes(s.phase)){matchEndTime=Number.isFinite(el.duration)?el.duration:el.currentTime;game.finish('track');events();status();}else if(matchLoading)abortMedia('Track ended before the match could start.');});
 }
-function clearRound(){clearHarmonic();staleAt=-100;recorded=false;particles.length=sparks.length=trail.length=0;trailClock=0;artifactGate=-1;clearErrors();resetInput();acc=0;matchEndTime=0;}
+function clearRound(){$('record-result').hidden=true;clearHarmonic();staleAt=-100;recorded=false;particles.length=sparks.length=trail.length=0;trailClock=0;artifactGate=-1;clearErrors();resetInput();acc=0;matchEndTime=0;}
 function showLobby(msg='Position your paddle; strike to the music.',error=false){
- matchGeneration++;matchLoading=false;resumePending=false;preview=null;loadDeadline=0;mediaEditing=false;releaseTrack();screen='lobby';game.reset(mode,chaos,matchRule);clearRound();$('cabinet').hidden=true;$('lobby').hidden=false;$('match-instructions').hidden=true;$('media-dock').hidden=true;$('records').hidden=true;$('scores').setAttribute('aria-expanded','false');$('media-open').setAttribute('aria-expanded','false');syncLobby();lobbyMessage(msg,error);
+ matchGeneration++;matchLoading=false;resumePending=false;preview=null;loadDeadline=0;mediaEditing=false;releaseTrack();screen='lobby';game.reset(mode,chaos,matchRule);clearRound();$('cabinet').hidden=true;$('lobby').hidden=false;$('match-instructions').hidden=true;$('media-dock').hidden=true;toggleRecords(false);$('media-open').setAttribute('aria-expanded','false');syncLobby();lobbyMessage(msg,error);
 }
 function launchRound(){
  if(matchLoading)return;if(screen==='match'&&s.phase!=='over')return;
- if(preview)stopPreview('');releaseTrack();screen='lobby';$('lobby').hidden=false;$('cabinet').hidden=true;$('match-instructions').hidden=true;$('records').hidden=true;
- mode=$('mode').value==='local'?'local':'bot';matchRule=$('match-rule').value==='track'?'track':'seven';game.reset(mode,chaos,matchRule);clearRound();configureTrack(tracks[trackIndex]);matchLoading=true;matchGeneration++;syncLobby();lobbyMessage('Loading '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'…');loadMedia(trackIndex,false);
+ if(preview)stopPreview('');releaseTrack();screen='lobby';$('lobby').hidden=false;$('cabinet').hidden=true;$('match-instructions').hidden=true;toggleRecords(false);
+ rankAlias=$('alias').value.trim().slice(0,20)||'Guest';mode=$('mode').value==='local'?'local':'bot';matchRule=$('match-rule').value==='track'?'track':'seven';game.reset(mode,chaos,matchRule);clearRound();configureTrack(tracks[trackIndex]);matchLoading=true;matchGeneration++;syncLobby();lobbyMessage('Loading '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'…');loadMedia(trackIndex,false);
 }
 function beginRound(){
  if(!matchLoading||!activeElement||activeElement.paused||activeElement.readyState<2||activeElement.ended)return;
@@ -1220,7 +1291,8 @@ $('sound').addEventListener('click',async()=>{try{audio??=new (window.AudioConte
 $('test-pickup').addEventListener('click',()=>{game.spawnPickup();events();cv.focus({preventScroll:true});});
 $('test').addEventListener('click',()=>{if(s.event)game.clearEvent();game.trigger(undefined,true);events();cv.focus({preventScroll:true});});
 $('media-open').addEventListener('click',openMedia);$('media-open-pause').addEventListener('click',openMedia);$('media-done').addEventListener('click',doneMedia);
-$('scores').onclick=()=>{let open=$('records').hidden;$('records').hidden=!open;$('scores').setAttribute('aria-expanded',String(open));updateRecords();};
+$('scores').addEventListener('click',()=>toggleRecords());$('lobby-scores').addEventListener('click',()=>toggleRecords());$('records-close').addEventListener('click',()=>toggleRecords(false));
+window.addEventListener('storage',e=>{if(e.key===RecordRules.KEY){const disk=RecordRules.read(storage);if(disk.persistent){board=disk;updateRecords();}}});
 function editable(t){return t&&/^(BUTTON|SELECT|INPUT|TEXTAREA)$/.test(t.tagName);}
 $('strike-p1').addEventListener('click',()=>{strikeInput(0);cv.focus({preventScroll:true});});
 $('strike-p2').addEventListener('click',()=>{strikeInput(1);cv.focus({preventScroll:true});});
