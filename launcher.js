@@ -10,7 +10,7 @@
   });
   const cards=visible.map(game=>{
     const card=entry('a','game');card.href='./games/'+game.slug+'/';card.setAttribute('aria-label','Play '+game.title);
-    const image=entry('img','art');image.src='./games/'+game.slug+'/cover.png';image.alt='Gameplay from '+game.title;image.width=960;image.height=480;image.loading='lazy';image.decoding='async';
+    const image=entry('img','art');image.src='./games/'+game.slug+'/cover.png'+(typeof game.coverRevision==='string'&&/^[a-z0-9-]+$/.test(game.coverRevision)?'?v='+game.coverRevision:'');image.alt=(game.coverRevision?'Cover artwork for ':'Gameplay from ')+game.title;image.width=960;image.height=480;image.loading='lazy';image.decoding='async';
     image.addEventListener('error',()=>{image.hidden=true;card.classList.add('missing-art');},{once:true});
     card.append(image);
     const info=entry('div','info'),heading=entry('div','infoline');heading.append(entry('span','version',game.version),entry('h3','',game.title));info.append(heading,entry('p','genre',game.genre),entry('p','description',game.description),entry('span','play','PLAY GAME'));card.append(info);container.append(card);
