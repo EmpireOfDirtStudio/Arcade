@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+LTfwDbhNYdOxADTqYpF3TkneaBPiSp64JFvFMkJtTY=' 'sha256-aXK77GuCdGTj4EzbIU9eyZItuFGx+p8I5vgHZyzOuHk=' 'sha256-7OdRWMHSy9SGuX4khcSOWf1Ok1Jxnte2sguZmUUJRwI=' 'sha256-WMXa698lqbc1M13bIStLx5MIYznpORwCmeEdObt66fI=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pAeJeUNeXnHtkCsB6HaM3FjYfYDLvzJkVJul0SN2wHQ='; style-src 'sha256-uydbA7KeG72X+LmL0mgYDP+giLlqi9btcH0bkGAYpp4='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>PRIMPONG / ORBIT — Elsweyr Arcade</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x/7ZRT+eABtoZhTtcoSTDJ6yJyGNRr6ewoXxYA1bQfA=' 'sha256-GMX21j6WrGJJrbnAfdJ6+vFyhTND7vomqr59UN3tXZw=' 'sha256-7OdRWMHSy9SGuX4khcSOWf1Ok1Jxnte2sguZmUUJRwI=' 'sha256-E8cVcn+8udeT14csm2yZ3reh1e1PUevyIlXRzUjf4GI=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pAeJeUNeXnHtkCsB6HaM3FjYfYDLvzJkVJul0SN2wHQ='; style-src 'sha256-uydbA7KeG72X+LmL0mgYDP+giLlqi9btcH0bkGAYpp4='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PRIMPONG / ORBIT — Spectral Playtest</title>
 <meta name="description" content="PRIMPONG / ORBIT — a rhythm-reactive prim rally. An Elsweyr original by Empire of Dirt.">
 <link rel="canonical" href="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Elsweyr Arcade">
 <meta property="og:title" content="PRIMPONG / ORBIT">
-<meta property="og:description" content="A rhythm-reactive prim rally. Choose your track and rez a match. An Elsweyr original by Empire of Dirt.">
+<meta property="og:description" content="A spectral prim rally. Collect grief pickups and return the real prim. An Elsweyr original by Empire of Dirt.">
 <meta property="og:url" content="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
 <meta property="og:image" content="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/assets/primpong-orbit-social.png">
 <meta property="og:image:secure_url" content="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/assets/primpong-orbit-social.png">
@@ -276,7 +276,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
     <label for="mode">OPPONENT</label><select id="mode" aria-label="Opponent"><option value="bot">SOLO / AFK BOT</option><option value="local">LOCAL TWO PLAYER</option></select>
     <label for="alias">PLAYER ALIAS</label><input id="alias" maxlength="20" placeholder="Guest">
     <div class="lobby-options orbit-preferences"><button id="orbit-sfx" type="button" aria-pressed="true">MENU SFX ON</button><button id="orbit-motion" type="button" aria-pressed="true">MOTION ON</button></div>
-    <div class="lobby-options"><button id="chaos" aria-pressed="true">CHAOS ON</button><button id="harmonic-toggle" aria-pressed="true">HARMONIC ON</button></div>
+    <div class="lobby-options"><button id="chaos" aria-pressed="true">GRIEF ON</button><button id="harmonic-toggle" aria-pressed="true">SPECTRAL ON</button></div>
    </div>
   </section>
  </div>
@@ -296,7 +296,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
 <div class="dialog" id="dialog"><div><b id="dialog-title">Rez the prim.</b><p id="dialog-copy">Move the paddle to intercept the cube. The music drives speed and impact timing. First to seven. SPACE / ESC pauses.</p></div><div class="dialog-actions"><button class="primary" id="start">RESUME</button><button id="return-lobby">TRACK DIRECTORY</button><button id="media-open-pause" class="media-open">AUDIO SETTINGS</button></div></div>
 </div>
 <div class="harmonic-readout" aria-live="off"><span id="harmonic-clock">HARMONIC / PLAYLIST READY</span><span id="harmonic-collision">AWAITING COLLISION</span><span class="integrity">INTENSITY <strong id="intensity-number">0%</strong><span class="integrity-meter"><span id="intensity-bar"></span></span></span><strong id="rhythm-strike">TRACK THE PRIM</strong><span class="integrity">INTEGRITY <strong id="integrity-number">100%</strong><span class="integrity-meter"><span id="integrity-bar"></span></span></span></div>
-<div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="sound" aria-pressed="false">SFX OFF</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false">TOP FIVE</button></div></div>
+<div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="test-pickup" title="Spawn a collectible pickup after the first return">TEST PICKUP</button><button id="sound" aria-pressed="false">SFX OFF</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false">TOP FIVE</button></div></div>
 <section class="media-dock" id="media-dock" hidden aria-label="Match audio settings"><div class="media-head"><h2>MATCH AUDIO / VIDEO</h2><button id="media-done" class="primary">DONE</button></div><div class="catalog-options"><label for="track-volume">VOLUME <input id="track-volume" type="range" min="0" max="100" value="45"></label><label for="media-brightness">VIDEO BRIGHTNESS <input id="media-brightness" type="range" min="30" max="100" value="62"></label></div><p id="track-status" role="status"></p></section><audio id="music-track" preload="none" controlslist="nodownload noremoteplayback" disableremoteplayback draggable="false" hidden></audio>
 </section>
 </div>
@@ -319,7 +319,19 @@ function nextImpact(b,C,minTime=.07){
 function lowerBound(list,value){let a=0,b=list.length;while(a<b){const m=(a+b)>>1;if(list[m]<value)a=m+1;else b=m;}return a;}
 function lastPulse(list,time,decay=.105){const i=lowerBound(list,time+1e-7)-1;if(i<0)return 0;const age=time-list[i];return age>=0&&age<.45?Math.exp(-age/decay):0;}
 function energyAt(r,time=r.time){const a=r.intensityMap;if(!a?.length)return clamp(Number.isFinite(r.intensity)?r.intensity:.42,0,1);const p=clamp(time*(r.intensityHz||5),0,a.length-1),i=Math.floor(p);return (a[i]+(a[Math.min(i+1,a.length-1)]-a[i])*(p-i))/255;}
-function pace(C,r,time=r.time){const e=energyAt(r,time);return {e,desired:7+e*26,min:Math.max(4.5,5+e*10),max:Math.min(C.harmonicMaxSpeed||36,15+e*21),window:.22-e*.09,perfect:.085-e*.032};}
+function hasSpectrum(r){return !!r.energy&&r.energy.length>=3&&r.energy.length%3===0;}
+function spectrum(r,time=r.time){
+ const a=r.energy;if(!hasSpectrum(r))return {low:0,attack:0,body:0,pulse:0,density:0,drive:energyAt(r,time)};
+ const p=clamp(time*(r.energyHz||20),0,a.length/3-1),i=Math.floor(p),j=Math.min(i+1,a.length/3-1),f=p-i;
+ const v=k=>(a[i*3+k]*(1-f)+a[j*3+k]*f)/255,low=v(0),attack=v(1),body=v(2);
+ const transients=r.transients||[],accents=r.cues||[],density=clamp((lowerBound(transients,time+.10)-lowerBound(transients,time-.70))/7,0,1);
+ const pulse=Math.max(lastPulse(accents,time,.10),lastPulse(transients,time,.075)*.9,attack*.65);
+ // Actual low/body envelopes, short spectral change and local onset density. No BPM input.
+ const level=clamp(low*.55+body*.45,0,1);
+ const drive=clamp(level*.58+attack*.17+density*.17+energyAt(r,time)*.08,0,1);
+ return {low,attack,body,pulse,density,drive};
+}
+function pace(C,r,time=r.time){const spectral=hasSpectrum(r),e=spectral?spectrum(r,time).drive:energyAt(r,time);if(spectral)return {e,desired:5+e*31,min:Math.max(4.5,4.5+e*11),max:Math.min(C.harmonicMaxSpeed||36,11+e*29),window:.22-e*.09,perfect:.085-e*.032};return {e,desired:7+e*26,min:Math.max(4.5,5+e*10),max:Math.min(C.harmonicMaxSpeed||36,15+e*21),window:.22-e*.09,perfect:.085-e*.032};}
 function plan(b,C,r){
  const impact=nextImpact(b,C);if(!impact||!r.enabled||!Number.isFinite(r.time)||!Number.isFinite(r.rate)||r.rate<=0)return null;
  const speed=Math.hypot(b.vx,b.vz);if(speed<.001)return null;
@@ -330,17 +342,17 @@ function plan(b,C,r){
  const bpm=clamp(Number(r.bpm)||123,55,200),period=60/bpm,offset=Number(r.offset)||0;
  let best=null;
  function candidate(time,kind,penalty){if(time<lo-1e-7||time>hi+1e-7||time<=r.time+.03)return;const value=Math.abs(time-aim)+penalty;if(!best||value<best.value)best={time,kind,value};}
- const actualBeats=r.beats||[],accents=r.cues||[],transients=r.transients||[];
- for(let i=lowerBound(accents,lo);i<accents.length&&accents[i]<=hi;i++)candidate(accents[i],'ACCENT',impact.side==='paddle'?-.30:-.24);
- for(let i=lowerBound(actualBeats,lo);i<actualBeats.length&&actualBeats[i]<=hi;i++)candidate(actualBeats[i],'BEAT',-.28);
+ const actualBeats=r.beats||[],accents=r.cues||[],transients=r.transients||[],spectral=hasSpectrum(r);
+ for(let i=lowerBound(accents,lo);i<accents.length&&accents[i]<=hi;i++)candidate(accents[i],'ACCENT',spectral?-.22:impact.side==='paddle'?-.30:-.24);
+ for(let i=lowerBound(actualBeats,lo);i<actualBeats.length&&actualBeats[i]<=hi;i++)candidate(actualBeats[i],'BEAT',spectral?.12:-.28);
  // A softer onset is only a fallback when a tracked beat/primary accent cannot be reached.
- if(!best||power.e>.65)for(let i=lowerBound(transients,lo);i<transients.length&&transients[i]<=hi;i++)candidate(transients[i],'ONSET',power.e>.65?-.10:0);
+ if(spectral||!best||power.e>.65)for(let i=lowerBound(transients,lo);i<transients.length&&transients[i]<=hi;i++)candidate(transients[i],'ONSET',spectral?-.08-spectrum(r,transients[i]).attack*.16:power.e>.65?-.10:0);
  // If neither a detected accent nor beat can be reached, use the local beat's midpoint.
  // Never substitute a synthetic beat grid for the recorded beat map.
- if(!best&&actualBeats.length&&r.grid!==false){
+ if(!spectral&&!best&&actualBeats.length&&r.grid!==false){
   for(let i=Math.max(0,lowerBound(actualBeats,lo)-1);i+1<actualBeats.length&&actualBeats[i]<=hi;i++)candidate((actualBeats[i]+actualBeats[i+1])*.5,'SUBDIVISION',.12);
  }
- if(!best&&!actualBeats.length&&r.grid!==false){
+ if(!spectral&&!best&&!actualBeats.length&&r.grid!==false){
   for(const step of [period,period/2]){
    const start=Math.ceil((lo-offset)/step-1e-8),end=Math.floor((hi-offset)/step+1e-8),nearest=clamp(Math.round((aim-offset)/step),start,end);
    if(start<=end)candidate(offset+nearest*step,step===period?'BEAT':'SUBDIVISION',step===period?0:.085);
@@ -369,10 +381,69 @@ function integrity(current,kind,side,mode){
  if(kind==='hit')return clamp(current+2.15,0,100);
  return current;
 }
-root.PrimHarmonic={parseCues,nextImpact,plan,retime,lastPulse,warpRate,integrity,energyAt,pace};
+root.PrimHarmonic={parseCues,nextImpact,plan,retime,lastPulse,warpRate,integrity,energyAt,pace,hasSpectrum,spectrum};
 })(typeof window==='object'?window:globalThis);
 </script>
 <script id="rules">
+(function(root){
+'use strict';
+const kinds=['phantom','multi','invert','particle'];
+const spec=Object.freeze({
+ phantom:{name:'PHANTOM PRIM',color:'#a8f0ff',duration:8,detail:'Top edge only'},
+ multi:{name:'MULTISHOT',color:'#ffd07b',duration:4.8,detail:'Track the outlined solid prim'},
+ invert:{name:'PHYS GRIEF',color:'#ed96ed',duration:3.4,detail:'Receiver controls reversed'},
+ particle:{name:'PARTICLE EMITTER',color:'#b8e589',duration:4.2,detail:'Receiver-side particle spam'}
+});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function create(C,random,state,events,createBall){
+ const p={pickup:null,active:null,next:5,index:0};
+ function clear(delay=2.8){if(p.active){events.push({type:'powerEnd',kind:p.active.kind});state.balls=state.balls.filter(b=>!b.powerDecoy);}p.active=null;p.pickup=null;p.next=state.elapsed+delay;}
+ function reset(){p.active=null;p.pickup=null;p.next=5;p.index=0;}
+ function reflected(z,L){z=((z+L)%(4*L)+4*L)%(4*L)-L;return z>L?2*L-z:z;}
+ function spawn(kind=kinds[p.index%kinds.length],test=false){
+  const b=state.balls[0];if(!spec[kind]||state.phase!=='play'||p.active||p.pickup||state.event||!b||!Number.isInteger(b.lastHit))return false;
+  const dir=Math.sign(b.vx),L=C.halfZ-C.ball;if(!dir)return false;
+  let x,z;
+  if(test){
+   x=clamp(b.x+dir*3,-5.8,5.8);if((x-b.x)*dir<1.8)return false;
+   z=reflected(b.z+b.vz*(x-b.x)/b.vx,L);
+  }else{
+   // Put the target behind the outgoing shot, on the return lane. The next
+   // receiving player can aim at it through their actual paddle strike.
+   x=-dir*(1.8+random()*2.1);if((b.x-x)*dir<1.8)return false;
+   const face=dir*(C.paddleX-.28-C.ball);
+   const expected=reflected(b.z+b.vz*Math.max(0,(face-b.x)/b.vx),L);
+   z=expected+(random()-.5)*4.0;
+  }
+  z=clamp(z,-L+.3,L-.3);
+  p.pickup={kind,x,z,radius:.75,expires:state.elapsed+6};p.index++;
+  if(test)state.tested=true;events.push({type:'pickupSpawn',kind});return true;
+ }
+ function update(dt,spectral,enabled){
+  if(p.active){p.active.remaining-=dt;if(p.active.remaining<=0)clear();}
+  if(p.pickup&&state.elapsed>=p.pickup.expires){p.pickup=null;p.next=state.elapsed+2;}
+  if(enabled&&!p.pickup&&!p.active&&!state.event&&state.elapsed>=p.next&&(spectral.pulse>.6||state.elapsed>=p.next+1.6))spawn();
+ }
+ function hit(b,x,z){
+  const q=p.pickup;if(!q||!b.main||!Number.isInteger(b.lastHit)||p.active)return;
+  const dx=b.x-x,dz=b.z-z,t=clamp(((q.x-x)*dx+(q.z-z)*dz)/(dx*dx+dz*dz||1),0,1);
+  if(Math.hypot(q.x-x-dx*t,q.z-z-dz*t)>q.radius+C.ball)return;
+  const owner=b.lastHit,target=1-owner;if((target===1?1:-1)*b.vx<=0)return;
+  p.active={kind:q.kind,owner,target,remaining:spec[q.kind].duration};p.pickup=null;
+  if(q.kind==='multi')for(let i=0;i<C.maxDecoys;i++){
+   const d=createBall(false,Math.sign(b.vx));const angle=Math.atan2(b.vz,b.vx)+(i-1)*.23+.09,spd=Math.hypot(b.vx,b.vz)*(.87+i*.07);
+   Object.assign(d,{x:b.x,z:clamp(b.z+(i-1)*.58,-C.halfZ+C.ball,C.halfZ-C.ball),vx:Math.cos(angle)*spd,vz:Math.sin(angle)*spd,powerDecoy:true});state.balls.push(d);
+  }
+  events.push({type:'power',kind:q.kind,owner,target,x:q.x,z:q.z});
+ }
+ function affects(kind,side){return p.active?.kind===kind&&p.active.target===side;}
+ function accepts(b,side,offset){return !b.main||!affects('phantom',side)||offset<=-.55;}
+ function contact(b,side){if(b.main&&affects('phantom',side))clear();}
+ return {state:p,reset,clear,spawn,update,hit,affects,accepts,contact};
+}
+root.PrimPower={kinds,spec,create};
+})(typeof window==='object'?window:globalThis);
+
 (function(root){
 'use strict';
 const C=Object.freeze({halfX:12.1,halfZ:5.9,paddleX:10.5,paddleHalf:1.38,ball:.40,step:1/120,maxBallSpeed:20,harmonicMaxSpeed:36,startSpeed:9.2,maxScore:7,maxDecoys:3});
@@ -383,12 +454,13 @@ function createGame(random=Math.random){
  const state={phase:'ready',mode:'bot',chaos:true,matchRule:'seven',endReason:null,score:[0,0],paddles:[{z:0,v:0,history:0,boost:0,streak:0},{z:0,v:0,history:0,boost:0,streak:0}],balls:[],elapsed:0,delay:0,serve:1,rally:0,best:0,combo:0,bestCombo:0,event:null,eventLeft:0,nextEvent:10,eventIndex:0,tested:false};
  const events=[];
  function ball(main=true,dir=1){return {x:0,z:(random()-.5)*1.2,vx:dir*C.startSpeed,vz:(random()-.5)*4.2,rx:.18,ry:.34,rz:.12,spin:1.8,main};}
- function reset(mode=state.mode,chaos=state.chaos,matchRule=state.matchRule){Object.assign(state,{phase:'ready',mode,chaos,matchRule:matchRule==='track'?'track':'seven',endReason:null,score:[0,0],elapsed:0,delay:0,serve:random()<.5?-1:1,rally:0,best:0,event:null,eventLeft:0,nextEvent:10,eventIndex:0,tested:false});state.combo=state.bestCombo=0;state.paddles.forEach(p=>Object.assign(p,{z:0,v:0,history:0,boost:0,streak:0}));state.balls=[ball(true,state.serve)];events.length=0;}
- function beginServe(){state.phase='serve';state.delay=1.4;state.balls=[ball(true,state.serve)];state.rally=0;state.combo=0;state.event=null;state.eventLeft=0;state.nextEvent=Math.max(state.nextEvent,state.elapsed+7);state.paddles.forEach(p=>p.streak=0);events.push({type:'serve'});}
+ const power=root.PrimPower.create(C,random,state,events,ball);state.power=power.state;
+ function reset(mode=state.mode,chaos=state.chaos,matchRule=state.matchRule){Object.assign(state,{phase:'ready',mode,chaos,matchRule:matchRule==='track'?'track':'seven',endReason:null,score:[0,0],elapsed:0,delay:0,serve:random()<.5?-1:1,rally:0,best:0,event:null,eventLeft:0,nextEvent:10,eventIndex:0,tested:false});power.reset();state.combo=state.bestCombo=0;state.paddles.forEach(p=>Object.assign(p,{z:0,v:0,history:0,boost:0,streak:0}));state.balls=[ball(true,state.serve)];events.length=0;}
+ function beginServe(){power.clear(2.8);state.phase='serve';state.delay=1.4;state.balls=[ball(true,state.serve)];state.rally=0;state.combo=0;state.event=null;state.eventLeft=0;state.nextEvent=Math.max(state.nextEvent,state.elapsed+7);state.paddles.forEach(p=>p.streak=0);events.push({type:'serve'});}
  function start(){if(state.phase==='ready'||state.phase==='over'){reset();beginServe();}}
- function finish(reason='track'){if(!['play','serve','pause'].includes(state.phase))return false;state.phase='over';state.endReason=reason==='seven'?'seven':'track';state.event=null;state.eventLeft=0;state.balls=state.balls.filter(b=>b.main);const side=state.score[0]===state.score[1]?-1:state.score[0]>state.score[1]?0:1;events.push({type:'over',side,reason:state.endReason});return true;}
+ function finish(reason='track'){if(!['play','serve','pause'].includes(state.phase))return false;power.clear();state.phase='over';state.endReason=reason==='seven'?'seven':'track';state.event=null;state.eventLeft=0;state.balls=state.balls.filter(b=>b.main);const side=state.score[0]===state.score[1]?-1:state.score[0]>state.score[1]?0:1;events.push({type:'over',side,reason:state.endReason});return true;}
  let resume='play';function pause(){if(state.phase==='play'||state.phase==='serve'){resume=state.phase;state.phase='pause';}else if(state.phase==='pause')state.phase=resume;}
- function trigger(kind=types[state.eventIndex++%types.length],test=false){if(!spec[kind]||state.phase!=='play')return false;state.event=kind;state.eventLeft=spec[kind].duration;state.nextEvent=state.elapsed+Math.max(8,13-Math.min(4,(state.score[0]+state.score[1])*.38));if(test)state.tested=true;
+ function trigger(kind=types[state.eventIndex++%types.length],test=false){if(!spec[kind]||state.phase!=='play')return false;if(state.event)clearEvent();power.clear();state.event=kind;state.eventLeft=spec[kind].duration;state.nextEvent=state.elapsed+Math.max(8,13-Math.min(4,(state.score[0]+state.score[1])*.38));if(test)state.tested=true;
   if(kind==='reverse'){for(const b of state.balls){b.vx=-b.vx;b.vz=-b.vz;b.spin=-b.spin;b.rhythmRevision=null;}}
   if(kind==='grief'){state.balls=state.balls.filter(b=>b.main);const a=state.balls[0];if(a)for(let i=0;i<C.maxDecoys;i++){const d=ball(false,i%2?1:-1);d.x=a.x;d.z=clamp(a.z+(i-1)*.85,-C.halfZ+.5,C.halfZ-.5);d.vz=(i-1)*4.2+1.3;state.balls.push(d);}}
   events.push({type:'event',kind});return true;
@@ -398,22 +470,22 @@ function createGame(random=Math.random){
  function step(dt,input={keys:[0,0],targets:[null,null]}){
   if(!['play','serve'].includes(state.phase))return;state.elapsed+=dt;
   const main=state.balls[0];if(!main)return;
-  if(state.phase==='play'){if(state.event){state.eventLeft-=dt;if(state.eventLeft<=0)clearEvent();}else if(state.chaos&&state.elapsed>=state.nextEvent)trigger();}else{state.delay-=dt;if(state.delay<=0){state.phase='play';state.delay=0;}}
+  const rhythm=input.rhythm,enabled=!!rhythm?.enabled&&!!root.PrimHarmonic,H=root.PrimHarmonic,spectral=enabled&&H.hasSpectrum(rhythm)?H.spectrum(rhythm):null;
+  if(state.phase==='play'){if(state.event){state.eventLeft-=dt;if(state.eventLeft<=0)clearEvent();}else if(state.chaos&&!spectral&&state.elapsed>=state.nextEvent)trigger();if(spectral)power.update(dt,spectral,state.chaos);}else{state.delay-=dt;if(state.delay<=0){state.phase='play';state.delay=0;}}
   for(let i=0;i<2;i++){
     const p=state.paddles[i],old=p.z,h=half(i),limit=C.halfZ-h-.12;p.boost=Math.max(0,p.boost-dt);let target=input.targets?.[i],axis=input.keys?.[i]||0;
     if(i===1&&state.mode==='bot'){const future=main.vx>0?Math.max(0,(C.paddleX-main.x)/Math.max(1,main.vx)):0,raw=main.z+main.vz*Math.min(future,.6);target=main.vx>0?clamp(raw,-limit,limit):0;const error=Math.sin(state.elapsed*1.54)*(.65-Math.min(.32,state.score[0]*.045));target+=error;axis=0;}
-    const inv=state.event==='reverse'?-1:1;const desired=Number.isFinite(target)?clamp(target*inv,-limit,limit):clamp(p.z+axis*inv*22*dt,-limit,limit);
+    const inv=state.event==='reverse'||power.affects('invert',i)?-1:1;const desired=Number.isFinite(target)?clamp(target*inv,-limit,limit):clamp(p.z+axis*inv*22*dt,-limit,limit);
     if(i===0||(i===1&&state.mode==='local')){
       if(state.event==='lag'&&state.eventLeft>0){const cycle=(spec.lag.duration-state.eventLeft)%1.16;if(cycle<.31){p.history=desired;}else if(cycle<.43){p.z=clamp(p.history,-limit,limit);}else p.z=desired;}else p.z=desired;
     }else{const botSpeed=6.5+Math.min(3.5,(state.score[0]+state.score[1])*.45);p.z=clamp(p.z+clamp(desired-p.z,-botSpeed*dt,botSpeed*dt),-limit,limit);}
     p.z=clamp(p.z,-limit,limit);p.v=clamp((p.z-old)/dt,-28,28);
   }
   if(state.phase!=='play')return;
-  let point=-1;const rhythm=input.rhythm,enabled=!!rhythm?.enabled&&!!root.PrimHarmonic;
- const H=root.PrimHarmonic,e=enabled?H.energyAt(rhythm):0;
+  let point=-1;const currentPace=enabled?H.pace(C,rhythm):null,e=currentPace?.e||0;
  
   for(const b of state.balls){
-    const pace=enabled&&b.main?H.pace(C,rhythm):null;
+    const pace=b.main?currentPace:null;
     const oldPlan=b.rhythmPlan,energyChanged=pace&&oldPlan&&Math.abs(pace.e-oldPlan.intensity)>.22&&oldPlan.target-rhythm.time>.32&&state.elapsed-(b.lastPlanAt??-Infinity)>.20;
     if(b.main&&enabled&&(b.rhythmRevision!==rhythm.revision||energyChanged)){
       b.rhythmBase??=Math.hypot(b.vx,b.vz);const plan=H.plan(b,C,rhythm);b.lastPlanAt=state.elapsed;
@@ -424,22 +496,24 @@ function createGame(random=Math.random){
     const collisionTiming=()=>{const p=b.rhythmPlan;b.rhythmPlan=null;b.rhythmRevision=null;const err=p&&enabled?(rhythm.time+dt*rhythm.rate-p.target):null;return {cue:p?.kind||null,error:err,synced:err!==null&&Math.abs(err)<=.070};};
     const prev=b.x,prevZ=b.z,initialVz=b.vz;b.x+=b.vx*dt;b.z+=b.vz*dt;b.rx+=b.spin*dt*.70;b.ry+=b.spin*dt*.51;b.rz+=b.spin*dt*.88;
     const zLimit=C.halfZ-C.ball;if(b.z>zLimit){b.z=2*zLimit-b.z;b.vz=-Math.abs(b.vz);events.push({type:'wall',x:b.x,z:b.z,main:b.main,...collisionTiming()});}else if(b.z<-zLimit){b.z=-2*zLimit-b.z;b.vz=Math.abs(b.vz);events.push({type:'wall',x:b.x,z:b.z,main:b.main,...collisionTiming()});}
+    if(spectral)power.hit(b,prev,prevZ);
     const i=b.vx<0?0:1,dir=i===0?1:-1,face=(i===0?-C.paddleX:C.paddleX)+dir*(.28+C.ball),cross=i===0?prev>=face&&b.x<=face:prev<=face&&b.x>=face,p=state.paddles[i];
     const contactT=cross?clamp((face-prev)/(b.x-prev),0,1)*dt:dt;let contactZ=prevZ+initialVz*contactT;
     if(contactZ>zLimit)contactZ=2*zLimit-contactZ;else if(contactZ<-zLimit)contactZ=-2*zLimit-contactZ;
     const aligned=cross&&Math.abs(contactZ-p.z)<=half(i)+C.ball*.7,human=i===0||state.mode==='local';
     // Collision is physical: position alone determines whether the paddle returns the cube.
-    if(aligned){b.x=face+dir*.015;b.z=contactZ;const offset=clamp((contactZ-p.z)/half(i),-1,1),timing=collisionTiming();
+    if(aligned&&power.accepts(b,i,(contactZ-p.z)/half(i))){b.x=face+dir*.015;b.z=contactZ;const offset=clamp((contactZ-p.z)/half(i),-1,1),timing=collisionTiming();
       const grade=enabled&&b.main&&human?(timing.synced&&Math.abs(offset)<=.36?'PERFECT':Math.abs(offset)<=.78?'GOOD':'RETURN'):'AUTO';
       const speed=pace?clamp(pace.desired*(grade==='PERFECT'?1.12:1),pace.min,pace.max):clamp(Math.hypot(b.vx,b.vz)*1.035+.24,C.startSpeed,C.maxBallSpeed),angle=clamp(offset*.84+p.v*.019,-1.07,1.07);b.vx=dir*speed*Math.cos(angle);b.vz=speed*Math.sin(angle);b.spin=clamp(offset*4.5+p.v*.16,-7,7)+dir*.8;b.rhythmBase=speed;if(b.main&&human&&grade!=='AUTO'){state.combo=grade==='PERFECT'||grade==='GOOD'?state.combo+1:0;state.bestCombo=Math.max(state.bestCombo,state.combo);}
       events.push({type:'hit',side:i,x:b.x,z:b.z,main:b.main,grade,intensity:e,...timing});
-      if(b.main){state.rally++;state.best=Math.max(state.best,state.rally);p.streak++;if(p.streak%4===0){p.boost=5.0;events.push({type:'upgrade',side:i});}}
+      if(b.main){power.contact(b,i);b.lastHit=i;state.rally++;state.best=Math.max(state.best,state.rally);p.streak++;if(p.streak%4===0){p.boost=5.0;events.push({type:'upgrade',side:i});}}
     }
+    else if(cross&&b.main&&power.affects('phantom',i)){events.push({type:'phantomPass',side:i,x:b.x,z:contactZ});power.contact(b,i);}
     if(Math.abs(b.x)>C.halfX+.55){if(b.main){point=b.x>0?0:1;break;}b.x=b.x>0?-C.halfX:C.halfX;}
   }
   if(point>=0){state.score[point]++;state.serve=point===0?-1:1;events.push({type:'point',side:point,miss:{...state.balls[0]}});if(state.matchRule==='seven'&&state.score[point]>=C.maxScore)finish('seven');else beginServe();}
  }
- reset();return {state,reset,start,pause,finish,step,trigger,half,clearEvent,drain:()=>events.splice(0)};
+ reset();return {state,reset,start,pause,finish,step,trigger,half,clearEvent,spawnPickup:(kind)=>power.spawn(kind,true),drain:()=>events.splice(0)};
 }
 function topFive(list,entry){const valid=r=>r&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=20&&Number.isInteger(r.conceded)&&r.conceded>=0&&r.conceded<7&&Number.isFinite(r.rally)&&r.rally>=0;const rows=(Array.isArray(list)?list:[]).filter(valid);if(valid(entry))rows.push(entry);rows.sort((a,b)=>a.conceded-b.conceded||b.rally-a.rally);const used=new Set();return rows.filter(r=>{const k=r.name.toLowerCase();if(used.has(k))return false;used.add(k);return true;}).slice(0,5);}
 root.PrimPongConcept={C,clamp,spec,types,createGame,topFive};
@@ -489,7 +563,7 @@ root.EODCatalog={tracks:catalog,sourceFor,resolveURL,next,describe};
 (()=>{
 'use strict';
 const {C,clamp,spec,createGame,topFive}=window.PrimPongConcept,$=id=>document.getElementById(id);
-const game=createGame(),s=game.state,cv=$('court'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+const Power=window.PrimPower,game=createGame(),s=game.state,cv=$('court'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
 const keys=new Set(),targets=[null,null],particles=[],sparks=[];const pointers=new Map();let chaos=true,sound=false,audio=null,mode='bot',last=performance.now(),acc=0,recorded=false,mediaEditing=false,mediaActive=false;let screen='lobby',matchRule='seven',matchLoading=false,buffering=false,preview=null,matchEndTime=0,matchGeneration=0,loadDeadline=0;
  const video=$('backdrop-video'),music=$('music-track');
 // Presentation-only safeguards; native media stays embedded in the court.
@@ -668,19 +742,41 @@ function rhythmForStep(now,backlog){
  // Track switches, seek/loop, and large timeline jumps invalidate the current plan.
  if(el!==lastClockSource||(lastClockTime!==null&&Math.abs(time-lastClockTime)>0.24)){revision++;lastClockSource=el;}
  lastClockTime=time;
- return {enabled:harmonicEnabled,time,rate,revision,bpm:settings.bpm,offset:settings.offset,cues:settings.cues,beats:settings.beats,transients:settings.transients,grid:settings.grid,intensityMap:settings.intensityMap,intensityHz:settings.intensityHz};
+ return {enabled:harmonicEnabled,time,rate,revision,bpm:settings.bpm,offset:settings.offset,cues:settings.cues,beats:settings.beats,transients:settings.transients,grid:settings.grid,intensityMap:settings.intensityMap,intensityHz:settings.intensityHz,energy:settings.energy,energyHz:settings.energyHz};
 }
+let bands={low:0,attack:0,body:0,pulse:0,density:0,drive:0};
 function sampleReactivity(){
- if(!harmonicEnabled||s.phase==='ready'){beatPulse=attackPulse=bodyPulse=0;return;}
- const el=trackSource(),time=el?el.currentTime:s.elapsed;intensityLevel=Harm.energyAt({time,intensityMap:settings.intensityMap,intensityHz:settings.intensityHz});
- const real=settings.beats.length>0;
- const period=60/settings.bpm;
- const gridPhase=((time-settings.offset)%period+period)%period;
- const beat=real?Harm.lastPulse(settings.beats,time,.115):settings.grid?Math.exp(-gridPhase/.115):0;
- const accent=Math.max(Harm.lastPulse(settings.cues,time,.12),Harm.lastPulse(settings.transients,time,.075)*.55);
- let low=0,attack=0,body=0;
- const a=settings.energy;if(a&&a.length>=3){const p=clamp(time*settings.energyHz,0,a.length/3-1),i=Math.floor(p),f=p-i,j=Math.min(i+1,Math.floor(a.length/3)-1),v=k=>(a[i*3+k]*(1-f)+a[j*3+k]*f)/255;low=v(0);attack=v(1);body=v(2);}
- beatPulse=clamp(beat*.83+low*.17,0,1);attackPulse=clamp(Math.max(accent,attack*.86),0,1);bodyPulse=body;
+ if(!harmonicEnabled||s.phase==='ready'){beatPulse=attackPulse=bodyPulse=0;bands={low:0,attack:0,body:0,pulse:0,density:0,drive:0};return;}
+ const el=trackSource(),time=el?el.currentTime:s.elapsed;
+ bands=Harm.spectrum({...settings,time});intensityLevel=Harm.hasSpectrum(settings)?bands.drive:Harm.energyAt({...settings,time});
+ beatPulse=clamp(bands.low*.73+bands.pulse*.27,0,1);attackPulse=clamp(Math.max(bands.pulse,bands.attack*.86),0,1);bodyPulse=bands.body;
+}
+function drawSpectrum(){
+ if(!harmonicEnabled)return;
+ const bars=[['LOW',bands.low,'#87c8ff'],['ATTACK',bands.attack,'#fdc27a'],['BODY',bands.body,'#bda9ff']];
+ ctx.save();ctx.font='bold 12px monospace';ctx.textAlign='left';
+ bars.forEach(([label,value,color],i)=>{const x=W/2-198+i*132,y=H-47;ctx.fillStyle='#070e19b8';ctx.fillRect(x,y,124,26);ctx.fillStyle=color;ctx.fillText(label,x+4,y+11);for(let j=0;j<18;j++){ctx.globalAlpha=j<value*18?.9:.12;ctx.fillRect(x+4+j*6.5,y+16,5,6);}ctx.globalAlpha=1;});ctx.restore();
+}
+function drawPickup(){
+ const p=s.power.pickup;if(!p)return;const q=proj(p.x,gameHeight(p.z),0),color=Power.spec[p.kind].color,r=p.radius*VIEW.sx;
+ ctx.save();ctx.shadowColor=color;ctx.shadowBlur=12;ctx.strokeStyle=color;ctx.fillStyle='#10182ccc';ctx.lineWidth=2.5;
+ ctx.beginPath();ctx.arc(q[0],q[1],r,0,Math.PI*2);ctx.fill();ctx.stroke();
+ const angle=s.elapsed*1.6;ctx.translate(...q);ctx.rotate(angle);ctx.strokeRect(-r*.55,-r*.55,r*1.1,r*1.1);ctx.rotate(-angle);ctx.shadowBlur=0;ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(Power.spec[p.kind].name,0,-r-10);ctx.restore();
+}
+function drawPowerReadout(){
+ const a=s.power.active;if(!a)return;
+ const spec=Power.spec[a.kind],p=s.paddles[a.target],x=a.target===0?-C.paddleX:C.paddleX,center=proj(x,gameHeight(p.z),0);
+ ctx.save();ctx.strokeStyle=spec.color;ctx.fillStyle=spec.color;ctx.font='bold 14px monospace';ctx.textAlign=a.target===0?'left':'right';
+ if(a.kind==='phantom'){
+  const top=proj(x,gameHeight(p.z-game.half(a.target)),0),bottom=proj(x,gameHeight(p.z-game.half(a.target)*.55),0);
+  ctx.shadowColor=spec.color;ctx.shadowBlur=9;ctx.lineWidth=5;line(ctx,top,bottom,spec.color,5);ctx.shadowBlur=0;
+  ctx.fillText('TOP EDGE ONLY',center[0]+(a.target===0?18:-18),top[1]-9);
+ }
+ if(a.kind==='invert')ctx.fillText('↑ = ↓   ↓ = ↑',center[0]+(a.target===0?20:-20),center[1]-game.half(a.target)*VIEW.sy-8);
+ const b=s.balls[0];if(b&&(a.kind==='multi'||a.kind==='phantom')){
+  const q=proj(b.x,gameHeight(b.z),0);ctx.globalAlpha=.95;ctx.lineWidth=2;ctx.strokeRect(q[0]-24,q[1]-24,48,48);ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.fillText(a.kind==='multi'?'REAL':'PHANTOM',q[0],q[1]-31);
+ }
+ ctx.restore();
 }
 function impactPing(e){
  const lock=e.synced?1:.55;
@@ -734,7 +830,7 @@ function drawPings(dt){
 function receiving(){const b=s.balls[0];if(!harmonicEnabled||s.phase!=='play'||!b)return null;const imp=Harm.nextImpact(b,C,.001);if(!imp||imp.side!=='paddle')return null;const side=b.vx<0?0:1;if(side===1&&s.mode==='bot')return null;return {side,time:imp.time,z:b.z+b.vz*imp.time};}
 function drawInterceptCue(){
  const r=receiving();if(!r||r.time>.85)return;
- const open=r.time<=.22,aligned=Math.abs(r.z-s.paddles[r.side].z)<=game.half(r.side)+C.ball*.7;
+ const open=r.time<=.22,aligned=(Math.abs(r.z-s.paddles[r.side].z)<=game.half(r.side)+C.ball*.7&&(!s.power.active||s.power.active.kind!=='phantom'||s.power.active.target!==r.side||(r.z-s.paddles[r.side].z)/game.half(r.side)<=-.55));
  const f=1-clamp(r.time/.85,0,1),p=proj(r.side===0?-C.paddleX:C.paddleX,gameHeight(r.z),0);
  orbitSprite(open&&aligned?3:2,p[0],p[1],48+(1-f)*58,48+(1-f)*58,open?.85:.54,'screen');
  ctx.save();ctx.strokeStyle=aligned?'#ffe3a0':open?'#ff9c61':'#91d1ff';ctx.globalAlpha=open?.95:.58;ctx.lineWidth=open?3:1.4;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=open?18:3;
@@ -743,12 +839,12 @@ function drawInterceptCue(){
  ctx.globalAlpha=1;ctx.fillStyle=ctx.strokeStyle;ctx.font='bold 15px monospace';ctx.textAlign=r.side===0?'left':'right';ctx.fillText(open?(aligned?'ALIGNED':'INTERCEPT'):Math.ceil(r.time*1000)+' ms',p[0]+(r.side===0?25:-25),p[1]-23);ctx.restore();
 }
 function harmonicStatus(){
- const r=receiving(),open=r&&r.time<=.22,aligned=r&&Math.abs(r.z-s.paddles[r.side].z)<=game.half(r.side)+C.ball*.7;
+ const r=receiving(),open=r&&r.time<=.22,aligned=r&&(Math.abs(r.z-s.paddles[r.side].z)<=game.half(r.side)+C.ball*.7&&(!s.power.active||s.power.active.kind!=='phantom'||s.power.active.target!==r.side||(r.z-s.paddles[r.side].z)/game.half(r.side)<=-.55));
  $('intensity-number').textContent=harmonicEnabled?Math.round(intensityLevel*100)+'% · '+Math.hypot(s.balls[0]?.vx||0,s.balls[0]?.vz||0).toFixed(1)+' u/s':'CLASSIC';
  $('intensity-bar').style.width=(harmonicEnabled?intensityLevel*100:0)+'%';
  $('rhythm-strike').textContent=!harmonicEnabled?'CLASSIC RETURN':open?(aligned?'ALIGNED':'INTERCEPT'):s.elapsed<returnFeedbackUntil?returnFeedback+' · '+s.combo+' COMBO':r&&r.time<.9?'RETURN IN '+Math.round(r.time*1000)+' ms':'TRACK THE PRIM';
  $('rhythm-strike').dataset.open=String(!!(open&&aligned)); 
- $('harmonic-clock').textContent=harmonicEnabled?'HARMONIC / '+(settings.grid?settings.bpm.toFixed(1)+' BPM':'ACCENT MAP')+' · '+(trackSource()?'MEDIA CLOCK':'PREVIEW'):'CLASSIC MODE';
+ $('harmonic-clock').textContent=harmonicEnabled?'SPECTRAL / '+(Harm.hasSpectrum(settings)?'LOW · ATTACK · BODY':'ACCENT MAP')+' · '+(trackSource()?'MEDIA CLOCK':'PREVIEW'):'CLASSIC MODE';
  const p=s.balls[0]?.rhythmPlan,clock=trackSource()?.currentTime??s.elapsed;
  $('harmonic-collision').textContent=harmonicEnabled?(p&&s.phase==='play'?collisionText+' · NEXT '+p.kind+' '+Math.max(0,p.target-clock).toFixed(2)+'s':collisionText):'STANDARD PHYSICS';
  $('integrity-number').textContent=Math.round(integrity)+'%';$('integrity-bar').style.width=integrity+'%';$('integrity-bar').style.background=integrity<35?'#f86f97':integrity<65?'#efa751':'#a2e69a';
@@ -769,7 +865,7 @@ function makeParticleSprite(i){
  for(let y=3;y<47;y+=4){d.fillStyle='rgba(0,0,0,.17)';d.fillRect(2,y,60,1);}return c;
 }
 const sprites=spriteLabels.map((_,i)=>makeParticleSprite(i));
-function particleBurst(){while(particles.length<32){particles.push({x:rand()*W,y:rand()*H,size:54+rand()*92,vx:(rand()-.5)*75,vy:(rand()-.5)*62,phase:rand()*6.28,life:2.4+rand()*2.2,k:Math.floor(rand()*sprites.length)});}}
+function particleBurst(side=null){while(particles.length<(side===null?32:20)){particles.push({side,x:side===null?rand()*W:(side===0?0:W/2)+rand()*W/2,y:rand()*H,size:54+rand()*92,vx:(rand()-.5)*75,vy:(rand()-.5)*62,phase:rand()*6.28,life:2.4+rand()*2.2,k:Math.floor(rand()*sprites.length)});}}
 const staleBuffer=document.createElement('canvas');staleBuffer.width=300;staleBuffer.height=156;const staleCtx=staleBuffer.getContext('2d');let staleAt=-100;
 const artifactBuffer=document.createElement('canvas');artifactBuffer.width=W;artifactBuffer.height=H;const artifactCtx=artifactBuffer.getContext('2d');
 let artifactGate=-1,artifactBands=[],artifactBlocks=[];
@@ -802,7 +898,7 @@ function drawArtifacts(){
 }
 function draw(dt){
  ctx.clearRect(0,0,W,H);ctx.drawImage(mediaActive?mediaBg:bg,0,0);sampleReactivity();cubePulse=Math.max(0,cubePulse-dt*3.4);const damage=harmonicEnabled?(100-integrity)/100:0;
- drawOrbitCourt();
+ drawOrbitCourt();drawSpectrum();drawPickup();
  const ready=s.phase==='ready',live=s.phase==='play';
  const main=s.balls[0];
  if(!live&&s.phase!=='pause'){trail.length=0;trailClock=0;}
@@ -838,23 +934,24 @@ function draw(dt){
  if(missGhost&&warpAge<1.38){ctx.save();ctx.globalAlpha=(1-warpAge/1.38)*.46;const x=clamp(missGhost.x,-C.halfX,C.halfX);for(let i=1;i<5;i++)box(ctx,x-Math.sign(missGhost.vx)*i*.36,gameHeight(clamp(missGhost.z,-C.halfZ,C.halfZ)),0,.81,.81,.81,'#aa9675',[missGhost.rx+i*.2,missGhost.ry,missGhost.rz],false);ctx.restore();}
  if(damage>.52){if(s.elapsed-staleAt>1.9){staleCtx.clearRect(0,0,300,156);staleCtx.drawImage(cv,0,0,300,156);staleAt=s.elapsed;}ctx.save();ctx.globalAlpha=.15+damage*.18;ctx.imageSmoothingEnabled=false;ctx.drawImage(staleBuffer,22,40,92,15,96,160,368,60);ctx.drawImage(staleBuffer,186,86,34,22,736,350,136,88);ctx.restore();}
  if(s.event==='grief'&&s.phase==='play'&&particles.length<18)particleBurst();
+ if(s.power.active?.kind==='particle'&&s.phase==='play'&&particles.length<12)particleBurst(s.power.active.target);
  drawPings(dt);
  drawArtifacts();
  drawInterceptCue();
  for(let i=particles.length-1;i>=0;i--){
   const p=particles[i];p.life-=dt;if(p.life<=0){particles.splice(i,1);continue;}
-  p.x=(p.x+p.vx*dt+W)%W;p.y=(p.y+p.vy*dt+H)%H;
-  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(p.phase+p.life)*.33);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=Math.min(.58,p.life*.32);
+  const width=p.side===null?W:W/2,left=p.side===1?W/2:0;p.x=left+((p.x-left+p.vx*dt)%width+width)%width;p.y=(p.y+p.vy*dt+H)%H;
+  ctx.save();if(p.side!==null){ctx.beginPath();ctx.rect(left,0,width,H);ctx.clip();}ctx.translate(p.x,p.y);ctx.rotate(Math.sin(p.phase+p.life)*.33);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=Math.min(.58,p.life*.32);
   if(!orbitSprite(8+p.k%4,0,0,p.size,p.size,1))ctx.drawImage(sprites[p.k],-p.size/2,-p.size*.375,p.size,p.size*.75);ctx.restore();
  }
-
+ drawPowerReadout();
 }
 function tone(kind){if(!sound||!audio)return;try{const o=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;o.type='triangle';o.frequency.setValueAtTime(kind==='hit'?380:kind==='point'?190:620,now);o.frequency.exponentialRampToValueAtTime(kind==='hit'?150:kind==='point'?90:460,now+.12);gain.gain.setValueAtTime(.075,now);gain.gain.exponentialRampToValueAtTime(.001,now+.14);o.connect(gain);gain.connect(audio.destination);o.start(now);o.stop(now+.15);}catch{}}
 let records=[];try{records=topFive(JSON.parse(localStorage.getItem('elsweyr.primpong.2d5.concept')||'[]'));}catch{}
 function updateRecords(){const rows=$('rows');rows.replaceChildren();if(!records.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No completed solo wins.';tr.append(td);rows.append(tr);}else records.forEach(r=>{const tr=document.createElement('tr');for(const x of [r.name,'7 – '+r.conceded,String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});}
 function saveWin(){if(harmonicEnabled)return;if(recorded||s.matchRule!=='seven'||s.mode!=='bot'||s.score[0]!==7||s.tested||!s.chaos)return;recorded=true;const name=$('alias').value.trim().slice(0,20)||'Guest';records=topFive(records,{name,conceded:s.score[1],rally:s.best});try{localStorage.setItem('elsweyr.primpong.2d5.concept',JSON.stringify(records));}catch{}updateRecords();}
 function resetInput(){keys.clear();targets.fill(null);pointers.clear();}
-function status(){const phases={ready:'READY TO REZ',serve:'OBJECT REZZING',play:'LIVE / RALLY '+String(s.rally).padStart(2,'0'),pause:'SIM PAUSED',over:'MATCH COMPLETE'};$('score1').textContent=s.score[0];$('score2').textContent=s.score[1];$('phase').textContent=buffering&&['play','serve'].includes(s.phase)?'SYNC BUFFERING':phases[s.phase];$('rally').textContent='BEST RALLY '+String(s.best).padStart(2,'0')+' · '+(s.matchRule==='track'?'FULL TRACK':'FIRST TO 7');$('match-clock').textContent=formatTime(matchClock())+' / '+formatTime(trackInfo[trackIndex].seconds);$('match-progress').value=Math.min(1,matchClock()/Math.max(1,trackInfo[trackIndex].seconds));$('charge').style.width=(s.paddles[0].streak%4*25)+'%';$('name1').textContent=$('alias').value.trim().slice(0,20)||'P1 / LOCAL';$('name2').textContent=s.mode==='bot'?'AFK BOT':'P2 / LOCAL';$('pause').disabled=!['play','serve','pause'].includes(s.phase);$('pause').textContent=s.phase==='pause'?'RESUME':'PAUSE';$('test').disabled=s.phase!=='play';$('world-status').textContent=s.phase==='pause'?'REGION / PAUSED':s.event?'REGION / '+spec[s.event].name:'REGION / ONLINE';$('speed').textContent=s.phase==='play'?'PRIM VELOCITY '+Math.hypot(s.balls[0]?.vx||0,s.balls[0]?.vz||0).toFixed(1)+' m/s':'PRIM VELOCITY —';$('status').textContent=s.paddles[0].boost>0?'P1 UPGRADE '+s.paddles[0].boost.toFixed(1)+'s':s.phase==='serve'?'REZZING IN '+Math.max(1,Math.ceil(s.delay))+'s':'PADDLE CONTROL '+(s.event==='reverse'?'REVERSED':s.event==='lag'?'UNSTABLE':'ONLINE');$('event').hidden=!s.event;$('event').textContent=s.event?spec[s.event].detail+' · '+Math.max(0,s.eventLeft).toFixed(1)+'s':'';$('dialog').hidden=mediaEditing||!(s.phase==='ready'||s.phase==='pause'||s.phase==='over');if(s.phase==='ready'){$('dialog-title').textContent='Rez the prim.';$('dialog-copy').textContent=harmonicEnabled?'Move the paddle to intercept the cube. Music drives speed and impact timing. First to seven.':'First to seven. Keep the outlined cube in play.';$('start').textContent='REZ MATCH';}if(s.phase==='pause'){$('dialog-title').textContent='Simulation paused.';$('dialog-copy').textContent='No active clocks are running.';$('start').textContent='RESUME';}if(s.phase==='over'){$('dialog-title').textContent=s.score[0]===s.score[1]?'Draw.':s.score[0]>s.score[1]?'Parcel A wins.':'Parcel B wins.';$('dialog-copy').textContent=s.score.join(' – ')+' · '+(s.endReason==='track'?'TRACK COMPLETE':'SEVEN POINTS')+' · Best rally '+s.best;$('start').textContent='PLAY AGAIN';}}
+function status(){const pickup=s.power.pickup,active=s.power.active;const phases={ready:'READY TO REZ',serve:'OBJECT REZZING',play:'LIVE / RALLY '+String(s.rally).padStart(2,'0'),pause:'SIM PAUSED',over:'MATCH COMPLETE'};$('score1').textContent=s.score[0];$('score2').textContent=s.score[1];$('phase').textContent=buffering&&['play','serve'].includes(s.phase)?'SYNC BUFFERING':phases[s.phase];$('rally').textContent='BEST RALLY '+String(s.best).padStart(2,'0')+' · '+(s.matchRule==='track'?'FULL TRACK':'FIRST TO 7');$('match-clock').textContent=formatTime(matchClock())+' / '+formatTime(trackInfo[trackIndex].seconds);$('match-progress').value=Math.min(1,matchClock()/Math.max(1,trackInfo[trackIndex].seconds));$('charge').style.width=(s.paddles[0].streak%4*25)+'%';$('name1').textContent=$('alias').value.trim().slice(0,20)||'P1 / LOCAL';$('name2').textContent=s.mode==='bot'?'AFK BOT':'P2 / LOCAL';$('pause').disabled=!['play','serve','pause'].includes(s.phase);$('pause').textContent=s.phase==='pause'?'RESUME':'PAUSE';$('test').disabled=s.phase!=='play';$('test-pickup').disabled=s.phase!=='play'||!harmonicEnabled||!Number.isInteger(s.balls[0]?.lastHit)||!!(pickup||active||s.event)||Math.abs(s.balls[0]?.x||0)>3.9;$('world-status').textContent=s.phase==='pause'?'REGION / PAUSED':s.event?'REGION / '+spec[s.event].name:'REGION / ONLINE';$('speed').textContent=s.phase==='play'?'PRIM VELOCITY '+Math.hypot(s.balls[0]?.vx||0,s.balls[0]?.vz||0).toFixed(1)+' m/s':'PRIM VELOCITY —';$('status').textContent=s.paddles[0].boost>0?'P1 UPGRADE '+s.paddles[0].boost.toFixed(1)+'s':s.phase==='serve'?'REZZING IN '+Math.max(1,Math.ceil(s.delay))+'s':'PADDLE CONTROL '+(s.event==='reverse'?'REVERSED':s.event==='lag'?'UNSTABLE':'ONLINE');$('event').hidden=!(s.event||pickup||active);$('event').textContent=s.event?spec[s.event].detail+' · '+Math.max(0,s.eventLeft).toFixed(1)+'s':active?Power.spec[active.kind].name+' / P'+(active.target+1)+' · '+Power.spec[active.kind].detail+' · '+active.remaining.toFixed(1)+'s':pickup?Power.spec[pickup.kind].name+' / STRIKE PICKUP':'';$('dialog').hidden=mediaEditing||!(s.phase==='ready'||s.phase==='pause'||s.phase==='over');if(s.phase==='ready'){$('dialog-title').textContent='Rez the prim.';$('dialog-copy').textContent=harmonicEnabled?'Move the paddle to intercept the cube. Sound shapes speed and timing. Aim at pickups; the marked real prim is the only scoring cube.':'First to seven. Keep the outlined cube in play.';$('start').textContent='REZ MATCH';}if(s.phase==='pause'){$('dialog-title').textContent='Simulation paused.';$('dialog-copy').textContent='No active clocks are running.';$('start').textContent='RESUME';}if(s.phase==='over'){$('dialog-title').textContent=s.score[0]===s.score[1]?'Draw.':s.score[0]>s.score[1]?'Parcel A wins.':'Parcel B wins.';$('dialog-copy').textContent=s.score.join(' – ')+' · '+(s.endReason==='track'?'TRACK COMPLETE':'SEVEN POINTS')+' · Best rally '+s.best;$('start').textContent='PLAY AGAIN';}}
 const errorMessages=[
  ['Stack-Heap Collision','parcel_test.lsl','State event exceeded the available memory.'],
  ['Stack Overflow','prim_replication.lsl','Call stack limit was reached.'],
@@ -973,19 +1070,20 @@ function serviceMedia(now){
 function openMedia(){if(screen!=='match')return;if(['play','serve'].includes(s.phase))pauseRound(false);mediaEditing=true;$('media-dock').hidden=false;$('media-open').setAttribute('aria-expanded','true');status();$('track-volume').focus({preventScroll:true});}
 function doneMedia(){mediaEditing=false;$('media-dock').hidden=true;$('media-open').setAttribute('aria-expanded','false');status();cv.focus({preventScroll:true});}
 $('launch').addEventListener('click',launchRound);$('match-rule').addEventListener('change',syncLobby);
-$('chaos').addEventListener('click',()=>{chaos=!chaos;$('chaos').textContent=chaos?'CHAOS ON':'CHAOS OFF';$('chaos').setAttribute('aria-pressed',String(chaos));});
-$('harmonic-toggle').addEventListener('click',()=>{harmonicEnabled=!harmonicEnabled;$('harmonic-toggle').textContent=harmonicEnabled?'HARMONIC ON':'HARMONIC OFF';$('harmonic-toggle').setAttribute('aria-pressed',String(harmonicEnabled));});
+$('chaos').addEventListener('click',()=>{chaos=!chaos;$('chaos').textContent=chaos?'GRIEF ON':'GRIEF OFF';$('chaos').setAttribute('aria-pressed',String(chaos));});
+$('harmonic-toggle').addEventListener('click',()=>{harmonicEnabled=!harmonicEnabled;$('harmonic-toggle').textContent=harmonicEnabled?'SPECTRAL ON':'CLASSIC MODE';$('harmonic-toggle').setAttribute('aria-pressed',String(harmonicEnabled));});
 $('track-volume').addEventListener('input',()=>{volume=clamp(Number($('track-volume').value)/100,0,1);if(activeElement)activeElement.volume=volume;});
 $('media-brightness').addEventListener('input',()=>{video.style.filter='brightness('+clamp(Number($('media-brightness').value)/100,.3,1)+') saturate(.80)';});
 window.addEventListener('pagehide',e=>{if(!e.persisted)releaseTrack();});
 
-function events(){for(const e of game.drain()){if(e.type==='hit'&&e.main&&e.grade&&e.grade!=='AUTO'){returnFeedback=e.grade;returnFeedbackUntil=s.elapsed+1.1;}if(e.type==='event'){artifactGate=-1;if(e.kind==='error')showErrors();else clearErrors();if(e.kind==='grief')particleBurst();tone('event');}if(e.type==='eventEnd'){clearErrors();if(s.event!=='grief')particles.length=0;}if(e.type==='hit'){addSparks(e.x,e.z);if(e.main){tone('hit');if(harmonicEnabled&&(e.side===0||s.mode==='local'))integrity=Harm.integrity(integrity,'hit',e.side,s.mode);}}
+function events(){for(const e of game.drain()){if(e.type==='hit'&&e.main&&e.grade&&e.grade!=='AUTO'){returnFeedback=e.grade;returnFeedbackUntil=s.elapsed+1.1;}if(e.type==='power'){addSparks(e.x,e.z);tone('event');if(e.kind==='particle')particleBurst(e.target);}if(e.type==='powerEnd'){particles.length=0;}if(e.type==='phantomPass'){returnFeedback='PHANTOM: TOP EDGE';returnFeedbackUntil=s.elapsed+1.1;}if(e.type==='event'){artifactGate=-1;if(e.kind==='error')showErrors();else clearErrors();if(e.kind==='grief')particleBurst();tone('event');}if(e.type==='eventEnd'){clearErrors();if(s.event!=='grief')particles.length=0;}if(e.type==='hit'){addSparks(e.x,e.z);if(e.main){tone('hit');if(harmonicEnabled&&(e.side===0||s.mode==='local'))integrity=Harm.integrity(integrity,'hit',e.side,s.mode);}}
  if(harmonicEnabled&&e.main&&(e.type==='hit'||e.type==='wall')){collisionText=(e.type==='wall'?'WALL':'RETURN')+' / '+(e.synced?e.cue+' LOCKED':e.cue?'OFF GRID':'FREE');impactPing(e);if(e.synced&&e.type==='wall'){addSparks(e.x,e.z);tone('hit');}}if(e.type==='point'){if(harmonicEnabled){integrity=Harm.integrity(integrity,'point',e.side,s.mode);if(e.side===1||s.mode==='local'){warpAge=0;missGhost=e.miss;artifactGate=-1;collisionText='SYNC LOST';setRate(1);}else collisionText='REGION RECOVERING';}trail.length=0;trailClock=0;tone('point');clearErrors();particles.length=0;}if(e.type==='over'){finishRound();saveWin();}if(e.type==='upgrade')tone('event');}}
 function start(){if(mediaEditing||screen!=='match')return;if(s.phase==='pause'){resumeRound();return;}if(s.phase==='over'){launchRound();}}
 function reset(){if(screen==='match')showLobby('Round reset. Select a track to play.');}
 $('start').addEventListener('click',start);$('pause').addEventListener('click',()=>{if(mediaEditing)return;if(s.phase==='pause')resumeRound();else pauseRound();});
 $('reset').addEventListener('click',()=>showLobby('Round ended. Choose a track.'));$('return-lobby').addEventListener('click',()=>showLobby());
 $('sound').addEventListener('click',async()=>{try{audio??=new (window.AudioContext||window.webkitAudioContext)();sound=!sound;if(sound)await audio.resume();}catch{sound=false;}$('sound').textContent=sound?'SFX ON':'SFX OFF';$('sound').setAttribute('aria-pressed',String(sound));if(screen==='match')cv.focus({preventScroll:true});});
+$('test-pickup').addEventListener('click',()=>{game.spawnPickup();events();cv.focus({preventScroll:true});});
 $('test').addEventListener('click',()=>{if(s.event)game.clearEvent();game.trigger(undefined,true);events();cv.focus({preventScroll:true});});
 $('media-open').addEventListener('click',openMedia);$('media-open-pause').addEventListener('click',openMedia);$('media-done').addEventListener('click',doneMedia);
 $('scores').onclick=()=>{let open=$('records').hidden;$('records').hidden=!open;$('scores').setAttribute('aria-expanded',String(open));updateRecords();};
