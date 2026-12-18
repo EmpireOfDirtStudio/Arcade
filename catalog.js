@@ -9,7 +9,7 @@ const ELSWEYR_GAMES = [
     version: 'ORBIT ARENA PLAYTEST',
     coverRevision: 'orbit-02',
     genre: 'RHYTHM PADDLE · SOLO / LOCAL 2P',
-    description: 'Choose from twelve soundtracks and rally through a beat-reactive chamber, complete with original orbital graphics, harmonic impacts and sim grief. Race to seven or survive the full track.'
+    description: 'Choose from twenty-two soundtracks and rally through a beat-reactive chamber, complete with original orbital graphics, harmonic impacts and sim grief. Race to seven or survive the full track.'
   },
   {
     slug: 'ban-evader',
