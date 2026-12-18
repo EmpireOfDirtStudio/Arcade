@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x/7ZRT+eABtoZhTtcoSTDJ6yJyGNRr6ewoXxYA1bQfA=' 'sha256-GMX21j6WrGJJrbnAfdJ6+vFyhTND7vomqr59UN3tXZw=' 'sha256-7OdRWMHSy9SGuX4khcSOWf1Ok1Jxnte2sguZmUUJRwI=' 'sha256-E8cVcn+8udeT14csm2yZ3reh1e1PUevyIlXRzUjf4GI=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pAeJeUNeXnHtkCsB6HaM3FjYfYDLvzJkVJul0SN2wHQ='; style-src 'sha256-uydbA7KeG72X+LmL0mgYDP+giLlqi9btcH0bkGAYpp4='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>PRIMPONG / ORBIT — Spectral Playtest</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x/7ZRT+eABtoZhTtcoSTDJ6yJyGNRr6ewoXxYA1bQfA=' 'sha256-8W1QjLr2gYGzi8LKzJY3OZCjzToqg7XATmMAtpV9oIc=' 'sha256-7OdRWMHSy9SGuX4khcSOWf1Ok1Jxnte2sguZmUUJRwI=' 'sha256-2GDQ/coWzvLUuN/zz4IGtp6dUsRF9M+CrP5QgYzqeXQ=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pAeJeUNeXnHtkCsB6HaM3FjYfYDLvzJkVJul0SN2wHQ='; style-src 'sha256-uydbA7KeG72X+LmL0mgYDP+giLlqi9btcH0bkGAYpp4='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PRIMPONG / ORBIT — Grief Deluxe Playtest</title>
 <meta name="description" content="PRIMPONG / ORBIT — a rhythm-reactive prim rally. An Elsweyr original by Empire of Dirt.">
 <link rel="canonical" href="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
 <meta property="og:type" content="website">
@@ -236,7 +236,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
 </style>
 </head>
 <body class="orbit-lobby"><main class="wrap">
-<div class="line-top"><a href="https://empireofdirtstudio.github.io/Arcade/">← ELSWEYR ARCADE</a><span class="brand-lockup"><span class="eod-mark">E/D</span> EMPIRE OF DIRT</span><span class="version">ORBIT / ARENA PLAYTEST</span></div>
+<div class="line-top"><a href="https://empireofdirtstudio.github.io/Arcade/">← ELSWEYR ARCADE</a><span class="brand-lockup"><span class="eod-mark">E/D</span> EMPIRE OF DIRT</span><span class="version">ORBIT / GRIEF PLAYTEST</span></div>
 <header class="identity"><div><h1 class="arena-wordmark"><img src="assets/wordmark.webp" width="2172" height="724" alt="PRIMPONG"></h1><p>HARMONIC PHYSICS PARCEL</p></div><div class="identity-meta"><div class="rules"><b>ELSWEYR ARCADE</b> SOLO / LOCAL 2P</div><div class="seal">E/D<small>ORIGINAL</small></div></div></header>
 <section id="lobby" class="lobby" aria-label="Track directory">
  <div class="orbit-screen">
@@ -288,7 +288,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
 <div class="now-playing"><span id="match-track"></span><span id="match-difficulty"></span></div><div class="scorebar"><div class="scoreblock"><strong class="num" id="score1">0</strong><div><b>PARCEL A</b><small id="name1">P1 / LOCAL</small></div></div><div class="scorecenter"><b id="phase">READY TO REZ</b><span id="rally">BEST RALLY 00 · FIRST TO 7</span><span id="match-clock">0:00 / 0:00</span><progress id="match-progress" max="1" value="0" aria-label="Track progress"></progress><div class="arena-signal"><span>BEAT</span><progress id="arena-beat" max="1" value="0" aria-label="Current beat strength"></progress></div><div class="meter"><span id="charge"></span></div></div><div class="scoreblock right"><div><b>PARCEL B</b><small id="name2">AFK BOT</small></div><strong class="num" id="score2">0</strong></div></div>
 <div class="stage" id="stage">
 <video id="backdrop-video" class="backdrop-video" playsinline preload="none" controlslist="nodownload noremoteplayback nofullscreen" disablepictureinpicture disableremoteplayback draggable="false" hidden aria-label="Background video"></video>
-<img id="orbit-fx-atlas" src="assets/effects-atlas.webp" alt="" hidden><canvas id="court" width="1200" height="625" tabindex="0" aria-label="PrimPong playfield: W or S, mouse or touch for player one; up/down for local player two. Space starts or pauses, Escape pauses."></canvas>
+<img id="orbit-grief-atlas" src="assets/grief-atlas-v2.webp" alt="" hidden><img id="orbit-fx-atlas" src="assets/effects-atlas.webp" alt="" hidden><canvas id="court" width="1200" height="625" tabindex="0" aria-label="PrimPong playfield: W or S, mouse or touch for player one; up/down for local player two. Space starts or pauses, Escape pauses."></canvas>
 <div class="stage-label" id="world-status">REGION / ONLINE</div>
 <div class="event" id="event" hidden></div>
 <div class="stage-bottom"><span id="status">PADDLE CONTROL READY</span><span id="speed">PRIM VELOCITY —</span></div>
@@ -448,20 +448,33 @@ root.PrimPower={kinds,spec,create};
 'use strict';
 const C=Object.freeze({halfX:12.1,halfZ:5.9,paddleX:10.5,paddleHalf:1.38,ball:.40,step:1/120,maxBallSpeed:20,harmonicMaxSpeed:36,startSpeed:9.2,maxScore:7,maxDecoys:3});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const types=['lag','grief','error','reverse','mega'];
-const spec={lag:{name:'SIM LAG',duration:3.6,detail:'Paddle freeze / rubberband'},grief:{name:'PARTICLE GRIEF',duration:5.2,detail:'Three prim copies / particle spam'},error:{name:'SCRIPT ERROR',duration:5.0,detail:'Script debug obstructs the parcel'},reverse:{name:'PHYS GRIEF',duration:3.2,detail:'Control direction and cube trajectory reversed'},mega:{name:'MEGAPRIM',duration:5.5,detail:'Paddles temporarily expanded'}};
+const types=Object.freeze(['lag','grief','error','mega']);
+const spec={lag:{name:'SIM LAG',duration:3.6,detail:'Paddle freeze / rubberband'},grief:{name:'PARTICLE GRIEF',duration:5.2,detail:'Three prim copies / particle spam'},error:{name:'SCRIPT ERROR',duration:5.0,detail:'Script debug obstructs the parcel'},mega:{name:'MEGAPRIM',duration:5.5,detail:'Paddles temporarily expanded'}};
 function createGame(random=Math.random){
- const state={phase:'ready',mode:'bot',chaos:true,matchRule:'seven',endReason:null,score:[0,0],paddles:[{z:0,v:0,history:0,boost:0,streak:0},{z:0,v:0,history:0,boost:0,streak:0}],balls:[],elapsed:0,delay:0,serve:1,rally:0,best:0,combo:0,bestCombo:0,event:null,eventLeft:0,nextEvent:10,eventIndex:0,tested:false};
+ const state={phase:'ready',mode:'bot',chaos:true,matchRule:'seven',endReason:null,score:[0,0],paddles:[{z:0,v:0,history:0,boost:0,streak:0},{z:0,v:0,history:0,boost:0,streak:0}],balls:[],elapsed:0,delay:0,serve:1,rally:0,best:0,combo:0,bestCombo:0,event:null,eventLeft:0,nextEvent:10,eventIndex:0,eventBag:[],previousEvent:null,tested:false};
  const events=[];
  function ball(main=true,dir=1){return {x:0,z:(random()-.5)*1.2,vx:dir*C.startSpeed,vz:(random()-.5)*4.2,rx:.18,ry:.34,rz:.12,spin:1.8,main};}
  const power=root.PrimPower.create(C,random,state,events,ball);state.power=power.state;
- function reset(mode=state.mode,chaos=state.chaos,matchRule=state.matchRule){Object.assign(state,{phase:'ready',mode,chaos,matchRule:matchRule==='track'?'track':'seven',endReason:null,score:[0,0],elapsed:0,delay:0,serve:random()<.5?-1:1,rally:0,best:0,event:null,eventLeft:0,nextEvent:10,eventIndex:0,tested:false});power.reset();state.combo=state.bestCombo=0;state.paddles.forEach(p=>Object.assign(p,{z:0,v:0,history:0,boost:0,streak:0}));state.balls=[ball(true,state.serve)];events.length=0;}
- function beginServe(){power.clear(2.8);state.phase='serve';state.delay=1.4;state.balls=[ball(true,state.serve)];state.rally=0;state.combo=0;state.event=null;state.eventLeft=0;state.nextEvent=Math.max(state.nextEvent,state.elapsed+7);state.paddles.forEach(p=>p.streak=0);events.push({type:'serve'});}
+ function reset(mode=state.mode,chaos=state.chaos,matchRule=state.matchRule){Object.assign(state,{phase:'ready',mode,chaos,matchRule:matchRule==='track'?'track':'seven',endReason:null,score:[0,0],elapsed:0,delay:0,serve:random()<.5?-1:1,rally:0,best:0,event:null,eventLeft:0,nextEvent:10,eventIndex:0,eventBag:[],previousEvent:null,tested:false});power.reset();state.combo=state.bestCombo=0;state.paddles.forEach(p=>Object.assign(p,{z:0,v:0,history:0,boost:0,streak:0}));state.balls=[ball(true,state.serve)];events.length=0;}
+ function beginServe(){power.clear(2.8);state.phase='serve';state.delay=1.4;state.balls=[ball(true,state.serve)];state.rally=0;state.combo=0;state.event=null;state.eventLeft=0;state.nextEvent=Math.max(state.nextEvent,state.elapsed+2.6);state.paddles.forEach(p=>p.streak=0);events.push({type:'serve'});}
  function start(){if(state.phase==='ready'||state.phase==='over'){reset();beginServe();}}
  function finish(reason='track'){if(!['play','serve','pause'].includes(state.phase))return false;power.clear();state.phase='over';state.endReason=reason==='seven'?'seven':'track';state.event=null;state.eventLeft=0;state.balls=state.balls.filter(b=>b.main);const side=state.score[0]===state.score[1]?-1:state.score[0]>state.score[1]?0:1;events.push({type:'over',side,reason:state.endReason});return true;}
  let resume='play';function pause(){if(state.phase==='play'||state.phase==='serve'){resume=state.phase;state.phase='pause';}else if(state.phase==='pause')state.phase=resume;}
- function trigger(kind=types[state.eventIndex++%types.length],test=false){if(!spec[kind]||state.phase!=='play')return false;if(state.event)clearEvent();power.clear();state.event=kind;state.eventLeft=spec[kind].duration;state.nextEvent=state.elapsed+Math.max(8,13-Math.min(4,(state.score[0]+state.score[1])*.38));if(test)state.tested=true;
-  if(kind==='reverse'){for(const b of state.balls){b.vx=-b.vx;b.vz=-b.vz;b.spin=-b.spin;b.rhythmRevision=null;}}
+ // A shuffled bag gives variety without long droughts or immediate repeats.
+ function nextRandomEvent(){
+  if(!state.eventBag.length){
+   state.eventBag=types.slice();
+   for(let i=state.eventBag.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[state.eventBag[i],state.eventBag[j]]=[state.eventBag[j],state.eventBag[i]];}
+   if(state.eventBag[0]===state.previousEvent)[state.eventBag[0],state.eventBag[1]]=[state.eventBag[1],state.eventBag[0]];
+  }
+  return state.eventBag.shift();
+ }
+ function trigger(kind,test=false){
+  if(state.phase!=='play')return false;
+  if(kind===undefined)kind=test?types[state.eventIndex++%types.length]:nextRandomEvent();
+  if(!types.includes(kind)||(!test&&(state.power.active||state.power.pickup||state.event)))return false;
+  if(state.event)clearEvent();if(test)power.clear();
+  state.event=kind;state.previousEvent=kind;state.eventLeft=spec[kind].duration;state.nextEvent=state.elapsed+Math.max(8,12-Math.min(3,(state.score[0]+state.score[1])*.3))+random()*3;if(test)state.tested=true;
   if(kind==='grief'){state.balls=state.balls.filter(b=>b.main);const a=state.balls[0];if(a)for(let i=0;i<C.maxDecoys;i++){const d=ball(false,i%2?1:-1);d.x=a.x;d.z=clamp(a.z+(i-1)*.85,-C.halfZ+.5,C.halfZ-.5);d.vz=(i-1)*4.2+1.3;state.balls.push(d);}}
   events.push({type:'event',kind});return true;
  }
@@ -471,11 +484,11 @@ function createGame(random=Math.random){
   if(!['play','serve'].includes(state.phase))return;state.elapsed+=dt;
   const main=state.balls[0];if(!main)return;
   const rhythm=input.rhythm,enabled=!!rhythm?.enabled&&!!root.PrimHarmonic,H=root.PrimHarmonic,spectral=enabled&&H.hasSpectrum(rhythm)?H.spectrum(rhythm):null;
-  if(state.phase==='play'){if(state.event){state.eventLeft-=dt;if(state.eventLeft<=0)clearEvent();}else if(state.chaos&&!spectral&&state.elapsed>=state.nextEvent)trigger();if(spectral)power.update(dt,spectral,state.chaos);}else{state.delay-=dt;if(state.delay<=0){state.phase='play';state.delay=0;}}
+  if(state.phase==='play'){if(state.event){state.eventLeft-=dt;if(state.eventLeft<=0)clearEvent();}else if(state.chaos&&!state.power.pickup&&!state.power.active&&state.elapsed>=state.nextEvent)trigger();power.update(dt,spectral||{pulse:0},state.chaos);}else{state.delay-=dt;if(state.delay<=0){state.phase='play';state.delay=0;}}
   for(let i=0;i<2;i++){
     const p=state.paddles[i],old=p.z,h=half(i),limit=C.halfZ-h-.12;p.boost=Math.max(0,p.boost-dt);let target=input.targets?.[i],axis=input.keys?.[i]||0;
     if(i===1&&state.mode==='bot'){const future=main.vx>0?Math.max(0,(C.paddleX-main.x)/Math.max(1,main.vx)):0,raw=main.z+main.vz*Math.min(future,.6);target=main.vx>0?clamp(raw,-limit,limit):0;const error=Math.sin(state.elapsed*1.54)*(.65-Math.min(.32,state.score[0]*.045));target+=error;axis=0;}
-    const inv=state.event==='reverse'||power.affects('invert',i)?-1:1;const desired=Number.isFinite(target)?clamp(target*inv,-limit,limit):clamp(p.z+axis*inv*22*dt,-limit,limit);
+    const inv=power.affects('invert',i)?-1:1;const desired=Number.isFinite(target)?clamp(target*inv,-limit,limit):clamp(p.z+axis*inv*22*dt,-limit,limit);
     if(i===0||(i===1&&state.mode==='local')){
       if(state.event==='lag'&&state.eventLeft>0){const cycle=(spec.lag.duration-state.eventLeft)%1.16;if(cycle<.31){p.history=desired;}else if(cycle<.43){p.z=clamp(p.history,-limit,limit);}else p.z=desired;}else p.z=desired;
     }else{const botSpeed=6.5+Math.min(3.5,(state.score[0]+state.score[1])*.45);p.z=clamp(p.z+clamp(desired-p.z,-botSpeed*dt,botSpeed*dt),-limit,limit);}
@@ -496,7 +509,7 @@ function createGame(random=Math.random){
     const collisionTiming=()=>{const p=b.rhythmPlan;b.rhythmPlan=null;b.rhythmRevision=null;const err=p&&enabled?(rhythm.time+dt*rhythm.rate-p.target):null;return {cue:p?.kind||null,error:err,synced:err!==null&&Math.abs(err)<=.070};};
     const prev=b.x,prevZ=b.z,initialVz=b.vz;b.x+=b.vx*dt;b.z+=b.vz*dt;b.rx+=b.spin*dt*.70;b.ry+=b.spin*dt*.51;b.rz+=b.spin*dt*.88;
     const zLimit=C.halfZ-C.ball;if(b.z>zLimit){b.z=2*zLimit-b.z;b.vz=-Math.abs(b.vz);events.push({type:'wall',x:b.x,z:b.z,main:b.main,...collisionTiming()});}else if(b.z<-zLimit){b.z=-2*zLimit-b.z;b.vz=Math.abs(b.vz);events.push({type:'wall',x:b.x,z:b.z,main:b.main,...collisionTiming()});}
-    if(spectral)power.hit(b,prev,prevZ);
+    power.hit(b,prev,prevZ);
     const i=b.vx<0?0:1,dir=i===0?1:-1,face=(i===0?-C.paddleX:C.paddleX)+dir*(.28+C.ball),cross=i===0?prev>=face&&b.x<=face:prev<=face&&b.x>=face,p=state.paddles[i];
     const contactT=cross?clamp((face-prev)/(b.x-prev),0,1)*dt:dt;let contactZ=prevZ+initialVz*contactT;
     if(contactZ>zLimit)contactZ=2*zLimit-contactZ;else if(contactZ<-zLimit)contactZ=-2*zLimit-contactZ;
@@ -757,11 +770,19 @@ function drawSpectrum(){
  ctx.save();ctx.font='bold 12px monospace';ctx.textAlign='left';
  bars.forEach(([label,value,color],i)=>{const x=W/2-198+i*132,y=H-47;ctx.fillStyle='#070e19b8';ctx.fillRect(x,y,124,26);ctx.fillStyle=color;ctx.fillText(label,x+4,y+11);for(let j=0;j<18;j++){ctx.globalAlpha=j<value*18?.9:.12;ctx.fillRect(x+4+j*6.5,y+16,5,6);}ctx.globalAlpha=1;});ctx.restore();
 }
+const griefFX=$('orbit-grief-atlas');
+function griefSprite(index,x,y,w,h,alpha=1){
+ return atlasSprite(griefFX,4,2,index,x,y,w,h,alpha);
+}
 function drawPickup(){
- const p=s.power.pickup;if(!p)return;const q=proj(p.x,gameHeight(p.z),0),color=Power.spec[p.kind].color,r=p.radius*VIEW.sx;
- ctx.save();ctx.shadowColor=color;ctx.shadowBlur=12;ctx.strokeStyle=color;ctx.fillStyle='#10182ccc';ctx.lineWidth=2.5;
- ctx.beginPath();ctx.arc(q[0],q[1],r,0,Math.PI*2);ctx.fill();ctx.stroke();
- const angle=s.elapsed*1.6;ctx.translate(...q);ctx.rotate(angle);ctx.strokeRect(-r*.55,-r*.55,r*1.1,r*1.1);ctx.rotate(-angle);ctx.shadowBlur=0;ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(Power.spec[p.kind].name,0,-r-10);ctx.restore();
+ const p=s.power.pickup;if(!p)return;const q=proj(p.x,gameHeight(p.z),0),color=Power.spec[p.kind].color,r=p.radius*VIEW.sx,index=Power.kinds.indexOf(p.kind);
+ ctx.save();ctx.translate(...q);ctx.rotate(Math.sin(s.elapsed*1.6)*.075);
+ // Generated rendered object, centered exactly on its collision radius.
+ const size=r*2.48;
+ if(!griefSprite(index,0,0,size,size)){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.strokeRect(-r*.65,-r*.65,r*1.3,r*1.3);}
+ ctx.restore();
+ ctx.save();ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillStyle=color;ctx.shadowColor='#050714';ctx.shadowBlur=5;
+ ctx.fillText(Power.spec[p.kind].name,q[0],q[1]-r-12);ctx.restore();
 }
 function drawPowerReadout(){
  const a=s.power.active;if(!a)return;
@@ -785,13 +806,14 @@ function impactPing(e){
  impulseRings.push({x:e.x,z:e.z,kind:e.type,age:0,lock,energy:intensityLevel});
 }
 const orbitFX=$('orbit-fx-atlas');
-function orbitSprite(index,x,y,w,h,alpha=1,blend='source-over'){
- if(!orbitFX.complete||!orbitFX.naturalWidth||!orbitFX.naturalHeight)return false;
- const cw=orbitFX.naturalWidth/4,ch=orbitFX.naturalHeight/3,sx=Math.round((index%4)*cw),sy=Math.round(Math.floor(index/4)*ch),ex=Math.round((index%4+1)*cw),ey=Math.round((Math.floor(index/4)+1)*ch);
+function atlasSprite(sheet,cols,rows,index,x,y,w,h,alpha=1,blend='source-over'){
+ if(!sheet?.complete||!sheet.naturalWidth||!sheet.naturalHeight||index<0||index>=cols*rows)return false;
+ const cw=sheet.naturalWidth/cols,ch=sheet.naturalHeight/rows,sx=Math.round((index%cols)*cw),sy=Math.round(Math.floor(index/cols)*ch),ex=Math.round((index%cols+1)*cw),ey=Math.round((Math.floor(index/cols)+1)*ch);
  ctx.save();ctx.globalAlpha*=alpha;ctx.globalCompositeOperation=blend;
- try{ctx.drawImage(orbitFX,sx,sy,ex-sx,ey-sy,x-w/2,y-h/2,w,h);}catch{ctx.restore();return false}
+ try{ctx.drawImage(sheet,sx,sy,ex-sx,ey-sy,x-w/2,y-h/2,w,h);}catch{ctx.restore();return false;}
  ctx.restore();return true;
 }
+function orbitSprite(index,x,y,w,h,alpha=1,blend='source-over'){return atlasSprite(orbitFX,4,3,index,x,y,w,h,alpha,blend);}
 // A read-only musical light system, rendered below the actual paddles and ball.
 function drawOrbitCourt(){
  const a=beatPulse,b=attackPulse,v=intensityLevel,active=s.phase==='play'||s.phase==='serve',level=active?(.14+a*.30+b*.12+v*.11):.12;
@@ -852,20 +874,9 @@ function harmonicStatus(){
 }
 const trail=[];let trailClock=0;
 function addSparks(x,z){for(let i=0;i<7;i++){if(sparks.length>=56)sparks.shift();sparks.push({x,z,y:.65,vx:(rand()-.5)*6,vz:(rand()-.5)*6,vy:rand()*3+.5,life:.35+rand()*.28});}}
-// Rasterized at 64×48 and upscaled nearest-neighbor for vintage particle textures.
-const spriteLabels=['NO U','FAIL','LAG','404','REZ','BAD','?!','ERR'];
-function makeParticleSprite(i){
- const c=document.createElement('canvas');c.width=64;c.height=48;const d=c.getContext('2d');
- const palettes=[['#c7a65a','#382b1b'],['#d3d4c0','#322d38'],['#a7b49a','#30483b'],['#be769b','#422336'],['#b9b6a4','#332f26'],['#91b1a5','#263b38'],['#d6a273','#482f24'],['#a49cb8','#322c40']];
- const [fg,bg]=palettes[i];d.fillStyle=bg;d.fillRect(0,0,64,48);d.strokeStyle=fg;d.lineWidth=2;d.strokeRect(1,1,62,46);
- if(i===3){for(let y=0;y<48;y+=8)for(let x=0;x<64;x+=8){d.fillStyle=(x/8+y/8)%2?'#a85e9a':'#28242c';d.fillRect(x,y,8,8);}}
- else if(i%2===0){d.fillStyle=fg;d.beginPath();d.arc(32,18,13,0,Math.PI*2);d.fill();d.fillStyle=bg;d.fillRect(25,14,4,4);d.fillRect(35,14,4,4);d.fillRect(25,23,14,3);if(i===2){d.fillRect(23,10,8,2);d.fillRect(33,10,8,2);}}
- else{d.fillStyle=fg;for(let n=0;n<10;n++){const x=(i*19+n*11)%62,y=(i*7+n*5)%30;d.fillRect(x,y,3+(n%4),2);}d.beginPath();d.moveTo(32,5);d.lineTo(46,29);d.lineTo(18,29);d.closePath();d.strokeStyle=fg;d.stroke();d.fillRect(31,13,2,9);d.fillRect(31,24,2,2);}
- d.fillStyle='#151714b8';d.fillRect(2,31,60,15);d.fillStyle='#eee3b8';d.font='900 14px monospace';d.textAlign='center';d.fillText(spriteLabels[i],32,43);
- for(let y=3;y<47;y+=4){d.fillStyle='rgba(0,0,0,.17)';d.fillRect(2,y,60,1);}return c;
-}
-const sprites=spriteLabels.map((_,i)=>makeParticleSprite(i));
-function particleBurst(side=null){while(particles.length<(side===null?32:20)){particles.push({side,x:side===null?rand()*W:(side===0?0:W/2)+rand()*W/2,y:rand()*H,size:54+rand()*92,vx:(rand()-.5)*75,vy:(rand()-.5)*62,phase:rand()*6.28,life:2.4+rand()*2.2,k:Math.floor(rand()*sprites.length)});}}
+// New bitmap sprites: 4 intentionally degraded texture fragments, shared by both
+// random regional particle interference and the targeted emitter pickup.
+function particleBurst(side=null){while(particles.length<(side===null?32:20)){particles.push({side,x:side===null?rand()*W:(side===0?0:W/2)+rand()*W/2,y:rand()*H,size:65+rand()*100,vx:(rand()-.5)*75,vy:(rand()-.5)*62,phase:rand()*6.28,life:2.4+rand()*2.2,k:Math.floor(rand()*4)});}}
 const staleBuffer=document.createElement('canvas');staleBuffer.width=300;staleBuffer.height=156;const staleCtx=staleBuffer.getContext('2d');let staleAt=-100;
 const artifactBuffer=document.createElement('canvas');artifactBuffer.width=W;artifactBuffer.height=H;const artifactCtx=artifactBuffer.getContext('2d');
 let artifactGate=-1,artifactBands=[],artifactBlocks=[];
@@ -875,11 +886,11 @@ function drawArtifacts(){
  if(!ordinary&&!warp&&damage<.18)return;
  if(s.phase==='ready')return;
  // Discrete, short corruption bursts. A low duty cycle avoids a strobe or total loss of view.
- const clock=warp?warpAge:ordinary?Math.max(0,({lag:3.6,grief:5.2,error:5,reverse:3.2}[s.event]||0)-s.eventLeft):s.elapsed,gate=Math.floor(clock*(damage>.60?2:4)),phase=clock*4-Math.floor(clock*4);
+ const clock=warp?warpAge:ordinary?Math.max(0,({lag:3.6,grief:5.2,error:5}[s.event]||0)-s.eventLeft):s.elapsed,gate=Math.floor(clock*(damage>.60?2:4)),phase=clock*4-Math.floor(clock*4);
  if(!warp&&damage<.44&&(phase>.56&&s.event!=='grief'||s.event==='grief'&&phase>.32))return;
  if(gate!==artifactGate){
   artifactGate=gate;artifactBands=[];artifactBlocks=[];
-  const count=Math.min(6,Math.max(warp?5:0,ordinary?(s.event==='lag'?6:s.event==='reverse'?4:s.event==='error'?3:2):1,Math.ceil(damage*6)));
+  const count=Math.min(6,Math.max(warp?5:0,ordinary?(s.event==='lag'?6:s.event==='error'?3:2):1,Math.ceil(damage*6)));
   // Anchor the first three tears to visible scene geometry, including the cube.
   const targets=[s.balls[0]?proj(s.balls[0].x,gameHeight(s.balls[0].z),0):[W/2,H/2],proj(-C.paddleX,gameHeight(s.paddles[0].z),0),proj(C.paddleX,gameHeight(s.paddles[1].z),0)];
   for(let i=0;i<count;i++){
@@ -942,7 +953,7 @@ function draw(dt){
   const p=particles[i];p.life-=dt;if(p.life<=0){particles.splice(i,1);continue;}
   const width=p.side===null?W:W/2,left=p.side===1?W/2:0;p.x=left+((p.x-left+p.vx*dt)%width+width)%width;p.y=(p.y+p.vy*dt+H)%H;
   ctx.save();if(p.side!==null){ctx.beginPath();ctx.rect(left,0,width,H);ctx.clip();}ctx.translate(p.x,p.y);ctx.rotate(Math.sin(p.phase+p.life)*.33);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=Math.min(.58,p.life*.32);
-  if(!orbitSprite(8+p.k%4,0,0,p.size,p.size,1))ctx.drawImage(sprites[p.k],-p.size/2,-p.size*.375,p.size,p.size*.75);ctx.restore();
+  if(!griefSprite(4+p.k,0,0,p.size,p.size))orbitSprite(p.k%2?4:6,0,0,p.size,p.size*.6,.8,'screen');ctx.restore();
  }
  drawPowerReadout();
 }
@@ -951,7 +962,7 @@ let records=[];try{records=topFive(JSON.parse(localStorage.getItem('elsweyr.prim
 function updateRecords(){const rows=$('rows');rows.replaceChildren();if(!records.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='No completed solo wins.';tr.append(td);rows.append(tr);}else records.forEach(r=>{const tr=document.createElement('tr');for(const x of [r.name,'7 – '+r.conceded,String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});}
 function saveWin(){if(harmonicEnabled)return;if(recorded||s.matchRule!=='seven'||s.mode!=='bot'||s.score[0]!==7||s.tested||!s.chaos)return;recorded=true;const name=$('alias').value.trim().slice(0,20)||'Guest';records=topFive(records,{name,conceded:s.score[1],rally:s.best});try{localStorage.setItem('elsweyr.primpong.2d5.concept',JSON.stringify(records));}catch{}updateRecords();}
 function resetInput(){keys.clear();targets.fill(null);pointers.clear();}
-function status(){const pickup=s.power.pickup,active=s.power.active;const phases={ready:'READY TO REZ',serve:'OBJECT REZZING',play:'LIVE / RALLY '+String(s.rally).padStart(2,'0'),pause:'SIM PAUSED',over:'MATCH COMPLETE'};$('score1').textContent=s.score[0];$('score2').textContent=s.score[1];$('phase').textContent=buffering&&['play','serve'].includes(s.phase)?'SYNC BUFFERING':phases[s.phase];$('rally').textContent='BEST RALLY '+String(s.best).padStart(2,'0')+' · '+(s.matchRule==='track'?'FULL TRACK':'FIRST TO 7');$('match-clock').textContent=formatTime(matchClock())+' / '+formatTime(trackInfo[trackIndex].seconds);$('match-progress').value=Math.min(1,matchClock()/Math.max(1,trackInfo[trackIndex].seconds));$('charge').style.width=(s.paddles[0].streak%4*25)+'%';$('name1').textContent=$('alias').value.trim().slice(0,20)||'P1 / LOCAL';$('name2').textContent=s.mode==='bot'?'AFK BOT':'P2 / LOCAL';$('pause').disabled=!['play','serve','pause'].includes(s.phase);$('pause').textContent=s.phase==='pause'?'RESUME':'PAUSE';$('test').disabled=s.phase!=='play';$('test-pickup').disabled=s.phase!=='play'||!harmonicEnabled||!Number.isInteger(s.balls[0]?.lastHit)||!!(pickup||active||s.event)||Math.abs(s.balls[0]?.x||0)>3.9;$('world-status').textContent=s.phase==='pause'?'REGION / PAUSED':s.event?'REGION / '+spec[s.event].name:'REGION / ONLINE';$('speed').textContent=s.phase==='play'?'PRIM VELOCITY '+Math.hypot(s.balls[0]?.vx||0,s.balls[0]?.vz||0).toFixed(1)+' m/s':'PRIM VELOCITY —';$('status').textContent=s.paddles[0].boost>0?'P1 UPGRADE '+s.paddles[0].boost.toFixed(1)+'s':s.phase==='serve'?'REZZING IN '+Math.max(1,Math.ceil(s.delay))+'s':'PADDLE CONTROL '+(s.event==='reverse'?'REVERSED':s.event==='lag'?'UNSTABLE':'ONLINE');$('event').hidden=!(s.event||pickup||active);$('event').textContent=s.event?spec[s.event].detail+' · '+Math.max(0,s.eventLeft).toFixed(1)+'s':active?Power.spec[active.kind].name+' / P'+(active.target+1)+' · '+Power.spec[active.kind].detail+' · '+active.remaining.toFixed(1)+'s':pickup?Power.spec[pickup.kind].name+' / STRIKE PICKUP':'';$('dialog').hidden=mediaEditing||!(s.phase==='ready'||s.phase==='pause'||s.phase==='over');if(s.phase==='ready'){$('dialog-title').textContent='Rez the prim.';$('dialog-copy').textContent=harmonicEnabled?'Move the paddle to intercept the cube. Sound shapes speed and timing. Aim at pickups; the marked real prim is the only scoring cube.':'First to seven. Keep the outlined cube in play.';$('start').textContent='REZ MATCH';}if(s.phase==='pause'){$('dialog-title').textContent='Simulation paused.';$('dialog-copy').textContent='No active clocks are running.';$('start').textContent='RESUME';}if(s.phase==='over'){$('dialog-title').textContent=s.score[0]===s.score[1]?'Draw.':s.score[0]>s.score[1]?'Parcel A wins.':'Parcel B wins.';$('dialog-copy').textContent=s.score.join(' – ')+' · '+(s.endReason==='track'?'TRACK COMPLETE':'SEVEN POINTS')+' · Best rally '+s.best;$('start').textContent='PLAY AGAIN';}}
+function status(){const pickup=s.power.pickup,active=s.power.active;const phases={ready:'READY TO REZ',serve:'OBJECT REZZING',play:'LIVE / RALLY '+String(s.rally).padStart(2,'0'),pause:'SIM PAUSED',over:'MATCH COMPLETE'};$('score1').textContent=s.score[0];$('score2').textContent=s.score[1];$('phase').textContent=buffering&&['play','serve'].includes(s.phase)?'SYNC BUFFERING':phases[s.phase];$('rally').textContent='BEST RALLY '+String(s.best).padStart(2,'0')+' · '+(s.matchRule==='track'?'FULL TRACK':'FIRST TO 7');$('match-clock').textContent=formatTime(matchClock())+' / '+formatTime(trackInfo[trackIndex].seconds);$('match-progress').value=Math.min(1,matchClock()/Math.max(1,trackInfo[trackIndex].seconds));$('charge').style.width=(s.paddles[0].streak%4*25)+'%';$('name1').textContent=$('alias').value.trim().slice(0,20)||'P1 / LOCAL';$('name2').textContent=s.mode==='bot'?'AFK BOT':'P2 / LOCAL';$('pause').disabled=!['play','serve','pause'].includes(s.phase);$('pause').textContent=s.phase==='pause'?'RESUME':'PAUSE';$('test').disabled=s.phase!=='play';$('test-pickup').disabled=s.phase!=='play'||!Number.isInteger(s.balls[0]?.lastHit)||!!(pickup||active||s.event)||Math.abs(s.balls[0]?.x||0)>3.9;$('world-status').textContent=s.phase==='pause'?'REGION / PAUSED':s.event?'REGION / '+spec[s.event].name:'REGION / ONLINE';$('speed').textContent=s.phase==='play'?'PRIM VELOCITY '+Math.hypot(s.balls[0]?.vx||0,s.balls[0]?.vz||0).toFixed(1)+' m/s':'PRIM VELOCITY —';$('status').textContent=s.paddles[0].boost>0?'P1 UPGRADE '+s.paddles[0].boost.toFixed(1)+'s':s.phase==='serve'?'REZZING IN '+Math.max(1,Math.ceil(s.delay))+'s':'PADDLE CONTROL '+(active?.kind==='invert'&&active.target===0?'REVERSED':s.event==='lag'?'UNSTABLE':'ONLINE');$('event').hidden=!(s.event||pickup||active);$('event').textContent=s.event?spec[s.event].detail+' · '+Math.max(0,s.eventLeft).toFixed(1)+'s':active?Power.spec[active.kind].name+' / P'+(active.target+1)+' · '+Power.spec[active.kind].detail+' · '+active.remaining.toFixed(1)+'s':pickup?Power.spec[pickup.kind].name+' / STRIKE PICKUP':'';$('dialog').hidden=mediaEditing||!(s.phase==='ready'||s.phase==='pause'||s.phase==='over');if(s.phase==='ready'){$('dialog-title').textContent='Rez the prim.';$('dialog-copy').textContent=harmonicEnabled?'Move the paddle to intercept the cube. Sound shapes speed and timing. Aim at pickups; the marked real prim is the only scoring cube.':'First to seven. Keep the outlined cube in play.';$('start').textContent='REZ MATCH';}if(s.phase==='pause'){$('dialog-title').textContent='Simulation paused.';$('dialog-copy').textContent='No active clocks are running.';$('start').textContent='RESUME';}if(s.phase==='over'){$('dialog-title').textContent=s.score[0]===s.score[1]?'Draw.':s.score[0]>s.score[1]?'Parcel A wins.':'Parcel B wins.';$('dialog-copy').textContent=s.score.join(' – ')+' · '+(s.endReason==='track'?'TRACK COMPLETE':'SEVEN POINTS')+' · Best rally '+s.best;$('start').textContent='PLAY AGAIN';}}
 const errorMessages=[
  ['Stack-Heap Collision','parcel_test.lsl','State event exceeded the available memory.'],
  ['Stack Overflow','prim_replication.lsl','Call stack limit was reached.'],
