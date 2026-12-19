@@ -14,7 +14,7 @@ def block(id,new):
  prev=m.group(1);assert sha(prev) in s
  s=s[:m.start(1)]+new+s[m.end(1):];s=s.replace(sha(prev),sha(new),1)
 rules=re.search(r'<script id="rules">(.*?)</script>',s,re.S).group(1)
-for name,file in [('PrimPower','power-rules.js'),('PrimPongConcept','rules.js')]:
+for name,file in [('PrimRecords','record-rules.js'),('PrimPower','power-rules.js'),('PrimPongConcept','rules.js')]:
  m=re.search(r'\(function\(root\)\{(?:(?!\(function\(root\)\{).)*?root\.'+name+r'=.*?\}\)\(typeof window===\'object\'\?window:globalThis\);',rules,re.S);assert m,name
  data=path(file).strip()
  if name=='PrimPongConcept':
@@ -34,5 +34,6 @@ replace('<div id="spike-deck"', '<div id="precision-controls" class="precision-c
 replace('>TEST PICKUP</button><button id="sound"', '>TEST PICKUP</button><button id="test-precision" title="Spawn precision pickup; unranked">TEST PRECISION</button><button id="sound"')
 replace('<b>TRACK END</b> Leading score wins','<b>PRECISION</b> Collect · catch · aim · release (Space / Enter or button)</span><span><b>TRACK END</b> Leading score wins')
 replace('Ranked solo wins and completed-track survivors with grief on.', 'Precision Lab scores are isolated from the published game. Ranked solo wins and completed-track survivors with grief on.')
+replace('enterkeyhint="done"><div class="record-controls">','enterkeyhint="done" aria-describedby="record-name-hint"><div id="record-name-hint" role="status"></div><div class="record-controls">')
 m=re.search(r'<style>(.*?)</style>',s,re.S);prev=m.group(1);new=prev+'\n'+path('precision.css');assert sha(prev) in s;s=s[:m.start(1)]+new+s[m.end(1):];s=s.replace(sha(prev),sha(new),1)
 (root/'index.html').write_text(s);print('Built',len(s.encode()),'bytes')

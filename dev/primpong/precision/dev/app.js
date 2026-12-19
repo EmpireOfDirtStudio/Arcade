@@ -442,7 +442,7 @@ function setEntry(open){
  $('record-entry').hidden=!open;$('dialog').classList.toggle('entry-active',open);$('stage').classList.toggle('entry-active',open);
  for(const id of ['start','return-lobby','reset','scores','media-open','media-open-pause'])$(id).disabled=open;
 }
-function syncEntry(){const valid=!!$('record-name').value.trim();$('record-save').disabled=!valid||!pendingRecord;}
+function syncEntry(){const input=$('record-name'),valid=!!RecordRules.cleanName(input.value),invalid=!!input.value.trim()&&!valid;input.setAttribute('aria-invalid',String(invalid));$('record-name-hint').textContent=invalid?'Use 1–20 letters/numbers, spaces, dots, apostrophes, hyphens or underscores.':'';$('record-save').disabled=!valid||!pendingRecord;}
 function saveWin(){
  if(recorded)return;recorded=true;
  const result=$('record-result');result.hidden=false;
@@ -457,7 +457,7 @@ function saveWin(){
 }
 function commitRecord(e){
  e?.preventDefault?.();if(!pendingRecord)return;
- const name=$('record-name').value.trim().slice(0,20);if(!name){syncEntry();return;}
+ const name=RecordRules.cleanName($('record-name').value);if(!name){syncEntry();return;}
  const entry=RecordRules.clean({...pendingRecord,name});if(!entry)return;
  pendingRecord=null;rankAlias=name;$('alias').value=name;board=RecordRules.save(storage,board.rows,entry);updateRecords();setEntry(false);
  const rank=board.rows.findIndex(r=>r.name.toLowerCase()===entry.name.toLowerCase()&&JSON.stringify(r)===JSON.stringify(entry));
@@ -570,7 +570,7 @@ function showLobby(msg='Return on beat to charge; strike on the cue to amplify.'
 function launchRound(practice=false){window.PrimAudio.unlock();
  if(matchLoading||pendingRecord)return;if(screen==='match'&&s.phase!=='over')return;
  if(preview)stopPreview('');releaseTrack();practiceMode=practice===true&&tracks[trackIndex].id==='gloomcvlt'&&harmonicEnabled;practiceSeek=false;screen='lobby';$('lobby').hidden=false;$('cabinet').hidden=true;$('match-instructions').hidden=true;toggleRecords(false);
- rankAlias=$('alias').value.trim().slice(0,20)||'Guest';mode=$('mode').value==='local'?'local':'bot';matchRule=$('match-rule').value==='track'?'track':'seven';game.reset(mode,chaos,matchRule);clearRound();configureTrack(tracks[trackIndex]);matchLoading=true;matchGeneration++;syncLobby();lobbyMessage('Loading '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'…');loadMedia(trackIndex,false);
+ rankAlias=RecordRules.cleanName($('alias').value)||'Guest';mode=$('mode').value==='local'?'local':'bot';matchRule=$('match-rule').value==='track'?'track':'seven';game.reset(mode,chaos,matchRule);clearRound();configureTrack(tracks[trackIndex]);matchLoading=true;matchGeneration++;syncLobby();lobbyMessage('Loading '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'…');loadMedia(trackIndex,false);
 }
 function beginRound(){
  if(!matchLoading||!activeElement||activeElement.paused||activeElement.readyState<2||activeElement.ended)return;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FeubkxOaA3qt5FEEVir3qTp9DVwKVk86C+RBiQlUvgc=' 'sha256-OxhBFIMrlVUbDHf7Hqebx1MHYf5FsFB8OzLXabyEM1Q=' 'sha256-Db8m+6c2H+z8EWqV9bGRcdUVoo5vrCbpkQpRGLAQPr4=' 'sha256-3IxRh62gZMrumrkbud1dUfebySvJbMqfZnNpECtoPso=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pULpUiHuAVTaNE3tuCr/0geEr/me41IYnCzpRcBfBVo='; style-src 'sha256-j0kzUGWG9fiY7MR17P8i5TciAdCSLjbcv/DbhiTn3TE='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FeubkxOaA3qt5FEEVir3qTp9DVwKVk86C+RBiQlUvgc=' 'sha256-7WVAbZEPVR31tIi++eRRR+ZO2XUtLrfbtrZyYbiR9Kw=' 'sha256-Db8m+6c2H+z8EWqV9bGRcdUVoo5vrCbpkQpRGLAQPr4=' 'sha256-xwb0COd8URCDs1G99w4GDwdPHir72sed+mzNFkrlbZw=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pULpUiHuAVTaNE3tuCr/0geEr/me41IYnCzpRcBfBVo='; style-src 'sha256-j0kzUGWG9fiY7MR17P8i5TciAdCSLjbcv/DbhiTn3TE='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PRIMPONG / ORBIT — Precision Lab</title>
 <meta name="description" content="PRIMPONG / ORBIT — a rhythm-reactive prim rally. An Elsweyr original by Empire of Dirt.">
 <link rel="canonical" href="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
@@ -380,7 +380,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
 <div class="event" id="event" hidden></div>
 <div class="stage-bottom"><span id="status">PADDLE CONTROL READY</span><span id="speed">PRIM VELOCITY —</span></div>
 <div class="notice-stack" id="notice" hidden aria-label="Simulated script debug errors"></div>
-<div class="dialog" id="dialog"><div><b id="dialog-title">Rez the prim.</b><p id="dialog-copy">Move the paddle to intercept the cube. The music drives speed and impact timing. First to seven. SPACE / ESC pauses.</p><p id="record-result" role="status" hidden></p><form id="record-entry" hidden autocomplete="off" aria-label="Enter arcade high score"><div class="record-scoreline"><span>FINAL SCORE <strong id="record-total">0</strong></span><span id="record-chain"></span></div><label for="record-name">ENTER YOUR NAME</label><input id="record-name" name="alias" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="YOUR NAME" enterkeyhint="done"><div class="record-controls"><button id="record-skip" type="button">SKIP</button><button id="record-save" type="submit" class="primary" disabled>SAVE SCORE ↵</button></div></form></div><div class="dialog-actions"><button class="primary" id="start">RESUME</button><button id="return-lobby">TRACK DIRECTORY</button><button id="media-open-pause" class="media-open">AUDIO SETTINGS</button></div></div>
+<div class="dialog" id="dialog"><div><b id="dialog-title">Rez the prim.</b><p id="dialog-copy">Move the paddle to intercept the cube. The music drives speed and impact timing. First to seven. SPACE / ESC pauses.</p><p id="record-result" role="status" hidden></p><form id="record-entry" hidden autocomplete="off" aria-label="Enter arcade high score"><div class="record-scoreline"><span>FINAL SCORE <strong id="record-total">0</strong></span><span id="record-chain"></span></div><label for="record-name">ENTER YOUR NAME</label><input id="record-name" name="alias" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="YOUR NAME" enterkeyhint="done" aria-describedby="record-name-hint"><div id="record-name-hint" role="status"></div><div class="record-controls"><button id="record-skip" type="button">SKIP</button><button id="record-save" type="submit" class="primary" disabled>SAVE SCORE ↵</button></div></form></div><div class="dialog-actions"><button class="primary" id="start">RESUME</button><button id="return-lobby">TRACK DIRECTORY</button><button id="media-open-pause" class="media-open">AUDIO SETTINGS</button></div></div>
 </div>
 <div class="harmonic-readout" aria-live="off"><span id="harmonic-clock">HARMONIC / PLAYLIST READY</span><span id="harmonic-collision">AWAITING COLLISION</span><span class="integrity">INTENSITY <strong id="intensity-number">0%</strong><span class="integrity-meter"><span id="intensity-bar"></span></span></span><strong id="rhythm-strike">TRACK THE PRIM</strong><span class="integrity">INTEGRITY <strong id="integrity-number">100%</strong><span class="integrity-meter"><span id="integrity-bar"></span></span></span></div>
 <div class="strike-deck" id="strike-deck">
@@ -562,11 +562,18 @@ root.PrimHarmonic={parseCues,nextImpact,plan,retime,lastPulse,warpRate,integrity
 'use strict';
 const LIMIT=5,KEY='elsweyr.primpong.precision.top5.v1',LEGACY='elsweyr.primpong.precision.legacy.none';
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
-const clip=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'';
+const clip=(x,n)=>typeof x==='string'?x.replace(/[\p{Cc}\p{Cf}]/gu,'').trim().slice(0,n):'';
+const MAX_RECORD_CHARS=32768;
+// Names are display data, never markup; reject invisible controls and syntax.
+function cleanName(x){
+ if(typeof x!=='string'||x.length>80||/[\p{Cc}\p{Cf}]/u.test(x))return '';
+ const n=x.normalize('NFKC').trim().replace(/ +/g,' ');
+ return n.length<=20&&/[\p{L}\p{N}]/u.test(n)&&/^[\p{L}\p{M}\p{N} ._'’-]+$/u.test(n)?n:'';
+}
 function clean(r){
- if(!r||typeof r!=='object')return null;
+ if(!r||typeof r!=='object'||Array.isArray(r)||!Object.prototype.hasOwnProperty.call(r,'name'))return null;
  const legacy=r.won===undefined&&integer(r.conceded,0,6);
- const name=clip(r.name,20),won=legacy?7:r.won,lost=r.conceded,rally=r.rally,hits=legacy?0:r.hits,attempts=legacy?0:r.attempts;
+ const name=cleanName(r.name),won=legacy?7:r.won,lost=r.conceded,rally=r.rally,hits=legacy?0:r.hits,attempts=legacy?0:r.attempts;
  const mode=legacy?'classic':r.mode,rule=legacy?'seven':r.rule,reason=legacy?'seven':r.reason,arcade=r.arcade??0,combo=r.combo??0;
  // Existing schema/wins migrate in-place. A complete track may be survived with
  // a draw or deficit, but an early loss at seven remains unranked.
@@ -585,16 +592,21 @@ function top(list,entry){
 function fromMatch(state,meta){
  if(!state||state.phase!=='over'||state.mode!=='bot'||state.tested||!state.chaos||!Array.isArray(state.score)||state.endReason!=='track'&&state.score[0]<=state.score[1])return null;
  const stat=state.strikes?.[0],arc=state.arcade?.[0];
- return clean({name:clip(meta.name,20)||'Guest',won:state.score[0],conceded:state.score[1],rally:state.best,hits:meta.rhythm?stat?.hits:0,attempts:meta.rhythm?stat?.opportunities:0,mode:meta.rhythm?'rhythm':'classic',rule:state.matchRule,reason:state.endReason,track:meta.track,arcade:arc?.points??0,combo:arc?.best??0});
+ return clean({name:cleanName(meta.name)||'Guest',won:state.score[0],conceded:state.score[1],rally:state.best,hits:meta.rhythm?stat?.hits:0,attempts:meta.rhythm?stat?.opportunities:0,mode:meta.rhythm?'rhythm':'classic',rule:state.matchRule,reason:state.endReason,track:meta.track,arcade:arc?.points??0,combo:arc?.best??0});
 }
 function read(storage){
- try{const current=storage.getItem(KEY);if(current!==null)return {rows:top(JSON.parse(current)),persistent:true};const legacy=storage.getItem(LEGACY);return {rows:top(legacy?JSON.parse(legacy):[]),persistent:true};}catch{return {rows:[],persistent:false};}
+ try{
+  const current=storage.getItem(KEY),raw=current===null?storage.getItem(LEGACY):current;
+  if(raw===null)return {rows:[],persistent:true};
+  if(typeof raw!=='string'||raw.length>MAX_RECORD_CHARS)return {rows:[],persistent:true};
+  try{return {rows:top(JSON.parse(raw)),persistent:true};}catch{return {rows:[],persistent:true};}
+ }catch{return {rows:[],persistent:false};}
 }
 function save(storage,previous,entry){
- const current=read(storage),rows=top([...current.rows,...(Array.isArray(previous)?previous:[])],entry);
+ const current=read(storage),rows=top([...current.rows,...(Array.isArray(previous)?previous.slice(0,LIMIT):[])],entry);
  try{storage.setItem(KEY,JSON.stringify(rows));return {rows,persistent:true};}catch{return {rows,persistent:false};}
 }
-root.PrimRecords=Object.freeze({KEY,LEGACY,LIMIT,clean,top,fromMatch,read,save,share,accuracy});
+root.PrimRecords=Object.freeze({KEY,LEGACY,LIMIT,cleanName,clean,top,fromMatch,read,save,share,accuracy});
 })(typeof window==='object'?window:globalThis);
 
 (function(root){
@@ -1631,7 +1643,7 @@ function setEntry(open){
  $('record-entry').hidden=!open;$('dialog').classList.toggle('entry-active',open);$('stage').classList.toggle('entry-active',open);
  for(const id of ['start','return-lobby','reset','scores','media-open','media-open-pause'])$(id).disabled=open;
 }
-function syncEntry(){const valid=!!$('record-name').value.trim();$('record-save').disabled=!valid||!pendingRecord;}
+function syncEntry(){const input=$('record-name'),valid=!!RecordRules.cleanName(input.value),invalid=!!input.value.trim()&&!valid;input.setAttribute('aria-invalid',String(invalid));$('record-name-hint').textContent=invalid?'Use 1–20 letters/numbers, spaces, dots, apostrophes, hyphens or underscores.':'';$('record-save').disabled=!valid||!pendingRecord;}
 function saveWin(){
  if(recorded)return;recorded=true;
  const result=$('record-result');result.hidden=false;
@@ -1646,7 +1658,7 @@ function saveWin(){
 }
 function commitRecord(e){
  e?.preventDefault?.();if(!pendingRecord)return;
- const name=$('record-name').value.trim().slice(0,20);if(!name){syncEntry();return;}
+ const name=RecordRules.cleanName($('record-name').value);if(!name){syncEntry();return;}
  const entry=RecordRules.clean({...pendingRecord,name});if(!entry)return;
  pendingRecord=null;rankAlias=name;$('alias').value=name;board=RecordRules.save(storage,board.rows,entry);updateRecords();setEntry(false);
  const rank=board.rows.findIndex(r=>r.name.toLowerCase()===entry.name.toLowerCase()&&JSON.stringify(r)===JSON.stringify(entry));
@@ -1759,7 +1771,7 @@ function showLobby(msg='Return on beat to charge; strike on the cue to amplify.'
 function launchRound(practice=false){window.PrimAudio.unlock();
  if(matchLoading||pendingRecord)return;if(screen==='match'&&s.phase!=='over')return;
  if(preview)stopPreview('');releaseTrack();practiceMode=practice===true&&tracks[trackIndex].id==='gloomcvlt'&&harmonicEnabled;practiceSeek=false;screen='lobby';$('lobby').hidden=false;$('cabinet').hidden=true;$('match-instructions').hidden=true;toggleRecords(false);
- rankAlias=$('alias').value.trim().slice(0,20)||'Guest';mode=$('mode').value==='local'?'local':'bot';matchRule=$('match-rule').value==='track'?'track':'seven';game.reset(mode,chaos,matchRule);clearRound();configureTrack(tracks[trackIndex]);matchLoading=true;matchGeneration++;syncLobby();lobbyMessage('Loading '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'…');loadMedia(trackIndex,false);
+ rankAlias=RecordRules.cleanName($('alias').value)||'Guest';mode=$('mode').value==='local'?'local':'bot';matchRule=$('match-rule').value==='track'?'track':'seven';game.reset(mode,chaos,matchRule);clearRound();configureTrack(tracks[trackIndex]);matchLoading=true;matchGeneration++;syncLobby();lobbyMessage('Loading '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'…');loadMedia(trackIndex,false);
 }
 function beginRound(){
  if(!matchLoading||!activeElement||activeElement.paused||activeElement.readyState<2||activeElement.ended)return;
