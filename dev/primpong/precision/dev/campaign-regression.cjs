@@ -1,0 +1,30 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.argv[2]||'index.html','utf8'),script=id=>html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)<\\/script>'))[1];
+const env={window:{},atob,URL};vm.createContext(env);for(const id of ['harmonic-rules','rules','catalog-rules'])vm.runInContext(script(id),env);
+const {PrimCampaign:P,PrimRecords:R,EODCatalog:C,PrimPongConcept:G}=env.window,A=P.create(C.tracks,R);
+const disk=new Map(),storage={getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,v)};
+let data=A.read(storage);
+assert.equal(P.ids.length,22);assert.equal(new Set(P.ids).size,22);assert.equal(P.highest(data.cleared),1);assert.equal(P.ids.filter(id=>P.unlocked(data,id)).length,5);
+for(const t of C.tracks)assert.equal(C.describe(t).rating,P.level(t.id));
+assert(P.level('disturbedxnin')>P.level('joshwinkxbloodrave'));
+const base={name:'Porter',arcade:1000,won:7,conceded:1,rally:5,hits:4,attempts:5,mode:'rhythm',rule:'seven',reason:'seven',track:'forged label',combo:2};
+const locked=P.tiers[4][0];
+data=A.record(storage,data,locked,base,{clear:true});assert.equal(data.cleared.length,0);assert.equal(A.track(data,locked).length,0);
+const [a,b]=P.tiers[0];
+data=A.record(storage,data,a,base,{clear:true});assert.equal(P.highest(data.cleared),1);assert.equal(data.cleared.length,1);
+data=A.record(storage,data,a,{...base,arcade:200},{clear:true});assert.equal(P.highest(data.cleared),1);assert.equal(A.track(data,a)[0].arcade,1000);
+data=A.record(storage,data,a,{...base,name:'Another',arcade:1100});assert.equal(A.track(data,a).length,2);
+data=A.record(storage,data,b,{...base,arcade:2000},{clear:true});assert.equal(P.highest(data.cleared),2);assert.equal(A.global(data).length,2);assert.equal(A.global(data)[0].arcade,2000);assert.equal(A.track(data,b)[0].track,C.tracks.find(t=>t.id===b).displayTitle);
+assert(P.unlocked(data,P.tiers[1][0]));assert(!P.unlocked(data,P.tiers[2][0]));
+assert(A.eligibleClear(base));assert(!A.eligibleClear({...base,mode:'classic'}));assert(!A.eligibleClear({...base,won:0,conceded:0,reason:'track'}));assert(A.eligibleClear({...base,won:3,conceded:3,reason:'track'}));assert(!A.eligibleClear({...base,won:3,conceded:4,reason:'track'}));
+for(let tier=1;tier<4;tier++){for(const id of P.tiers[tier].slice(0,2))data=A.record(storage,data,id,null,{clear:true});assert.equal(P.highest(data.cleared),tier+2);}
+assert.equal(P.ids.filter(id=>P.unlocked(data,id)).length,22);assert.equal(P.highest(A.read(storage).cleared),5);
+for(let i=0;i<12;i++)data=A.record(storage,data,a,{...base,name:'Guest'+i,arcade:i+20});assert.equal(A.track(data,a).length,5);assert.equal(A.global(data).length,5);
+let invalid=A.read({getItem:()=>JSON.stringify({cleared:[locked],boards:{[locked]:[base],[a]:[{...base,name:'<script>'}]}})});assert.equal(invalid.cleared.length,0);assert.equal(A.global(invalid).length,0);
+assert.equal(A.read({getItem:()=>'{x'}).cleared.length,0);assert.equal(A.read({getItem(){throw Error()}}).persistent,false);
+const denied={getItem(){throw Error()},setItem(){throw Error()}};let session=A.read(denied);session=A.record(denied,session,a,null,{clear:true});assert.equal(session.cleared.length,1);assert.equal(session.persistent,false);session=A.record(denied,session,b,null,{clear:true});assert.equal(P.highest(session.cleared),2);
+// Higher tiers increase computer response without changing ball size, player movement, or harmonic settings.
+const bot=t=>{const game=G.createGame(()=>.5);game.start();game.state.phase='play';Object.assign(game.state.balls[0],{x:0,z:4,vx:10,vz:0});game.step(G.C.step,{keys:[0,0],targets:[null,null],difficulty:t});return game.state.paddles[1].z;};
+assert(bot(5)>bot(1));
+console.log('PASS 22-track ladder, tier ordering, locked record gate, distinct clears, all-time and track score dedupe, replay, corrupted storage, persistence fallback, progressive bot response.');

@@ -1,0 +1,56 @@
+PASS CSP hashes, unique element IDs, referenced DOM elements, no network client or embed.
+PASS 22 MP4 catalog entries (repo paths verified; playback simulated), all audio feature maps, all file sizes <25 MiB; HTTPS and constrained local URLs, no file picker.
+PASS Responsive paddle, freeze/pause, no legacy reverse activation, decoy cap, mega paddle, lag recovery.
+PASS Swept collision, four-hit upgrade, first-to-seven scoreboard and top-five deduplication.
+PASS 130,000 fixed simulation ticks; 24 completed matches; 4 naturally encountered chaos types; finite positions, valid scores, bounded decoys.
+PASS Automatic event scheduler reaches all four types with no consecutive repeat and no reversal during a sustained rally.
+PASS Audio pulse decay and media clock drift correction preserve direction and speed bounds.
+PASS Cue parsing, selected synth accent priority, wall/paddle impact prediction, bounded speed, no correction after a miss, pitch-warp and integrity envelope.
+PASS Musical rally: 65 wall locks, 59 paddle locks; 124/124 planned impacts within 70 ms of cue.
+PASS 54 aligned physical contacts at both paddles and across all intensities, speeds and strike offsets bounce with no extra input; off-paddle misses preserved.
+{
+  quiet: { avg: 7.033225779408887, max: 8.152701827112574, hits: 16 },
+  drop: { avg: 28.41088121060106, max: 35.14451599340732, hits: 57 }
+}
+PASS Intensity changes actual speed and contacts; intact physical returns and classic mode.
+PASS Unstable tempo track falls back to detected accents only without inventing a regular beat grid.
+Thompson Twins × Pump Up the Jam: 128 actual-timing locks / 132 cue locks / 153 contacts
+Josh Wink × Blood Rave: 160 actual-timing locks / 161 cue locks / 183 contacts
+No4mat × Aphex Twin: 132 actual-timing locks / 132 cue locks / 146 contacts
+Darude × Da Hool: 131 actual-timing locks / 131 cue locks / 152 contacts
+Only × Came Back Haunted: 117 actual-timing locks / 117 cue locks / 127 contacts
+Black Merlin × Rhythm Device: 139 actual-timing locks / 139 cue locks / 173 contacts
+Seba × Omni Trio: 137 actual-timing locks / 139 cue locks / 160 contacts
+Disturbed × NIN: 150 actual-timing locks / 150 cue locks / 183 contacts
+EGGUWUGY — Who Am I To You: 92 actual-timing locks / 92 cue locks / 97 contacts
+EGGUWUGY — Optical Infinity: 80 actual-timing locks / 80 cue locks / 93 contacts
+Frontier Pysh × Pump Up the Volume: 120 actual-timing locks / 120 cue locks / 137 contacts
+JET SET 1999: 125 actual-timing locks / 125 cue locks / 144 contacts
+Dance in Space: 122 actual-timing locks / 122 cue locks / 139 contacts
+We Have Explosive: 131 actual-timing locks / 131 cue locks / 143 contacts
+GLOOMCVLT: 119 actual-timing locks / 119 cue locks / 145 contacts
+Atom Bomb: 103 actual-timing locks / 103 cue locks / 123 contacts
+Subsonic: 57 actual-timing locks / 57 cue locks / 96 contacts
+GRAPHICS: 95 actual-timing locks / 95 cue locks / 114 contacts
+1-800-u-me-n-madonna: 106 actual-timing locks / 106 cue locks / 114 contacts
+Tits and Acid (Altered States Edit): 112 actual-timing locks / 112 cue locks / 126 contacts
+HATE OR GLORY: 109 actual-timing locks / 109 cue locks / 129 contacts
+Angels: 103 actual-timing locks / 103 cue locks / 116 contacts
+PASS All 22 track maps: 2568/2993 contacts locked to actual tracked beats/accents/onsets.
+PASS All 22 supplied cue maps exercised: 2575/2575 planned wall/paddle impacts within 70 ms of cues in simulation.
+PASS All twenty-two tracks have artist/title, bounded rating and 15-second sample windows.
+PASS First-to-seven, unlimited full track, early track end, leading score, tie, idempotent finish and replay.
+PASS Campaign fresh locks, exhibition toggle, real distinct-track clears, skip-save progression, selected track gates and prerequisite restoration.
+PASS Lobby: no hidden render/media preload, twenty-two tracks, real sample seek, sample stop, switching single source, no game score in preview.
+PASS Match startup restarts track at zero, pause/resume and audio settings freeze clocks, buffering freezes rules, canvas runs.
+PASS Name entry: no auto-save, direct edit and submit, blank rejected, double-submit safe, score sorted, draw-survival eligible, seven-point winners retained.
+PASS Music continues over the results/board, frozen physics, native track-end loop, replay/start clean, directory stops media.
+PASS Resonance HUD immediately reflects award, passive gain, early-input retry and frame-driven strike readiness.
+PASS Real DOM handler mock: Space perfect physical return, no key-repeat, click and touch buttons, mouse, non-striking touch drag, local P2 Enter, Escape pause/resume.
+PASS Real UI mock: armed physical catch, live one-bounce aiming guide, touch-safe release control and cleanup.
+PASS Non-lab track: four actual misses create sustained attenuation and pitch drift; real onset wall repair; return clears corruption.
+PASS Section practice starts at 138s, actual player misses damage media after initial warp, wood wall contact repairs integrity, practice is unranked, leaving releases media and resets the lab.
+PASS All ten appended tracks: preview, sample clock, match launch, play state and return release.
+PASS Actual loaded atlas rendered in native canvas: wall impact, corruption, kinetic particle vectors and pickup textures.
+PASS Unavailable media recoverable, chaos and multi-window obstruction still function, lobby reset clears notices and page exit releases media.
+ALL 29 AUDIT GROUPS PASSED (native media decoder mocked; live browser check separate).

@@ -78,15 +78,15 @@ function createGame(random=Math.random){
  function step(dt,input={keys:[0,0],targets:[null,null]}){
   if(!['play','serve'].includes(state.phase))return;state.elapsed+=dt;
   const main=state.balls[0];if(!main)return;if(main.pendingStrike&&state.elapsed>main.pendingStrike.expires)settlePending(main);
-  const rhythm=input.rhythm,enabled=!!rhythm?.enabled&&!!root.PrimHarmonic,H=root.PrimHarmonic,spectral=enabled&&H.hasSpectrum(rhythm)?H.spectrum(rhythm):null;
+  const tier=Number.isInteger(input.difficulty)?clamp(input.difficulty,1,5):3;const rhythm=input.rhythm,enabled=!!rhythm?.enabled&&!!root.PrimHarmonic,H=root.PrimHarmonic,spectral=enabled&&H.hasSpectrum(rhythm)?H.spectrum(rhythm):null;
   if(state.phase==='play'&&!state.precision){if(state.event){state.eventLeft-=dt;if(state.eventLeft<=0)clearEvent();}else if(state.chaos&&!state.power.pickup&&!state.power.active&&state.elapsed>=state.nextEvent)trigger();power.update(dt,spectral||{pulse:0},state.chaos);}else if(state.phase==='serve'){state.delay-=dt;if(state.delay<=0){state.phase='play';state.delay=0;}}
   for(let i=0;i<2;i++){
     const p=state.paddles[i];if(state.precision?.owner===i){p.v=0;continue;}const old=p.z,h=half(i),limit=C.halfZ-h-.12;p.boost=Math.max(0,p.boost-dt);let target=input.targets?.[i],axis=input.keys?.[i]||0;
-    if(i===1&&state.mode==='bot'){const future=main.vx>0?Math.max(0,(C.paddleX-main.x)/Math.max(1,main.vx)):0,raw=main.z+main.vz*Math.min(future,.6);target=main.vx>0?clamp(raw,-limit,limit):0;const error=Math.sin(state.elapsed*1.54)*(.65-Math.min(.32,state.score[0]*.045));target+=error;axis=0;}
+    if(i===1&&state.mode==='bot'){const future=main.vx>0?Math.max(0,(C.paddleX-main.x)/Math.max(1,main.vx)):0,raw=main.z+main.vz*Math.min(future,.6);target=main.vx>0?clamp(raw,-limit,limit):0;const error=Math.sin(state.elapsed*1.54)*(.65-Math.min(.32,state.score[0]*.045))*(1.15-.075*(tier-1));target+=error;axis=0;}
     const inv=power.affects('invert',i)?-1:1;const desired=Number.isFinite(target)?clamp(target*inv,-limit,limit):clamp(p.z+axis*inv*22*dt,-limit,limit);
     if(i===0||(i===1&&state.mode==='local')){
       if(state.event==='lag'&&state.eventLeft>0){const cycle=(spec.lag.duration-state.eventLeft)%1.16;if(cycle<.31){p.history=desired;}else if(cycle<.43){p.z=clamp(p.history,-limit,limit);}else p.z=desired;}else p.z=desired;
-    }else{const botSpeed=6.5+Math.min(3.5,(state.score[0]+state.score[1])*.45);p.z=clamp(p.z+clamp(desired-p.z,-botSpeed*dt,botSpeed*dt),-limit,limit);}
+    }else{const botSpeed=(6.5+Math.min(3.5,(state.score[0]+state.score[1])*.45))*(.86+.07*(tier-1));p.z=clamp(p.z+clamp(desired-p.z,-botSpeed*dt,botSpeed*dt),-limit,limit);}
     p.z=clamp(p.z,-limit,limit);p.v=clamp((p.z-old)/dt,-28,28);
   }
   if(state.phase!=='play')return;

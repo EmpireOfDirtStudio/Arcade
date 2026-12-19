@@ -427,16 +427,18 @@ function draw(dt){
 
 const RecordRules=window.PrimRecords;
 const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
-let board=RecordRules.read(storage),rankAlias='',pendingRecord=null;
+let board,rankAlias='',pendingRecord=null,exhibition=false,roundExhibition=false,unlockNotice='';
 function updateRecords(){
+ const all=screen==='lobby',list=all?campaign.global(board):campaign.track(board,tracks[trackIndex].id);
+ $('record-heading').textContent=all?'ALL-TIME / TOP FIVE':(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+' / TOP FIVE';
  const rows=$('rows');rows.replaceChildren();
- $('record-storage').textContent=board.persistent?'Saved in this browser/viewer. Not shared between avatars or regions.':'Storage unavailable. Records last only for this session.';
- if(!board.rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No completed ranked solo scores.';tr.append(td);rows.append(tr);return;}
- board.rows.forEach((r,i)=>{const tr=document.createElement('tr');for(const x of [String(i+1).padStart(2,'0')+' / '+r.name,r.arcade.toLocaleString(),r.won+' – '+r.conceded+' · '+(r.won>r.conceded?'WIN':'SURVIVED'),r.track+' · '+(r.mode==='rhythm'?'RHYTHM':'CLASSIC')+' · '+(r.rule==='seven'?'TO 7':'FULL TRACK'),r.mode==='rhythm'&&r.attempts?Math.round(100*RecordRules.accuracy(r))+'% ('+r.hits+'/'+r.attempts+')':'—',String(r.combo)+' / '+String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});
+ $('record-storage').textContent=board.persistent?'Local campaign playtest records · not shared between visitors.':'Storage unavailable. Records last only for this session.';
+ if(!list.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No completed ranked solo scores.';tr.append(td);rows.append(tr);return;}
+ list.forEach((r,i)=>{const tr=document.createElement('tr');for(const x of [String(i+1).padStart(2,'0')+' / '+r.name,r.arcade.toLocaleString(),r.won+' – '+r.conceded+' · '+(r.won>r.conceded?'WIN':'SURVIVED'),r.track+' · '+(r.mode==='rhythm'?'RHYTHM':'CLASSIC')+' · '+(r.rule==='seven'?'TO 7':'FULL TRACK'),r.mode==='rhythm'&&r.attempts?Math.round(100*RecordRules.accuracy(r))+'% ('+r.hits+'/'+r.attempts+')':'—',String(r.combo)+' / '+String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});
 }
 function toggleRecords(force){
  const open=typeof force==='boolean'?force:$('records').hidden;
- $('records').hidden=!open;for(const id of ['scores','lobby-scores'])$(id).setAttribute('aria-expanded',String(open));if(open){const disk=RecordRules.read(storage);if(disk.persistent)board={rows:RecordRules.top([...disk.rows,...board.rows]),persistent:board.persistent};updateRecords();try{$('records').scrollIntoView({block:'nearest'});}catch{}}
+ $('records').hidden=!open;for(const id of ['scores','lobby-scores'])$(id).setAttribute('aria-expanded',String(open));if(open){const disk=campaign.read(storage);if(disk.persistent)board={...campaign.merge(disk,board),persistent:board.persistent};updateRecords();try{$('records').scrollIntoView({block:'nearest'});}catch{}}
 }
 function setEntry(open){
  $('record-entry').hidden=!open;$('dialog').classList.toggle('entry-active',open);$('stage').classList.toggle('entry-active',open);
@@ -446,11 +448,13 @@ function syncEntry(){const input=$('record-name'),valid=!!RecordRules.cleanName(
 function saveWin(){
  if(recorded)return;recorded=true;
  const result=$('record-result');result.hidden=false;
- if(practiceMode){result.textContent='UNRANKED · Percussion section practice';return;}
+ if(practiceMode||roundExhibition||!harmonicEnabled){result.textContent=practiceMode?'UNRANKED · Percussion section practice':roundExhibition?'UNRANKED · Exhibition':'UNRANKED · Classic mode';return;}
  const t=tracks[trackIndex],entry=RecordRules.fromMatch(s,{name:rankAlias||'Guest',rhythm:harmonicEnabled,track:t.displayTitle||t.title});
  if(!entry){result.textContent=s.tested?'UNRANKED · Test event or pickup used':s.mode!=='bot'?'UNRANKED · Local 2P':!s.chaos?'UNRANKED · Grief disabled':'MATCH LOST · Survive the track or win to enter a score';return;}
+ unlockNotice='';const before=Campaign.highest(board.cleared);
+ if(campaign.eligibleClear(entry)){board=campaign.record(storage,board,t.id,null,{clear:true});const after=Campaign.highest(board.cleared);if(after>before)unlockNotice=' · '+Campaign.labels[after-1]+' UNLOCKED';else if(board.cleared.length===Campaign.ids.length)unlockNotice=' · ALL TRACKS CLEARED';}
  pendingRecord=entry;
- result.textContent=(entry.won>entry.conceded?'MATCH WON':'TRACK SURVIVED')+' · ENTER YOUR NAME';
+ result.textContent=(entry.won>entry.conceded?'MATCH WON':'TRACK SURVIVED')+unlockNotice+' · ENTER YOUR NAME';
  $('record-total').textContent=entry.arcade.toLocaleString();$('record-chain').textContent='BEST COMBO '+entry.combo+' · '+entry.won+'–'+entry.conceded;
  $('record-name').value=rankAlias==='Guest'?'':rankAlias;setEntry(true);syncEntry();
  try{$('record-name').focus({preventScroll:true});}catch{}
@@ -459,12 +463,12 @@ function commitRecord(e){
  e?.preventDefault?.();if(!pendingRecord)return;
  const name=RecordRules.cleanName($('record-name').value);if(!name){syncEntry();return;}
  const entry=RecordRules.clean({...pendingRecord,name});if(!entry)return;
- pendingRecord=null;rankAlias=name;$('alias').value=name;board=RecordRules.save(storage,board.rows,entry);updateRecords();setEntry(false);
- const rank=board.rows.findIndex(r=>r.name.toLowerCase()===entry.name.toLowerCase()&&JSON.stringify(r)===JSON.stringify(entry));
- $('record-result').textContent=rank>=0?'TOP FIVE · #'+(rank+1)+(board.persistent?'':' · SESSION ONLY'):'SCORE COMPLETE · Existing top five retained';
+ pendingRecord=null;rankAlias=name;$('alias').value=name;board=campaign.record(storage,board,tracks[trackIndex].id,entry);updateCampaignUI();updateRecords();setEntry(false);
+ const rank=campaign.track(board,tracks[trackIndex].id).findIndex(r=>r.name.toLowerCase()===entry.name.toLowerCase()&&JSON.stringify(r)===JSON.stringify(entry));
+ $('record-result').textContent=rank>=0?'TRACK TOP FIVE · #'+(rank+1)+(board.persistent?'':' · SESSION ONLY')+unlockNotice:'SCORE COMPLETE · Existing top five retained'+unlockNotice;
  toggleRecords(true);$('start').focus({preventScroll:true});
 }
-function skipRecord(){if(!pendingRecord)return;pendingRecord=null;setEntry(false);$('record-result').textContent='SCORE NOT SAVED';$('start').focus({preventScroll:true});}
+function skipRecord(){if(!pendingRecord)return;pendingRecord=null;setEntry(false);$('record-result').textContent='SCORE NOT SAVED'+unlockNotice;$('start').focus({preventScroll:true});}
 $('record-entry').addEventListener('submit',commitRecord);
 $('record-save').addEventListener('click',commitRecord);
 $('record-name').addEventListener('input',syncEntry);
@@ -489,8 +493,9 @@ function showErrors(){
  }root.hidden=false;
 }
 // Track directory and round lifecycle: one native decoder, no autoplay between rounds.
-const Catalog=window.EODCatalog,tracks=Catalog.tracks,trackInfo=tracks.map(Catalog.describe),trackList=$('track-list');
-let trackIndex=0,activeElement=null,activeObjectURL=null,trackGeneration=0,trackFailed=false,trackReady=false,trackStarting=false,volume=.45,resumePending=false;
+const Catalog=window.EODCatalog,tracks=Catalog.tracks,Campaign=window.PrimCampaign,campaign=Campaign.create(tracks,RecordRules),trackInfo=tracks.map(Catalog.describe),trackList=$('track-list');
+board=campaign.read(storage);
+let trackIndex=tracks.findIndex(t=>t.id===Campaign.ids[0]),activeElement=null,activeObjectURL=null,trackGeneration=0,trackFailed=false,trackReady=false,trackStarting=false,volume=.45,resumePending=false;
 const entries=[];
 function formatTime(n){n=Math.max(0,Math.floor(Number.isFinite(n)?n:0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function ratingText(n){return '▰'.repeat(n)+'▱'.repeat(5-n);}
@@ -499,21 +504,32 @@ function lobbyMessage(msg,error=false){$('lobby-status').textContent=msg;$('lobb
 function mediaMessage(msg){$('track-status').textContent=msg;}
 for(let i=0;i<tracks.length;i++){
  const t=tracks[i],info=trackInfo[i],row=make('div','track-row'),pick=make('button','track-pick',t.displayTitle||t.title),meta=make('small','',(t.credit||'Artist credit not supplied')+' · '+(t.grid?'~'+Math.round(t.bpm)+' BPM':'FREE TIMING')),diff=make('div','track-rating'),bar=make('span','rating-bars',ratingText(info.rating)),length=make('span','duration',formatTime(info.seconds)),sample=make('button','sample','▶ SAMPLE');
- pick.type=sample.type='button';pick.append(meta);pick.setAttribute('aria-label','Select '+(t.displayTitle||t.title)+' by '+(t.credit||'uncredited artist'));pick.setAttribute('aria-pressed','false');sample.setAttribute('aria-label','Preview '+(t.displayTitle||t.title));sample.setAttribute('aria-pressed','false');
- diff.append(bar,make('span','',info.rating+'/5 '+info.label));diff.setAttribute('aria-label',info.rating+' of 5 '+info.label);row.append(pick,diff,length,sample);trackList.append(row);entries.push({row,pick,sample});
+ pick.type=sample.type='button';row.dataset.trackIndex=String(i);row.dataset.rating=String(info.rating);pick.append(meta);pick.setAttribute('aria-label','Select '+(t.displayTitle||t.title)+' by '+(t.credit||'uncredited artist'));pick.setAttribute('aria-pressed','false');sample.setAttribute('aria-label','Preview '+(t.displayTitle||t.title));sample.setAttribute('aria-pressed','false');
+ const lock=make('span','campaign-status');diff.append(bar,make('span','',info.rating+'/5 '+info.label),lock);diff.setAttribute('aria-label',info.rating+' of 5 '+info.label);row.append(pick,diff,length,sample);trackList.append(row);entries.push({row,pick,sample,lock});
  pick.addEventListener('click',()=>selectTrack(i));sample.addEventListener('click',()=>togglePreview(i));
 }
+trackList.replaceChildren(...Campaign.ids.map(id=>entries[tracks.findIndex(t=>t.id===id)].row));
 $('track-count').textContent=tracks.length+' TRACKS';
+function campaignAllowed(i){return exhibition||Campaign.unlocked(board,tracks[i].id);}
+function compactRecords(target,list){target.replaceChildren();if(!list.length){target.append(make('li','campaign-empty','NO RECORDS YET'));return;}for(const [i,r] of list.entries()){const li=make('li','');li.append(make('span','campaign-rank',String(i+1).padStart(2,'0')),make('span','campaign-name',r.name),make('strong','campaign-points',r.arcade.toLocaleString()));target.append(li);}}
+function updateCampaignUI(){const tier=Campaign.highest(board.cleared),current=Campaign.tiers[tier-1],clears=current.filter(id=>board.cleared.includes(id)).length;
+ $('track-count').textContent=Campaign.ids.filter(id=>Campaign.unlocked(board,id)).length+'/'+tracks.length+' OPEN';
+ $('campaign-progress').textContent='DIVISION '+tier+' / '+Campaign.labels[tier-1]+' · '+(tier===5?clears+'/'+current.length+' FINAL TRACKS CLEARED':Math.min(clears,Campaign.REQUIRED)+'/'+Campaign.REQUIRED+' CLEARS TO UNLOCK NEXT');
+ $('campaign-mode').textContent=exhibition?'EXHIBITION / UNRANKED':'CAMPAIGN / RANKED';$('campaign-mode').setAttribute('aria-pressed',String(exhibition));$('campaign-mode').disabled=matchLoading||screen==='match';
+ $('campaign-gate').textContent=exhibition?'All tracks available · no scores or unlocks':Campaign.unlocked(board,tracks[trackIndex].id)?'Unlocked · win or positive full-track draw to clear':'Locked · clear 2 tracks in each prior division';
+ compactRecords($('campaign-all-rows'),campaign.global(board));compactRecords($('campaign-track-rows'),campaign.track(board,tracks[trackIndex].id));
+ const best=campaign.track(board,tracks[trackIndex].id)[0];$('campaign-track-title').textContent=(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+' / TOP FIVE';$('match-track-best').textContent=best?'TRACK RECORD '+best.arcade.toLocaleString()+' · '+best.name:'TRACK RECORD —';
+}
 function syncLobby(){
  const t=tracks[trackIndex],info=trackInfo[trackIndex];
- for(let i=0;i<entries.length;i++){const e=entries[i],selected=i===trackIndex,playing=preview?.index===i;e.row.classList.toggle('selected',selected);e.pick.setAttribute('aria-pressed',String(selected));e.pick.disabled=matchLoading;e.sample.disabled=matchLoading;e.sample.textContent=playing?'■ STOP':'▶ SAMPLE';e.sample.setAttribute('aria-pressed',String(playing));}
+ for(let i=0;i<entries.length;i++){const e=entries[i],selected=i===trackIndex,playing=preview?.index===i;e.row.classList.toggle('selected',selected);e.pick.setAttribute('aria-pressed',String(selected));e.pick.disabled=matchLoading;e.sample.disabled=matchLoading;const id=tracks[i].id,locked=!Campaign.unlocked(board,id);e.row.dataset.locked=String(locked);e.lock.textContent=board.cleared.includes(id)?'CLEARED':locked?'LOCKED':'OPEN';e.sample.textContent=playing?'■ STOP':'▶ SAMPLE';e.sample.setAttribute('aria-pressed',String(playing));}
  $('selected-title').textContent=t.displayTitle||t.title;$('selected-meta').textContent=(t.credit||'Artist credit not supplied')+' · '+formatTime(info.seconds)+' · '+(t.grid?'~'+Math.round(t.bpm)+' BPM':'DETECTED ACCENTS')+(t.id==='gloomcvlt'?' · COLLISION LAB':'');
  $('selected-rating').replaceChildren(make('span','rating-bars',ratingText(info.rating)),make('span','',info.rating+'/5 '+info.label));
- $('gloom-practice').hidden=t.id!=='gloomcvlt'||!harmonicEnabled;$('gloom-practice').disabled=matchLoading;
- $('launch').disabled=matchLoading;$('launch').textContent=matchLoading?'LOADING TRACK…':'REZ MATCH';
+ $('gloom-practice').hidden=t.id!=='gloomcvlt'||!harmonicEnabled;$('gloom-practice').disabled=matchLoading||!campaignAllowed(trackIndex);
+ $('launch').disabled=matchLoading||!campaignAllowed(trackIndex);$('launch').textContent=matchLoading?'LOADING TRACK…':!campaignAllowed(trackIndex)?'TRACK LOCKED':exhibition?'PLAY EXHIBITION':'REZ MATCH';
  for(const id of ['match-rule','mode','alias','chaos','harmonic-toggle'])$(id).disabled=matchLoading;
  $('rule-copy').textContent=$('match-rule').value==='track'?'Play the entire track with no score cap. Highest score wins. Ties draw.':'First to seven wins; if the track ends sooner, the leader wins. Ties draw.';
- if(!preview){$('preview-progress').value=0;$('preview-time').textContent=Math.round(info.previewLength)+' SECOND SAMPLE';}
+ if(!preview){$('preview-progress').value=0;$('preview-time').textContent=Math.round(info.previewLength)+' SECOND SAMPLE';}updateCampaignUI();if(!$('records').hidden)updateRecords();
 }
 function releaseTrack(){
  trackGeneration++;const old=activeElement;activeElement=null;trackStarting=false;trackReady=false;trackFailed=false;buffering=false;mediaActive=false;video.hidden=true;
@@ -521,7 +537,7 @@ function releaseTrack(){
  if(activeObjectURL){URL.revokeObjectURL(activeObjectURL);activeObjectURL=null;}
 }
 function stopPreview(message='Sample stopped.'){if(!preview)return;preview=null;releaseTrack();loadDeadline=0;syncLobby();if(message)lobbyMessage(message);}
-function selectTrack(i){if(matchLoading||!Number.isInteger(i)||i<0||i>=tracks.length)return;if(trackIndex!==i&&preview)stopPreview('');trackIndex=i;configureTrack(tracks[i]);syncLobby();lobbyMessage('Ready. Preview the track or rez a match.');}
+function selectTrack(i){if(matchLoading||!Number.isInteger(i)||i<0||i>=tracks.length)return;if(trackIndex!==i&&preview)stopPreview('');trackIndex=i;configureTrack(tracks[i]);syncLobby();lobbyMessage(campaignAllowed(i)?'Ready. Preview the track or rez a match.':'LOCKED · Preview available. Clear the previous division.');}
 function abortMedia(message){
  matchGeneration++;matchLoading=false;resumePending=false;loadDeadline=0;
  if(preview){stopPreview('');lobbyMessage(message,true);return;}
@@ -568,7 +584,7 @@ function showLobby(msg='Return on beat to charge; strike on the cue to amplify.'
  practiceMode=false;practiceSeek=false;matchGeneration++;matchLoading=false;resumePending=false;preview=null;loadDeadline=0;mediaEditing=false;releaseTrack();screen='lobby';game.reset(mode,chaos,matchRule);clearRound();$('cabinet').hidden=true;$('lobby').hidden=false;$('match-instructions').hidden=true;$('media-dock').hidden=true;toggleRecords(false);$('media-open').setAttribute('aria-expanded','false');syncLobby();lobbyMessage(msg,error);
 }
 function launchRound(practice=false){window.PrimAudio.unlock();
- if(matchLoading||pendingRecord)return;if(screen==='match'&&s.phase!=='over')return;
+ if(matchLoading||pendingRecord)return;if(screen==='match'&&s.phase!=='over')return;if(!campaignAllowed(trackIndex)){lobbyMessage('TRACK LOCKED · Clear the previous division.',true);return;}roundExhibition=exhibition;unlockNotice='';
  if(preview)stopPreview('');releaseTrack();practiceMode=practice===true&&tracks[trackIndex].id==='gloomcvlt'&&harmonicEnabled;practiceSeek=false;screen='lobby';$('lobby').hidden=false;$('cabinet').hidden=true;$('match-instructions').hidden=true;toggleRecords(false);
  rankAlias=RecordRules.cleanName($('alias').value)||'Guest';mode=$('mode').value==='local'?'local':'bot';matchRule=$('match-rule').value==='track'?'track':'seven';game.reset(mode,chaos,matchRule);clearRound();configureTrack(tracks[trackIndex]);matchLoading=true;matchGeneration++;syncLobby();lobbyMessage('Loading '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'…');loadMedia(trackIndex,false);
 }
@@ -576,7 +592,7 @@ function beginRound(){
  if(!matchLoading||!activeElement||activeElement.paused||activeElement.readyState<2||activeElement.ended)return;
  matchLoading=false;screen='match';buffering=false;mediaEditing=false;resumePending=false;loadDeadline=0;
  $('lobby').hidden=true;$('cabinet').hidden=false;$('match-instructions').hidden=false;$('media-dock').hidden=true;syncLobby();
- $('match-track').textContent=(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+' / '+(tracks[trackIndex].credit||'Artist credit not supplied');$('match-difficulty').textContent=practiceMode?'SECTION PRACTICE · UNRANKED':'PLAYTEST · DIFFICULTY '+trackInfo[trackIndex].rating+'/5';activeElement.muted=false;mediaActive=activeElement===video;video.hidden=!mediaActive;game.reset(mode,chaos,matchRule);clearRound();game.start();cv.focus({preventScroll:true});status();syncStrikeDeck(receiving());harmonicStatus();mediaMessage('Playing '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'.');
+ $('match-track').textContent=(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+' / '+(tracks[trackIndex].credit||'Artist credit not supplied');$('match-difficulty').textContent=practiceMode?'SECTION PRACTICE · UNRANKED':roundExhibition?'EXHIBITION · UNRANKED':'DIVISION '+trackInfo[trackIndex].rating+'/5 · '+Campaign.labels[trackInfo[trackIndex].rating-1];activeElement.muted=false;mediaActive=activeElement===video;video.hidden=!mediaActive;game.reset(mode,chaos,matchRule);clearRound();game.start();cv.focus({preventScroll:true});status();syncStrikeDeck(receiving());harmonicStatus();mediaMessage('Playing '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'.');
 }
 function matchClock(){if(s.phase==='over')return matchEndTime;return Math.max(0,Number(activeElement?.currentTime)||0);}
 function canAdvance(){return screen==='match'&&['play','serve'].includes(s.phase)&&activeElement&&!activeElement.paused&&!activeElement.ended&&activeElement.readyState>=2&&!buffering&&!trackFailed;}
@@ -598,7 +614,7 @@ function serviceMedia(now){
 }
 function openMedia(){if(screen!=='match')return;if(['play','serve'].includes(s.phase))pauseRound(false);mediaEditing=true;$('media-dock').hidden=false;$('media-open').setAttribute('aria-expanded','true');status();$('track-volume').focus({preventScroll:true});}
 function doneMedia(){mediaEditing=false;$('media-dock').hidden=true;$('media-open').setAttribute('aria-expanded','false');status();cv.focus({preventScroll:true});}
-$('launch').addEventListener('click',()=>launchRound(false));$('gloom-practice').addEventListener('click',()=>launchRound(true));$('match-rule').addEventListener('change',syncLobby);
+$('campaign-mode').addEventListener('click',()=>{if(screen!=='lobby'||matchLoading)return;exhibition=!exhibition;syncLobby();});$('launch').addEventListener('click',()=>launchRound(false));$('gloom-practice').addEventListener('click',()=>launchRound(true));$('match-rule').addEventListener('change',syncLobby);
 $('chaos').addEventListener('click',()=>{chaos=!chaos;$('chaos').textContent=chaos?'GRIEF ON':'GRIEF OFF';$('chaos').setAttribute('aria-pressed',String(chaos));});
 $('harmonic-toggle').addEventListener('click',()=>{harmonicEnabled=!harmonicEnabled;$('harmonic-toggle').textContent=harmonicEnabled?'RHYTHM STRIKES':'CLASSIC MODE';$('harmonic-toggle').setAttribute('aria-pressed',String(harmonicEnabled));syncLobby();});
 $('track-volume').addEventListener('input',()=>{volume=clamp(Number($('track-volume').value)/100,0,1);if(activeElement)activeElement.volume=clamp(volume*(harmonicEnabled&&screen==='match'&&s.phase!=='over'?integrityGain:1),0,1);});
@@ -623,7 +639,7 @@ $('test-pickup').addEventListener('click',()=>{game.spawnPickup();events();cv.fo
 $('test').addEventListener('click',()=>{if(s.event)game.clearEvent();game.trigger(undefined,true);events();cv.focus({preventScroll:true});});
 $('media-open').addEventListener('click',openMedia);$('media-open-pause').addEventListener('click',openMedia);$('media-done').addEventListener('click',doneMedia);
 $('scores').addEventListener('click',()=>toggleRecords());$('lobby-scores').addEventListener('click',()=>toggleRecords());$('records-close').addEventListener('click',()=>toggleRecords(false));
-window.addEventListener('storage',e=>{if(e.key===RecordRules.KEY){const disk=RecordRules.read(storage);if(disk.persistent){board=disk;updateRecords();}}});
+window.addEventListener('storage',e=>{if(e.key===Campaign.KEY){const disk=campaign.read(storage);if(disk.persistent){board={...campaign.merge(disk,board),persistent:true};updateCampaignUI();updateRecords();}}});
 function editable(t){return t&&(/^(BUTTON|SELECT|INPUT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable);}
 $('strike-p1').addEventListener('click',()=>{strikeInput(0);cv.focus({preventScroll:true});});
 $('strike-p2').addEventListener('click',()=>{strikeInput(1);cv.focus({preventScroll:true});});
@@ -651,7 +667,7 @@ let ui=0,lastDraw=-Infinity,renderAge=0,renderKey="";function frame(now){
   acc=advance?Math.min(acc+dt,.09):0;let count=0;
   while(acc>=C.step&&count++<11&&canAdvance()){
    const p1=Number(keys.has('KeyS')||s.mode==='bot'&&keys.has('ArrowDown'))-Number(keys.has('KeyW')||s.mode==='bot'&&keys.has('ArrowUp')),p2=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
-   const wasServe=s.phase==='serve';game.step(C.step,{keys:[p1,p2],targets,rhythm:rhythmForStep(now,acc)});acc-=C.step;events();if(wasServe&&s.phase==='play')window.PrimAudio.go();
+   const wasServe=s.phase==='serve';game.step(C.step,{keys:[p1,p2],targets,rhythm:rhythmForStep(now,acc),difficulty:trackInfo[trackIndex].rating});acc-=C.step;events();if(wasServe&&s.phase==='play')window.PrimAudio.go();
   }
   renderAge=Math.min(.10,renderAge+dt);const key=s.phase+'|'+mediaActive+'|'+harmonicEnabled,active=s.phase==='play'||s.phase==='serve'||warpAge<1.38||s.phase==='over'&&ImpactFX.counts().some(Boolean);
   if(key!==renderKey||(active&&now-lastDraw>=1000/60-.8)){draw(s.phase==='pause'||buffering?0:renderAge);renderKey=key;renderAge=0;lastDraw=now;}
