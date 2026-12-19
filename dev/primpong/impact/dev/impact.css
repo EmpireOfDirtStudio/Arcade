@@ -1,0 +1,35 @@
+/* Impact / score HUD. Independent arcade counter, distinct from match points. */
+.arcade-tally{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:start;gap:1px 7px;margin-top:6px;min-width:0}
+.scoreblock.right .arcade-tally{justify-content:end}
+.arcade-tally .arcade-num::after{content:" PTS";font:8px var(--mono);color:#9aaccd;letter-spacing:0}
+.arcade-tally .arcade-num{font:700 clamp(13px,2.2vw,25px)/1 var(--mono);color:#f8e1a2;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.arcade-tally .arcade-mult{font:700 clamp(13px,2.4vw,25px)/1 var(--orbit-display);color:#88c4fb;text-shadow:1px 2px #091330}
+.scoreblock.right .arcade-mult{color:#e7a0b8}
+.arcade-tally .arcade-mult[data-hot=true]{color:#ffe99c;text-shadow:0 0 8px #eabd4dad,1px 2px #212041}
+.arcade-tally .arcade-chain{grid-column:1/-1;color:#bacdf5;font:9px var(--mono);letter-spacing:.06em}
+.spike-deck[hidden],#record-entry[hidden]{display:none!important}
+.spike-deck{display:flex;gap:2px;background:#0b142c;border:1px solid #48689a;border-top:0;padding:5px 8px}
+.spike-side{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:8px;flex:1;min-width:0;font:10px var(--orbit-display);color:#d9e9ff}
+.spike-side[hidden]{display:none}
+.spike-side strong{color:#e6ca98;min-width:70px;text-align:right;font:10px var(--mono)}
+.spike-track{height:11px;position:relative;background:#02071b;box-shadow:inset 0 0 0 1px #6c93bf;overflow:hidden}
+.spike-fill{position:absolute;height:100%;left:0;top:0;background:repeating-linear-gradient(90deg,#de8247 0,#f9d99b 9px,#dfae66 10px,#26314b 11px,#26314b 13px);width:0%;transition:width .15s ease-out;box-shadow:0 0 7px #ffdb8caa}
+.spike-fill[data-ready=true]{background:repeating-linear-gradient(90deg,#c4eaff 0,#d6fae5 9px,#9cf4be 10px,#2f5147 11px,#2f5147 13px)}
+#record-entry{margin-top:9px;padding:10px 13px 12px;border:1px solid #8fb5e5;background:linear-gradient(145deg,#233962,#080c25 67%);box-shadow:inset 0 0 0 2px #172555,3px 4px #05091a;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+#dialog.entry-active{width:min(620px,calc(100% - 26px));bottom:4%;display:block;z-index:7}
+#dialog.entry-active .dialog-actions{display:none}
+#dialog.entry-active #dialog-copy{display:none}
+.record-scoreline{display:flex;align-items:baseline;gap:12px;justify-content:space-between;font:11px var(--orbit-display);color:#b6cfff}
+#record-total{color:#fff3a4;font:700 clamp(21px,4vw,40px)/1 var(--mono);letter-spacing:.02em;text-shadow:2px 2px #947127}
+#record-entry label{display:block;margin:9px 0 5px;font:clamp(11px,1.7vw,17px) var(--orbit-display);color:#cbdfff}
+#record-name{box-sizing:border-box;width:100%;font:700 clamp(17px,2.9vw,27px)/1 var(--mono);letter-spacing:.065em;background:#030919;color:#fff3af;border:1px solid #bad1ef;border-bottom:3px solid #f5c477;padding:9px 11px;caret-color:#fffce2;outline:none;box-shadow:inset 2px 2px #020309;touch-action:auto;user-select:text}
+#record-name:focus{border-color:#fff2ad;box-shadow:0 0 9px #f7dd8099,inset 2px 2px #020309}
+#record-name::placeholder{color:#7081ad}
+.record-controls{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+.record-controls button{font:12px var(--orbit-display);padding:7px 14px;border:1px solid #91b8e9;background:#162953;color:#e4f1ff;cursor:pointer;min-height:30px}
+.record-controls button.primary{color:#1a2140;background:#f1cb86;border-color:#fff0b9}
+.record-controls button:disabled{opacity:.38;cursor:default}
+#record-chain{font:10px var(--mono);color:#d2e3ff;text-align:right}
+#records td:nth-child(2){color:#ffe5a1;font-weight:bold;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.stage.entry-active{min-height:240px}.arcade-tally{gap:1px 4px;margin-top:4px}.arcade-tally .arcade-chain{font-size:7px}.arcade-tally .arcade-num{font-size:12px}.arcade-tally .arcade-mult{font-size:12px}.spike-deck{padding:4px}.spike-side{gap:4px;font-size:8px}.spike-side strong{font-size:8px;min-width:46px}.spike-track{height:8px}#record-entry{padding:6px 8px 7px;margin-top:5px}#record-name{padding:5px 8px;min-height:30px}#record-entry label{margin:4px 0 3px}.record-controls{margin-top:5px}.record-controls button{font-size:9px;padding:4px 9px;min-height:25px}#record-chain{font-size:8px}#dialog.entry-active{bottom:2%}}
+@media(prefers-reduced-motion:reduce){.spike-fill{transition:none}}
