@@ -423,11 +423,22 @@ function draw(dt){
 const RecordRules=window.PrimRecords;
 const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
 let board=RecordRules.read(storage),sessionRows=[],rankAlias='',pendingRecord=null;
+let recordScope='all';
+const sessionTrackRows=new Map();
+const recordButtons=['scores','lobby-scores','track-scores','lobby-track-scores'];
+function readSelectedTrackRecords(){
+ const t=tracks[trackIndex],title=t.displayTitle||t.title;
+ const stored=RecordRules.readTrack(storage,t.id,title,board.rows);
+ const rows=RecordRules.top([...stored.rows,...(sessionTrackRows.get(t.id)||[])]);
+ return {rows,persistent:stored.persistent&&JSON.stringify(rows)===JSON.stringify(stored.rows)};
+}
 function updateRecords(){
+ const selected=recordScope==='track',t=tracks[trackIndex],display=selected?readSelectedTrackRecords():board;
+ $('record-heading').textContent=selected?(t.displayTitle||t.title)+' / TOP FIVE':'ALL-TIME / TOP FIVE';
  const rows=$('rows');rows.replaceChildren();
- $('record-storage').textContent=board.persistent?'Saved in this browser/viewer. Not shared between avatars or regions.':'Browser storage unavailable. Unsaved records last only for this session.';
- if(!board.rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No completed ranked solo scores.';tr.append(td);rows.append(tr);return;}
- board.rows.forEach((r,i)=>{const tr=document.createElement('tr');for(const x of [String(i+1).padStart(2,'0')+' / '+r.name,r.arcade.toLocaleString(),r.won+' – '+r.conceded+' · '+(r.won>r.conceded?'WIN':'SURVIVED'),r.track+' · '+(r.mode==='rhythm'?'RHYTHM':'CLASSIC')+' · '+(r.rule==='seven'?'TO 7':'FULL TRACK'),r.mode==='rhythm'&&r.attempts?Math.round(100*RecordRules.accuracy(r))+'% ('+r.hits+'/'+r.attempts+')':'—',String(r.combo)+' / '+String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});
+ $('record-storage').textContent=display.persistent?'Saved in this browser/viewer. Not shared between avatars or regions.':'Browser storage unavailable. Unsaved records last only for this session.';
+ if(!display.rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No completed ranked solo scores.';tr.append(td);rows.append(tr);return;}
+ display.rows.forEach((r,i)=>{const tr=document.createElement('tr');for(const x of [String(i+1).padStart(2,'0')+' / '+r.name,r.arcade.toLocaleString(),r.won+' – '+r.conceded+' · '+(r.won>r.conceded?'WIN':'SURVIVED'),r.track+' · '+(r.mode==='rhythm'?'RHYTHM':'CLASSIC')+' · '+(r.rule==='seven'?'TO 7':'FULL TRACK'),r.mode==='rhythm'&&r.attempts?Math.round(100*RecordRules.accuracy(r))+'% ('+r.hits+'/'+r.attempts+')':'—',String(r.combo)+' / '+String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});
 }
 function refreshRecords(){
  const disk=RecordRules.read(storage);
@@ -437,13 +448,14 @@ function refreshRecords(){
  }else board={rows:RecordRules.top([...board.rows,...sessionRows]),persistent:false};
  updateRecords();
 }
-function toggleRecords(force){
- const open=typeof force==='boolean'?force:$('records').hidden;
- $('records').hidden=!open;for(const id of ['scores','lobby-scores'])$(id).setAttribute('aria-expanded',String(open));if(open){refreshRecords();try{$('records').scrollIntoView({block:'nearest'});}catch{}}
+function toggleRecords(force,scope='all'){
+ const open=typeof force==='boolean'?force:$('records').hidden||recordScope!==scope;
+ if(open)recordScope=scope;
+ $('records').hidden=!open;for(const id of recordButtons)$(id).setAttribute('aria-expanded',String(open&&(id.includes('track-')===(recordScope==='track'))));if(open){refreshRecords();try{$('records').scrollIntoView({block:'nearest'});}catch{}}
 }
 function setEntry(open){
  $('record-entry').hidden=!open;$('dialog').classList.toggle('entry-active',open);$('stage').classList.toggle('entry-active',open);
- for(const id of ['start','return-lobby','reset','scores','media-open','media-open-pause'])$(id).disabled=open;
+ for(const id of ['start','return-lobby','reset','scores','track-scores','media-open','media-open-pause'])$(id).disabled=open;
 }
 function syncEntry(){const valid=!!$('record-name').value.trim();$('record-save').disabled=!valid||!pendingRecord;}
 function saveWin(){
@@ -462,12 +474,15 @@ function commitRecord(e){
  e?.preventDefault?.();if(!pendingRecord)return;
  const name=$('record-name').value.trim().slice(0,20);if(!name){syncEntry();return;}
  const entry=RecordRules.clean({...pendingRecord,name});if(!entry)return;
- refreshRecords();const old=board.rows.find(r=>r.name.toLowerCase()===entry.name.toLowerCase());
+ refreshRecords();const previousGlobalRows=board.rows;const old=board.rows.find(r=>r.name.toLowerCase()===entry.name.toLowerCase());
  pendingRecord=null;rankAlias=name;$('alias').value=name;board=RecordRules.save(storage,board.rows,entry);sessionRows=board.persistent?[]:board.rows;setEntry(false);
  const rank=board.rows.findIndex(r=>r.name.toLowerCase()===entry.name.toLowerCase()&&JSON.stringify(r)===JSON.stringify(entry));
+ const t=tracks[trackIndex],trackBoard=RecordRules.saveTrack(storage,t.id,entry.track,entry,[...previousGlobalRows,...board.rows,...(sessionTrackRows.get(t.id)||[])]);
+ if(trackBoard.persistent)sessionTrackRows.delete(t.id);else sessionTrackRows.set(t.id,trackBoard.rows);
+ const trackRank=trackBoard.rows.findIndex(r=>JSON.stringify(r)===JSON.stringify(entry));
  const points=entry.arcade.toLocaleString()+' POINTS';
- $('record-result').textContent=(old&&JSON.stringify(old)===JSON.stringify(entry)?'PERSONAL BEST TIED · '+points:rank>=0?'TOP FIVE · #'+(rank+1)+' · '+points:old?'NEW RUN · '+points+' · PERSONAL BEST '+old.arcade.toLocaleString():'NEW RUN · '+points+' · OUTSIDE TOP FIVE')+(board.persistent?'':' · SESSION ONLY');
- toggleRecords(true);$('start').focus({preventScroll:true});
+ $('record-result').textContent=(old&&JSON.stringify(old)===JSON.stringify(entry)?'PERSONAL BEST TIED · '+points:rank>=0?'TOP FIVE · #'+(rank+1)+' · '+points:old?'NEW RUN · '+points+' · PERSONAL BEST '+old.arcade.toLocaleString():'NEW RUN · '+points+' · OUTSIDE TOP FIVE')+(board.persistent?'':' · SESSION ONLY')+(trackRank>=0?' · TRACK #'+(trackRank+1)+(trackBoard.persistent?'':' (SESSION ONLY)'):'');
+ toggleRecords(true,rank<0&&trackRank>=0?'track':'all');$('start').focus({preventScroll:true});
 }
 function skipRecord(){if(!pendingRecord)return;pendingRecord=null;setEntry(false);$('record-result').textContent='SCORE NOT SAVED';$('start').focus({preventScroll:true});}
 $('record-entry').addEventListener('submit',commitRecord);
@@ -510,6 +525,7 @@ for(let i=0;i<tracks.length;i++){
 }
 $('track-count').textContent=tracks.length+' TRACKS';
 function syncLobby(){
+ if(!$('records').hidden&&recordScope==='track')updateRecords();
  const t=tracks[trackIndex],info=trackInfo[trackIndex];
  for(let i=0;i<entries.length;i++){const e=entries[i],selected=i===trackIndex,playing=preview?.index===i;e.row.classList.toggle('selected',selected);e.pick.setAttribute('aria-pressed',String(selected));e.pick.disabled=matchLoading;e.sample.disabled=matchLoading;e.sample.textContent=playing?'■ STOP':'▶ SAMPLE';e.sample.setAttribute('aria-pressed',String(playing));}
  $('selected-title').textContent=t.displayTitle||t.title;$('selected-meta').textContent=(t.credit||'Artist credit not supplied')+' · '+formatTime(info.seconds)+' · '+(t.grid?'~'+Math.round(t.bpm)+' BPM':'DETECTED ACCENTS')+(t.id==='gloomcvlt'?' · COLLISION LAB':'');
@@ -625,8 +641,8 @@ syncSound();
 $('test-pickup').addEventListener('click',()=>{game.spawnPickup();events();cv.focus({preventScroll:true});});
 $('test').addEventListener('click',()=>{if(s.event)game.clearEvent();game.trigger(undefined,true);events();cv.focus({preventScroll:true});});
 $('media-open').addEventListener('click',openMedia);$('media-open-pause').addEventListener('click',openMedia);$('media-done').addEventListener('click',doneMedia);
-$('scores').addEventListener('click',()=>toggleRecords());$('lobby-scores').addEventListener('click',()=>toggleRecords());$('records-close').addEventListener('click',()=>toggleRecords(false));
-window.addEventListener('storage',e=>{if(e.key===null||e.key===RecordRules.KEY||e.key===RecordRules.LEGACY)refreshRecords();});
+$('scores').addEventListener('click',()=>toggleRecords());$('lobby-scores').addEventListener('click',()=>toggleRecords());$('track-scores').addEventListener('click',()=>toggleRecords(undefined,'track'));$('lobby-track-scores').addEventListener('click',()=>toggleRecords(undefined,'track'));$('records-close').addEventListener('click',()=>toggleRecords(false));
+window.addEventListener('storage',e=>{if(e.key===null||e.key===RecordRules.KEY||e.key===RecordRules.LEGACY||e.key?.startsWith(RecordRules.TRACK_PREFIX))refreshRecords();});
 window.addEventListener('pageshow',()=>{if(!$('records').hidden)refreshRecords();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('records').hidden)refreshRecords();});
 function editable(t){return t&&(/^(BUTTON|SELECT|INPUT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable);}

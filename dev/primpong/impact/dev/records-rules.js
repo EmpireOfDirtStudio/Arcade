@@ -34,5 +34,20 @@ function save(storage,previous,entry){
  const current=read(storage),rows=top([...current.rows,...(Array.isArray(previous)?previous:[])],entry);
  try{storage.setItem(KEY,JSON.stringify(rows));return {rows,persistent:true};}catch{return {rows,persistent:false};}
 }
-root.PrimRecords=Object.freeze({KEY,LEGACY,LIMIT,clean,top,fromMatch,read,save,share,accuracy});
+const TRACK_PREFIX=KEY+'.track.';
+function trackKey(id){return typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)?TRACK_PREFIX+id:null;}
+function readTrack(storage,id,title,seed=[]){
+ const key=trackKey(id),matching=seed.filter(r=>r.track===title);
+ if(!key)return {rows:top(matching),persistent:false};
+ let value;try{value=storage.getItem(key);}catch{return {rows:top(matching),persistent:false};}
+ let data;try{data=JSON.parse(value);}catch{}
+ const rows=Array.isArray(data)?data.slice(0,1000).map(clean).filter(Boolean).map(r=>({...r,track:title})):[];
+ return {rows:top([...rows,...matching]),persistent:true};
+}
+function saveTrack(storage,id,title,entry,previous=[]){
+ const stored=readTrack(storage,id,title),rows=top([...stored.rows,...previous.filter(r=>r.track===title)],entry?.track===title?entry:null);
+ if(!stored.persistent)return {rows,persistent:false};
+ try{storage.setItem(trackKey(id),JSON.stringify(rows));return {rows,persistent:true};}catch{return {rows,persistent:false};}
+}
+root.PrimRecords=Object.freeze({TRACK_PREFIX,readTrack,saveTrack,KEY,LEGACY,LIMIT,clean,top,fromMatch,read,save,share,accuracy});
 })(typeof window==='object'?window:globalThis);
