@@ -422,16 +422,24 @@ function draw(dt){
 
 const RecordRules=window.PrimRecords;
 const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
-let board=RecordRules.read(storage),rankAlias='',pendingRecord=null;
+let board=RecordRules.read(storage),sessionRows=[],rankAlias='',pendingRecord=null;
 function updateRecords(){
  const rows=$('rows');rows.replaceChildren();
- $('record-storage').textContent=board.persistent?'Saved in this browser/viewer. Not shared between avatars or regions.':'Storage unavailable. Records last only for this session.';
+ $('record-storage').textContent=board.persistent?'Saved in this browser/viewer. Not shared between avatars or regions.':'Browser storage unavailable. Unsaved records last only for this session.';
  if(!board.rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No completed ranked solo scores.';tr.append(td);rows.append(tr);return;}
  board.rows.forEach((r,i)=>{const tr=document.createElement('tr');for(const x of [String(i+1).padStart(2,'0')+' / '+r.name,r.arcade.toLocaleString(),r.won+' – '+r.conceded+' · '+(r.won>r.conceded?'WIN':'SURVIVED'),r.track+' · '+(r.mode==='rhythm'?'RHYTHM':'CLASSIC')+' · '+(r.rule==='seven'?'TO 7':'FULL TRACK'),r.mode==='rhythm'&&r.attempts?Math.round(100*RecordRules.accuracy(r))+'% ('+r.hits+'/'+r.attempts+')':'—',String(r.combo)+' / '+String(r.rally)]){const td=document.createElement('td');td.textContent=x;tr.append(td);}rows.append(tr);});
 }
+function refreshRecords(){
+ const disk=RecordRules.read(storage);
+ if(disk.persistent){
+  const rows=RecordRules.top([...disk.rows,...sessionRows]);
+  board={rows,persistent:JSON.stringify(rows)===JSON.stringify(disk.rows)};
+ }else board={rows:RecordRules.top([...board.rows,...sessionRows]),persistent:false};
+ updateRecords();
+}
 function toggleRecords(force){
  const open=typeof force==='boolean'?force:$('records').hidden;
- $('records').hidden=!open;for(const id of ['scores','lobby-scores'])$(id).setAttribute('aria-expanded',String(open));if(open){const disk=RecordRules.read(storage);if(disk.persistent)board={rows:RecordRules.top([...disk.rows,...board.rows]),persistent:board.persistent};updateRecords();try{$('records').scrollIntoView({block:'nearest'});}catch{}}
+ $('records').hidden=!open;for(const id of ['scores','lobby-scores'])$(id).setAttribute('aria-expanded',String(open));if(open){refreshRecords();try{$('records').scrollIntoView({block:'nearest'});}catch{}}
 }
 function setEntry(open){
  $('record-entry').hidden=!open;$('dialog').classList.toggle('entry-active',open);$('stage').classList.toggle('entry-active',open);
@@ -454,9 +462,11 @@ function commitRecord(e){
  e?.preventDefault?.();if(!pendingRecord)return;
  const name=$('record-name').value.trim().slice(0,20);if(!name){syncEntry();return;}
  const entry=RecordRules.clean({...pendingRecord,name});if(!entry)return;
- pendingRecord=null;rankAlias=name;$('alias').value=name;board=RecordRules.save(storage,board.rows,entry);updateRecords();setEntry(false);
+ refreshRecords();const old=board.rows.find(r=>r.name.toLowerCase()===entry.name.toLowerCase());
+ pendingRecord=null;rankAlias=name;$('alias').value=name;board=RecordRules.save(storage,board.rows,entry);sessionRows=board.persistent?[]:board.rows;setEntry(false);
  const rank=board.rows.findIndex(r=>r.name.toLowerCase()===entry.name.toLowerCase()&&JSON.stringify(r)===JSON.stringify(entry));
- $('record-result').textContent=rank>=0?'TOP FIVE · #'+(rank+1)+(board.persistent?'':' · SESSION ONLY'):'SCORE COMPLETE · Existing top five retained';
+ const points=entry.arcade.toLocaleString()+' POINTS';
+ $('record-result').textContent=(old&&JSON.stringify(old)===JSON.stringify(entry)?'PERSONAL BEST TIED · '+points:rank>=0?'TOP FIVE · #'+(rank+1)+' · '+points:old?'NEW RUN · '+points+' · PERSONAL BEST '+old.arcade.toLocaleString():'NEW RUN · '+points+' · OUTSIDE TOP FIVE')+(board.persistent?'':' · SESSION ONLY');
  toggleRecords(true);$('start').focus({preventScroll:true});
 }
 function skipRecord(){if(!pendingRecord)return;pendingRecord=null;setEntry(false);$('record-result').textContent='SCORE NOT SAVED';$('start').focus({preventScroll:true});}
@@ -616,7 +626,9 @@ $('test-pickup').addEventListener('click',()=>{game.spawnPickup();events();cv.fo
 $('test').addEventListener('click',()=>{if(s.event)game.clearEvent();game.trigger(undefined,true);events();cv.focus({preventScroll:true});});
 $('media-open').addEventListener('click',openMedia);$('media-open-pause').addEventListener('click',openMedia);$('media-done').addEventListener('click',doneMedia);
 $('scores').addEventListener('click',()=>toggleRecords());$('lobby-scores').addEventListener('click',()=>toggleRecords());$('records-close').addEventListener('click',()=>toggleRecords(false));
-window.addEventListener('storage',e=>{if(e.key===RecordRules.KEY){const disk=RecordRules.read(storage);if(disk.persistent){board=disk;updateRecords();}}});
+window.addEventListener('storage',e=>{if(e.key===null||e.key===RecordRules.KEY||e.key===RecordRules.LEGACY)refreshRecords();});
+window.addEventListener('pageshow',()=>{if(!$('records').hidden)refreshRecords();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('records').hidden)refreshRecords();});
 function editable(t){return t&&(/^(BUTTON|SELECT|INPUT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable);}
 $('strike-p1').addEventListener('click',()=>{strikeInput(0);cv.focus({preventScroll:true});});
 $('strike-p2').addEventListener('click',()=>{strikeInput(1);cv.focus({preventScroll:true});});
