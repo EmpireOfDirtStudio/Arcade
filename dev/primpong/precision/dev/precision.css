@@ -1,0 +1,5 @@
+.precision-controls[hidden]{display:none!important}
+.precision-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;margin:0 0 5px;background:linear-gradient(100deg,#121d25,#1b2f32 72%,#2c4224);border:1px solid #a1c84a;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);font:11px var(--mono);color:#dfff75}
+#precision-release{background:#d9ff58;color:#111827;border:1px solid #ecff93;font:700 13px var(--orbit-display);padding:7px 13px;white-space:nowrap;cursor:pointer}
+#precision-release:disabled{opacity:.5;cursor:default}
+@media(max-width:640px){.precision-controls{font-size:9px}#precision-release{font-size:10px;padding:6px 7px}}
