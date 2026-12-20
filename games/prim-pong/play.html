@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FeubkxOaA3qt5FEEVir3qTp9DVwKVk86C+RBiQlUvgc=' 'sha256-BmcTV/n2ExtecBdcvX2fc0MwBNdfXtwVagw/1LiMCtw=' 'sha256-Hg5+8jVvzB4hH8LT85AaEZy36ErgKUaAvAFffNs0/Yw=' 'sha256-I/ezYhyupkEg7cdxZauNYhS85uQmMFWj8JBBdr5iwMg=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pULpUiHuAVTaNE3tuCr/0geEr/me41IYnCzpRcBfBVo='; style-src 'sha256-2L5BzwrvTVQ6IqvHpjSNfjAwC587D0V4q+6OuvLOG9s='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FeubkxOaA3qt5FEEVir3qTp9DVwKVk86C+RBiQlUvgc=' 'sha256-BmcTV/n2ExtecBdcvX2fc0MwBNdfXtwVagw/1LiMCtw=' 'sha256-Hg5+8jVvzB4hH8LT85AaEZy36ErgKUaAvAFffNs0/Yw=' 'sha256-1rZ5EMo7VZPadPUOtzCYaDY5bm+ZBN0uaBi7U54wDWQ=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pULpUiHuAVTaNE3tuCr/0geEr/me41IYnCzpRcBfBVo='; style-src 'sha256-2L5BzwrvTVQ6IqvHpjSNfjAwC587D0V4q+6OuvLOG9s='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PRIMPONG / ORBIT — Arena Sound</title>
 <meta name="description" content="PRIMPONG / ORBIT — a rhythm-reactive prim rally. An Elsweyr original by Empire of Dirt.">
 <link rel="canonical" href="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
@@ -1179,9 +1179,27 @@ makeBackground();
  const mg=mediaBg.getContext('2d');mg.drawImage(bg,0,0);mg.globalCompositeOperation='destination-in';
  const mask=mg.createLinearGradient(0,0,0,H);mask.addColorStop(0,'rgba(0,0,0,.22)');mask.addColorStop(.55,'rgba(0,0,0,.22)');mask.addColorStop(.75,'rgba(0,0,0,.64)');mask.addColorStop(1,'rgba(0,0,0,.90)');
  mg.fillStyle=mask;mg.fillRect(0,0,W,H);mg.globalCompositeOperation='source-over';
- const Harm=window.PrimHarmonic,Strike=window.PrimStrike,CM=window.PrimCollisionMusic,Integrity=window.PrimIntegrity;
+ // BEGIN PRIM MEDIA CLOCK
+const createMediaClock=()=>{
+ let source=null,time=0,rate=1;
+ const reset=()=>{source=null;time=0;rate=1;};
+ const sample=el=>{
+  const next=el?.currentTime;
+  if(!Number.isFinite(next)||next<0){const changed=source!==null;reset();return changed;}
+  // Re-anchor on a source change, unexpected seek/loop, or dropped clock interval.
+  const changed=source!==el||next<time-.05||next>time+.24;
+  source=el;time=next;const nextRate=el.playbackRate;
+  rate=Number.isFinite(nextRate)&&nextRate>0?nextRate:1;
+  return changed;
+ };
+ const forStep=(backlog=0)=>Math.max(0,time-Math.max(0,Number.isFinite(backlog)?backlog:0)*rate);
+ return {reset,sample,forStep,get rate(){return rate;},get available(){return source!==null;}};
+};
+// END PRIM MEDIA CLOCK
+const rhythmClock=createMediaClock();
+const Harm=window.PrimHarmonic,Strike=window.PrimStrike,CM=window.PrimCollisionMusic,Integrity=window.PrimIntegrity;
 let intensityLevel=.42,returnFeedback='TRACK THE PRIM',returnFeedbackUntil=0;
-let harmonicEnabled=true,integrity=100,warpAge=Infinity,missGhost=null,collisionText='AWAITING COLLISION',revision=1,lastClockSource=null,lastClockTime=null,settings={bpm:123,offset:0,cues:[],beats:[],transients:[],grid:true,energy:null,energyHz:20,intensityMap:null,intensityHz:5},lastWarpRate=1,integrityGain=1;
+let harmonicEnabled=true,integrity=100,warpAge=Infinity,missGhost=null,collisionText='AWAITING COLLISION',revision=1,settings={bpm:123,offset:0,cues:[],beats:[],transients:[],grid:true,energy:null,energyHz:20,intensityMap:null,intensityHz:5},lastWarpRate=1,integrityGain=1;
 const LAB_START=138;let practiceMode=false,practiceSeek=false;
 const collisionLab=()=>harmonicEnabled&&!!settings.collisionMap;
 const impulseRings=[];let cubePulse=0,beatPulse=0,attackPulse=0,bodyPulse=0;
@@ -1191,13 +1209,13 @@ function configureTrack(track){
  if(track.intensity){try{settings.intensityMap=Uint8Array.from(atob(track.intensity),c=>c.charCodeAt(0));}catch{}}
  settings.integrityMap=Integrity.timeline(settings);revision++;
 }
-function trackSource(){return screen==='match'&&activeElement&&!activeElement.paused&&!activeElement.ended&&activeElement.readyState>=2&&Number.isFinite(activeElement.currentTime)?activeElement:null;}
+function trackSource(){return screen==='match'&&activeElement&&!activeElement.paused&&!activeElement.ended&&!activeElement.seeking&&activeElement.readyState>=2&&Number.isFinite(activeElement.currentTime)&&activeElement.currentTime>=0?activeElement:null;}
 function setRate(rate){
  for(const el of [video,music]){try{el.preservesPitch=false;if('webkitPreservesPitch' in el)el.webkitPreservesPitch=false;if(Math.abs((el.playbackRate||1)-rate)>.008)el.playbackRate=rate;}catch{}}
  lastWarpRate=rate;
 }
 function clearHarmonic(){
- intensityLevel=.42;returnFeedback='TRACK THE PRIM';returnFeedbackUntil=0;integrity=100;warpAge=Infinity;missGhost=null;collisionText='AWAITING COLLISION';revision++;lastClockSource=null;lastClockTime=null;impulseRings.length=0;cubePulse=beatPulse=attackPulse=bodyPulse=0;integrityGain=1;setRate(1);if(activeElement)try{activeElement.volume=volume;}catch{}
+ intensityLevel=.42;returnFeedback='TRACK THE PRIM';returnFeedbackUntil=0;integrity=100;warpAge=Infinity;missGhost=null;collisionText='AWAITING COLLISION';revision++;rhythmClock.reset();impulseRings.length=0;cubePulse=beatPulse=attackPulse=bodyPulse=0;integrityGain=1;setRate(1);if(activeElement)try{activeElement.volume=volume;}catch{}
 }
 function updateWarp(dt){
  if(screen!=='match'||!['serve','play'].includes(s.phase)||buffering)return;
@@ -1208,13 +1226,8 @@ function updateWarp(dt){
  integrityGain+=(fx.gain-integrityGain)*Math.min(1,dt*22);
  if(source)try{const target=clamp(volume*integrityGain,0,1);if(Math.abs(source.volume-target)>.002)source.volume=target;}catch{}
 }
-function rhythmForStep(now,backlog){
- const el=trackSource(),rate=el?(Number(el.playbackRate)||1):1;
- let time=el?Math.max(0,el.currentTime-backlog*rate):s.elapsed;
- // Track switches, seek/loop, and large timeline jumps invalidate the current plan.
- if(el!==lastClockSource||(lastClockTime!==null&&Math.abs(time-lastClockTime)>0.24)){revision++;lastClockSource=el;}
- lastClockTime=time;
- return {enabled:harmonicEnabled,time,rate,revision,collisionMap:settings.collisionMap,bpm:settings.bpm,offset:settings.offset,cues:settings.cues,beats:settings.beats,transients:settings.transients,grid:settings.grid,intensityMap:settings.intensityMap,intensityHz:settings.intensityHz,energy:settings.energy,energyHz:settings.energyHz};
+function rhythmForStep(backlog){
+ return {enabled:harmonicEnabled&&rhythmClock.available,time:rhythmClock.forStep(backlog),rate:rhythmClock.rate,revision,collisionMap:settings.collisionMap,bpm:settings.bpm,offset:settings.offset,cues:settings.cues,beats:settings.beats,transients:settings.transients,grid:settings.grid,intensityMap:settings.intensityMap,intensityHz:settings.intensityHz,energy:settings.energy,energyHz:settings.energyHz};
 }
 let bands={low:0,attack:0,body:0,pulse:0,density:0,drive:0};
 function sampleReactivity(){
@@ -1667,7 +1680,8 @@ function preparePractice(el){
  catch{abortMedia('Could not seek to the percussion section. Start the full track instead.');return false;}
 }
 function mediaPlaying(el){
- if(activeElement!==el||el.paused||el.readyState<2||trackFailed)return;
+ if(activeElement!==el||el.paused||el.seeking||el.readyState<2||trackFailed)return;
+ if(buffering&&el.readyState<3&&!el.ended)return;
  if(matchLoading&&practiceMode){if(!preparePractice(el))return;if(el.seeking||el.currentTime<LAB_START-.25)return;}
  trackStarting=false;trackReady=true;buffering=false;loadDeadline=0;
  if(preview){
@@ -1679,11 +1693,17 @@ function mediaPlaying(el){
  if(screen==='match'&&resumePending){resumePending=false;if(s.phase==='pause')game.pause();revision++;resetInput();cv.focus({preventScroll:true});status();}
  if(screen==='match'){mediaActive=activeElement===video;video.hidden=!mediaActive;mediaMessage('Playing '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'.');}
 }
+function suspendMedia(el,message){
+ if(activeElement!==el||preview||screen!=='match'||!['play','serve'].includes(s.phase))return;
+ if(!buffering){buffering=true;revision++;rhythmClock.reset();window.PrimAudio.clear();loadDeadline=performance.now()+20000;}
+ acc=0;mediaMessage(message);
+}
 for(const el of [video,music]){
  el.addEventListener('loadedmetadata',()=>{if(activeElement===el&&matchLoading&&practiceMode){preparePractice(el);return;}if(activeElement!==el||!preview||preview.seeked)return;try{el.currentTime=Math.min(preview.start,Math.max(0,(el.duration||preview.end)-preview.end+preview.start));preview.seeked=true;}catch{}});
- el.addEventListener('seeked',()=>{if(activeElement!==el)return;if(matchLoading&&practiceMode){mediaPlaying(el);return;}if(preview&&preview.seeked){el.muted=false;mediaPlaying(el);}});
+ el.addEventListener('seeking',()=>suspendMedia(el,'Seeking; match clock suspended.'));
+ el.addEventListener('seeked',()=>{if(activeElement!==el)return;if(preview&&preview.seeked)el.muted=false;mediaPlaying(el);});
  for(const event of ['loadeddata','canplay','playing'])el.addEventListener(event,()=>mediaPlaying(el));
- el.addEventListener('waiting',()=>{if(activeElement===el&&!preview&&screen==='match'&&['play','serve'].includes(s.phase)){buffering=true;window.PrimAudio.clear();loadDeadline=performance.now()+20000;acc=0;mediaMessage('Buffering; match clock suspended.');}});
+ el.addEventListener('waiting',()=>suspendMedia(el,'Buffering; match clock suspended.'));
  el.addEventListener('error',()=>{if(activeElement!==el||!el.error)return;trackFailed=true;if(screen==='match'&&s.phase==='over'){el.pause();return;}abortMedia('Track unavailable or unsupported. No result recorded; choose another track.');});
  el.addEventListener('ended',()=>{if(activeElement!==el||trackFailed)return;if(preview){stopPreview('Sample complete.');return;}if(screen==='match'&&['serve','play','pause'].includes(s.phase)){matchEndTime=Number.isFinite(el.duration)?el.duration:el.currentTime;game.finish('track');events();status();}else if(matchLoading)abortMedia('Track ended before the match could start.');});
 }
@@ -1704,13 +1724,13 @@ function beginRound(){
  $('match-track').textContent=(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+' / '+(tracks[trackIndex].credit||'Artist credit not supplied');$('match-difficulty').textContent=practiceMode?'SECTION PRACTICE · UNRANKED':'DIFFICULTY '+trackInfo[trackIndex].rating+'/5';activeElement.muted=false;mediaActive=activeElement===video;video.hidden=!mediaActive;game.reset(mode,chaos,matchRule);clearRound();game.start();cv.focus({preventScroll:true});status();syncStrikeDeck(receiving());harmonicStatus();mediaMessage('Playing '+(tracks[trackIndex].displayTitle||tracks[trackIndex].title)+'.');
 }
 function matchClock(){if(s.phase==='over')return matchEndTime;return Math.max(0,Number(activeElement?.currentTime)||0);}
-function canAdvance(){return screen==='match'&&['play','serve'].includes(s.phase)&&activeElement&&!activeElement.paused&&!activeElement.ended&&activeElement.readyState>=2&&!buffering&&!trackFailed;}
+function canAdvance(){return screen==='match'&&['play','serve'].includes(s.phase)&&!buffering&&!trackFailed&&!!trackSource();}
 function finishRound(){
  if(!matchEndTime)matchEndTime=Number(activeElement?.currentTime)||0;
  resumePending=false;loadDeadline=0;buffering=false;mediaEditing=false;acc=0;warpAge=Infinity;integrityGain=1;setRate(1);if(activeElement)try{activeElement.volume=volume;activeElement.loop=true;if(activeElement.ended){activeElement.currentTime=0;const el=activeElement;Promise.resolve(el.play()).catch(()=>{});}else if(activeElement.paused){Promise.resolve(activeElement.play()).catch(()=>{});}}catch{}resetInput();clearErrors();particles.length=0;$('media-dock').hidden=true;$('media-open').setAttribute('aria-expanded','false');status();
 }
 function pauseRound(focus=true){
- if(screen!=='match'||!['play','serve'].includes(s.phase))return;window.PrimAudio.clear();game.pause();resumePending=false;loadDeadline=0;activeElement?.pause();buffering=false;resetInput();acc=0;revision++;status();if(focus)cv.focus({preventScroll:true});
+ if(screen!=='match'||!['play','serve'].includes(s.phase))return;window.PrimAudio.clear();game.pause();resumePending=false;loadDeadline=0;activeElement?.pause();buffering=false;resetInput();acc=0;revision++;rhythmClock.reset();status();if(focus)cv.focus({preventScroll:true});
 }
 function resumeRound(){window.PrimAudio.unlock();
  if(screen!=='match'||s.phase!=='pause'||!activeElement||resumePending)return;resumePending=true;loadDeadline=performance.now()+20000;const el=activeElement,generation=trackGeneration;
@@ -1772,10 +1792,12 @@ let ui=0,lastDraw=-Infinity,renderAge=0,renderKey="";function frame(now){
  const dt=Math.min(.09,Math.max(0,(now-last)/1000));last=now;serviceMedia(now);
  if(screen==='match'){
   updateWarp(dt);const advance=canAdvance();
+  // One media observation per render frame; each fixed step projects from the same anchor.
+  if(advance&&rhythmClock.sample(activeElement))revision++;
   acc=advance?Math.min(acc+dt,.09):0;let count=0;
   while(acc>=C.step&&count++<11&&canAdvance()){
    const p1=Number(keys.has('KeyS')||s.mode==='bot'&&keys.has('ArrowDown'))-Number(keys.has('KeyW')||s.mode==='bot'&&keys.has('ArrowUp')),p2=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
-   const wasServe=s.phase==='serve';game.step(C.step,{keys:[p1,p2],targets,rhythm:rhythmForStep(now,acc)});acc-=C.step;events();if(wasServe&&s.phase==='play')window.PrimAudio.go();
+   const wasServe=s.phase==='serve';game.step(C.step,{keys:[p1,p2],targets,rhythm:rhythmForStep(acc)});acc-=C.step;events();if(wasServe&&s.phase==='play')window.PrimAudio.go();
   }
   renderAge=Math.min(.10,renderAge+dt);const key=s.phase+'|'+mediaActive+'|'+harmonicEnabled,active=s.phase==='play'||s.phase==='serve'||warpAge<1.38||s.phase==='over'&&ImpactFX.counts().some(Boolean);
   if(key!==renderKey||(active&&now-lastDraw>=1000/60-.8)){draw(s.phase==='pause'||buffering?0:renderAge);renderKey=key;renderAge=0;lastDraw=now;}

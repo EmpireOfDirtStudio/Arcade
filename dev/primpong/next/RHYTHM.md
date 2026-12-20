@@ -1,6 +1,6 @@
 # Work package R01 — Rhythm engine, integrity & soundtrack pipeline
 
-**Status: PLANNED.** Read [HANDOFF.md](HANDOFF.md). Branch: `dev/primpong-rhythm`. No deployment.
+**Status: Media-clock lifecycle implemented on this branch; remaining work listed below.** Read [HANDOFF.md](HANDOFF.md). Branch: `dev/primpong-rhythm`. No deployment.
 
 ## Outcome
 Music visibly and mechanically drives play. Not just a BPM speed multiplier or decorative spectrum. Different tracks should require different timing and technique.
@@ -21,3 +21,18 @@ Music visibly and mechanically drives play. Not just a BPM speed multiplier or d
 - Real Chrome/Edge media checks when available, explicit SL embedded compatibility status; no new security permissions or remote code dependencies without review.
 
 Deliver reproducible timing analysis/test fixtures (synthetic if needed), modular timing/event API, fallback and measured playtest notes.
+
+
+## Implemented: single media anchor and lifecycle guards
+
+The existing percussion/spectral maps, collision planner and integrity warping remain the source of rhythm behavior. Gameplay now observes media time once per render frame after rate changes, then projects each fixed step from that sample, rather than rereading media time per step. Source changes, jumps, seeks, and stalls invalidate armed timing plans. Simulation/strike input stay blocked while seeking or waiting. Pause and reset discard the old frame anchor. An active buffer timeout is not extended by repeated waiting events. The track still continues behind completed results and is released on returning to the lobby.
+
+No other script or style hashes changed, and no new media/permissions or score rules were added.
+
+Checks:
+- `node dev/primpong/next/media-clock-regression.cjs`: passes for single observations, per-step projection, source switches, clock jumps, rate shifts, reset/unavailable state, and exact inline CSP hashes.
+- `CHROMIUM_PATH=/path/to/chromium node dev/primpong/next/media-clock-browser.cjs`: passes using the actual `play.html` entry and a generated fixture (preview, match launch, waiting/playing, real seek, pause/resume, track end, soundtrack behind results, clean lobby return, no script/CSP errors).
+- Existing audio-integrity, collision, grief, impact, spectral and strike suites pass when given `games/prim-pong/play.html`. The playback fixture is not a representative music-timing benchmark.
+- Known baseline failures: `records-regression.cjs` expects an unranked result for a 3–3 track tie, while this branch's unmodified record logic permits it. `tools/test-arcade.cjs` expects a 960×480 arcade cover but an unchanged cover is 960×540. Neither issue was changed in this package.
+
+Still to review: real hosted audio clock/collision-to-cue timing on Subsonic and a dense break track; measured A/V latency, per-track timing/reaction tuning, reduced-warp accessibility choice, permission-tagged OST/stem workflow, and the Second Life browser. Integrate only after independent package review. Do not deploy from this branch.
