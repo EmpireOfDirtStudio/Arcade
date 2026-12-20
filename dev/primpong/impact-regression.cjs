@@ -6,7 +6,7 @@ const A=window.PrimArcade,R=window.PrimRecords,{C,createGame}=window.PrimPongCon
 let a=A.fresh();assert.equal(a.multiplier,1);assert.equal(A.strike(a,'PERFECT').powered,false);assert.equal(a.spike,24);assert.equal(a.points,250);
 assert.equal(A.strike(a,'PERFECT').powered,false);assert.equal(a.spike,48);assert.equal(a.multiplier,2);assert.equal(a.points,750);
 assert.equal(A.strike(a,'PERFECT').powered,false);assert.equal(a.spike,72);const charge=a.spike,score=a.points;
-const power=A.strike(a,'PERFECT');assert(power.powered&&power.factor>1);assert.equal(a.spike,charge-A.COST);assert.equal(a.points-score,400*3);
+const power=A.strike(a,'PERFECT',true);assert(power.powered&&power.factor>1);assert.equal(a.spike,charge-A.COST);assert.equal(a.points-score,400*3);
 assert.equal(a.spikes,1);assert.equal(a.multiplier,3);assert.equal(A.strike(a,'BEAT').powered,false);assert.equal(a.spike,28);A.miss(a);assert.equal(a.spike,13);assert.equal(a.chain,0);assert.equal(a.multiplier,1);
 for(let i=0;i<500;i++)A.strike(a,'PERFECT');assert.equal(a.multiplier,5);assert(a.spike>=0&&a.spike<=100);
 a.points=A.CAP-2;A.goal(a);assert.equal(a.points,A.CAP);assert.equal(a.lastAward,2);
@@ -21,17 +21,23 @@ for(let n=0;n<4;n++){incoming(0);step();assert.equal(s.arcade[1].points,0);}
 assert.equal(s.arcade[0].chain,4);assert.equal(s.arcade[0].multiplier,3);assert.equal(s.arcade[0].points,800);
 incoming(1);step();assert.equal(s.arcade[1].points,100);assert.equal(s.arcade[0].points,800);
 const decoy=incoming(1,false);s.balls.push(decoy);Object.assign(s.balls[0],{x:0,z:0,vx:8,vz:0});step();assert.equal(s.arcade[1].points,100);s.balls=s.balls.filter(b=>b.main);
-const q=s.balls[0];Object.assign(q,{x:-.2,z:0,vx:20,vz:0,lastHit:0});s.power.pickup={kind:'invert',x:0,z:0,radius:.75,spawned:s.elapsed,expires:s.elapsed+6};step();assert.equal(s.arcade[0].points,1400);step();assert.equal(s.arcade[0].points,1400);assert.equal(g.drain().filter(e=>e.type==='power').length,1);
-q.x=12.6;q.z=5;q.vx=20;step();assert.equal(s.score[0],1);assert.equal(s.arcade[0].points,2900);assert.equal(s.arcade[1].chain,0);
+const q=s.balls[0];Object.assign(q,{x:-.2,z:0,vx:20,vz:0,lastHit:0});s.power.pickup={kind:'invert',x:0,z:0,radius:.75,spawned:s.elapsed,expires:s.elapsed+6};step();const collectedPoints=g.activate?800:1400;assert.equal(s.arcade[0].points,collectedPoints);
+if(g.activate){
+ assert.equal(s.power.active,null);assert.equal(s.power.slots[0][0],'invert');
+ assert.equal(g.drain().filter(e=>e.type==='pickupCollect').length,1);
+ assert(g.activate(0,0));assert.equal(s.arcade[0].points,collectedPoints);
+}
+step();assert.equal(s.arcade[0].points,collectedPoints);assert.equal(g.drain().filter(e=>e.type==='power').length,1);
+q.x=12.6;q.z=5;q.vx=20;step();assert.equal(s.score[0],1);assert.equal(s.arcade[0].points,collectedPoints+(g.activate?2250:1500));assert.equal(s.arcade[1].chain,0);
 g.reset();assert.equal(s.arcade[0].points,0);assert.equal(s.arcade[1].multiplier,1);
-console.log('PASS physically swept returns, independent side scores, decoys excluded, single pickup award, goal unchanged, reset.');
+console.log('PASS physically swept returns, independent side scores, decoys excluded, retained pickup, activated goal bonus, reset.');
 // Run the actual timed strike path repeatedly; only a valid contact can spend charge.
 g.reset('local',false,'track');g.start();s.phase='play';let physicalSpikes=0,previous=0;
 for(let n=0;n<5;n++){
  const b=s.balls[0],time=10+n*2,dir=-1,face=dir*(C.paddleX-.28-C.ball),delta=.05;
  Object.assign(b,{x:face-dir*16*delta,z:0,vx:-16,vz:0,attackFactor:1,rhythmRevision:1,lastPlanAt:s.elapsed,rhythmPlan:{target:time+delta,kind:'ONSET',side:'paddle',minSpeed:4.5,maxSpeed:36,intensity:.6},pendingStrike:null,strikeAttempt:null});
  const r={enabled:true,time,rate:1,revision:1,bpm:120,intensity:.6,cues:[],beats:[],transients:[time+delta]};
- assert(g.strike(0,r));assert(!g.strike(0,r));
+ const spike=n===3;assert(g.strike(0,r,spike));assert(!g.strike(0,r,spike));
  let finished=false;
  for(let i=0;i<60&&!finished;i++){step(r);r.time+=C.step;for(const e of g.drain())if(e.type==='strikeResult'){assert.equal(e.grade,'PERFECT');if(e.powered){physicalSpikes++;assert.equal(s.arcade[0].spike,previous-60);assert(e.factor>1.75);}finished=true;}}
  assert(finished);previous=s.arcade[0].spike;

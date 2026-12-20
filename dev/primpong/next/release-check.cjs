@@ -67,6 +67,10 @@ const jobs = [
   ...['spectral','grief','strike','records','collision','impact','audio-integrity']
     .map(x => [x,['dev/primpong/' + x + '-regression.cjs', playPath]]),
   ['arcade', ['tools/test-arcade.cjs']],
+  ...['combat-regression','media-clock-regression'].flatMap(x => {
+    const file = 'dev/primpong/next/' + x + '.cjs';
+    return fs.existsSync(path.join(root, file)) ? [[x,[file,playPath]]] : [];
+  }),
 ];
 let failed = false;
 for (const [name, args] of jobs) {

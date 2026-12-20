@@ -14,7 +14,7 @@ function setup(kind,side=1){
  // Saw the pickup, then actually struck it during the real sweep.
  Object.assign(b,{x:q.x-d*.08,z:q.z,vx:d*14,vz:0});
  const step=(targets=[0,0],keys=[0,0])=>{time+=C.step;g.step(C.step,{targets,keys,rhythm:r()});};
- step();assert.equal(s.power.active?.kind,kind);assert.equal(s.power.active.target,side);return {g,s,b,step};
+ step();if(g.activate){assert.equal(s.power.active,null);assert.equal(s.power.slots[1-side][0],kind);assert(g.activate(1-side,0));}assert.equal(s.power.active?.kind,kind);assert.equal(s.power.active.target,side);return {g,s,b,step};
 }
 for(const side of [0,1]){
  for(const offset of [-.85,0,.85]){
@@ -60,6 +60,7 @@ console.log('PASS all 22 real spectral maps, physically bounded speed and timing
  const q=s.power.pickup;assert(q&&q.x<b.x-1.8);assert.equal(s.power.active,null,'never silently grant a pickup');
  // Strike the target on return, not on the outgoing flight.
  Object.assign(b,{x:q.x+.085,z:q.z,vx:-10,vz:0,lastHit:1});g.step(C.step,{targets:[0,0],rhythm});
+ if(g.activate){assert.equal(s.power.active,null);assert.equal(s.power.slots[1][0],q.kind);assert(g.activate(1,0));}
  assert.equal(s.power.active?.target,0);
  g.trigger('grief',true);assert.equal(s.power.active,null);assert.equal(s.balls.length,4);
  g.clearEvent();assert.equal(s.balls.length,1);

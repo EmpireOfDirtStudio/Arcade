@@ -1,0 +1,52 @@
+'use strict';
+const { readFileSync } = require('node:fs');
+const { resolve } = require('node:path');
+const { createHash } = require('node:crypto');
+const { runInNewContext } = require('node:vm');
+const assert = require('node:assert/strict');
+
+const html = readFileSync(process.argv[2] || resolve(__dirname, '../../../games/prim-pong/play.html'), 'utf8');
+const code = html.match(/\/\/ BEGIN PRIM MEDIA CLOCK\n([\s\S]*?)\/\/ END PRIM MEDIA CLOCK/)[1];
+const makeClock = runInNewContext(code + '\ncreateMediaClock');
+const clock = makeClock();
+let current = 10, reads = 0;
+const song = {get currentTime(){ reads++; return current; }, playbackRate: 1};
+const eq = (a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} !== ${b}`);
+assert.equal(clock.available, false);
+assert.equal(clock.sample(song), true, 'source START invalidates prior timing');
+assert.equal(clock.available, true);
+const steps = [0.033,0.025,0.016,0.008,0].map(q=>clock.forStep(q));
+assert.equal(reads,1,'one media observation covers the complete frame');
+assert.ok(steps.every((t,i)=>i===0||t>steps[i-1]));
+eq(steps[0],9.967); eq(steps[4],10);
+current=10.016;
+assert.equal(clock.sample(song),false,'normal frame is not a discontinuity');
+song.playbackRate=.65; current=10.027;
+assert.equal(clock.sample(song),false,'gradual warp retains plans');
+eq(clock.forStep(.032),10.0062);
+assert.equal(clock.rate,.65);
+assert.equal(clock.sample(song),false,'browser time quantization can repeat observations');
+current=10.4;
+assert.equal(clock.sample(song),true,'large forward jumps invalidate plans');
+current=0.02;
+assert.equal(clock.sample(song),true,'loop or backwards seek invalidates plans');
+eq(clock.forStep(.09),0);
+eq(clock.forStep(-1),.02);
+eq(clock.forStep(NaN),.02);
+clock.reset();
+assert.equal(clock.available,false,'seek, pause and buffer entry can discard active anchor');
+assert.equal(clock.sample(song),true,'new anchor after pause/seek');
+assert.equal(clock.sample(null),true,'loss of media invalidates the anchor');
+assert.equal(clock.sample(null),false,'no repeated invalidation while absent');
+assert.equal(clock.sample({currentTime:NaN,playbackRate:1}),false);
+assert.equal(clock.sample({currentTime:-1,playbackRate:1}),false);
+assert.equal(clock.sample({currentTime:3,playbackRate:NaN}),true);
+eq(clock.rate,1);
+
+const scripts=[...html.matchAll(/<script(?:\s+[^>]*?)?>([\s\S]*?)<\/script>/g)];
+const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+for(const [,body] of scripts) {
+  const digest=createHash('sha256').update(body).digest('base64');
+  assert.ok(policy.includes(`'sha256-${digest}'`),'every exact inline script byte has a CSP hash');
+}
+console.log('PASS: media source identity, one sample for all fixed steps, changing rate, loop/seek, suspension/re-anchor, unavailable clock, and CSP.');
