@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FeubkxOaA3qt5FEEVir3qTp9DVwKVk86C+RBiQlUvgc=' 'sha256-BmcTV/n2ExtecBdcvX2fc0MwBNdfXtwVagw/1LiMCtw=' 'sha256-Hg5+8jVvzB4hH8LT85AaEZy36ErgKUaAvAFffNs0/Yw=' 'sha256-I/ezYhyupkEg7cdxZauNYhS85uQmMFWj8JBBdr5iwMg=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pULpUiHuAVTaNE3tuCr/0geEr/me41IYnCzpRcBfBVo='; style-src 'sha256-2L5BzwrvTVQ6IqvHpjSNfjAwC587D0V4q+6OuvLOG9s='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FeubkxOaA3qt5FEEVir3qTp9DVwKVk86C+RBiQlUvgc=' 'sha256-wIgazuCYWv9Z+QJU+1apzEeetR3TCf6GEhSfIpqy8Qk=' 'sha256-Hg5+8jVvzB4hH8LT85AaEZy36ErgKUaAvAFffNs0/Yw=' 'sha256-9rR294ynI3gLWUvOtZMxAQnS/5E1m8isBh91ZL+mlo0=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pULpUiHuAVTaNE3tuCr/0geEr/me41IYnCzpRcBfBVo='; style-src 'sha256-2L5BzwrvTVQ6IqvHpjSNfjAwC587D0V4q+6OuvLOG9s='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PRIMPONG / ORBIT — Arena Sound</title>
 <meta name="description" content="PRIMPONG / ORBIT — a rhythm-reactive prim rally. An Elsweyr original by Empire of Dirt.">
 <link rel="canonical" href="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
@@ -381,7 +381,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
  <div class="strike-side"><div class="strike-info"><span>P1 RESONANCE</span><strong id="resonance-1">0%</strong><span id="strike-combo-1">0× · — HIT</span><span id="strike-grade-1" class="strike-grade">READY</span></div><div class="res-meter"><span id="resonance-bar-1"></span></div><button id="strike-p1" type="button" aria-label="Player one beat strike" title="Space or mouse click just before impact">STRIKE <kbd>SPACE</kbd></button></div>
  <div class="strike-side side2" id="strike-side2" hidden><div class="strike-info"><span>P2 RESONANCE</span><strong id="resonance-2">0%</strong><span id="strike-combo-2">0× · — HIT</span><span id="strike-grade-2" class="strike-grade">READY</span></div><div class="res-meter"><span id="resonance-bar-2"></span></div><button id="strike-p2" type="button" aria-label="Player two beat strike" title="Enter or mouse click just before impact">STRIKE <kbd>ENTER</kbd></button></div>
  </div>
-<div id="spike-deck" class="spike-deck" aria-label="Spike charge meters"><div id="spike-side1" class="spike-side"><span>P1 SPIKE</span><span class="spike-track" aria-hidden="true"><span class="spike-fill" id="spike-fill-1"></span></span><strong id="spike-label-1">0%</strong></div><div id="spike-side2" class="spike-side" hidden><span>P2 SPIKE</span><span class="spike-track" aria-hidden="true"><span class="spike-fill" id="spike-fill-2"></span></span><strong id="spike-label-2">0%</strong></div></div><div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="test-pickup" title="Spawn a collectible pickup after the first return">TEST PICKUP</button><button id="sound" aria-pressed="true">SFX ON</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false" aria-controls="records">TOP FIVE</button><button id="track-scores" type="button" aria-expanded="false" aria-controls="records">TRACK TOP FIVE</button></div></div>
+<div id="ability-deck" class="toolbar" aria-label="Retained pickups"><div class="tool-group"><button type="button" id="ability-0-0">Q · EMPTY</button><button type="button" id="ability-0-1">E · EMPTY</button></div><div id="ability-p2" class="tool-group" hidden><button type="button" id="ability-1-0">[ · EMPTY</button><button type="button" id="ability-1-1">] · EMPTY</button></div></div><div id="spike-deck" class="spike-deck" aria-label="Spike charge meters"><div id="spike-side1" class="spike-side"><span>P1 SPIKE</span><span class="spike-track" aria-hidden="true"><span class="spike-fill" id="spike-fill-1"></span></span><strong id="spike-label-1">0%</strong></div><div id="spike-side2" class="spike-side" hidden><span>P2 SPIKE</span><span class="spike-track" aria-hidden="true"><span class="spike-fill" id="spike-fill-2"></span></span><strong id="spike-label-2">0%</strong></div></div><div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="test-pickup" title="Spawn a collectible pickup after the first return">TEST PICKUP</button><button id="sound" aria-pressed="true">SFX ON</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false" aria-controls="records">TOP FIVE</button><button id="track-scores" type="button" aria-expanded="false" aria-controls="records">TRACK TOP FIVE</button></div></div>
 <section class="media-dock" id="media-dock" hidden aria-label="Match audio settings"><div class="media-head"><h2>MATCH AUDIO / VIDEO</h2><button id="media-done" class="primary">DONE</button></div><div class="catalog-options"><label for="track-volume">MUSIC <input id="track-volume" type="range" min="0" max="100" value="45"></label><label for="sound-effects">IMPACTS <input id="sound-effects" type="range" min="0" max="100" value="48"></label><label for="sound-voice">ANNOUNCER <input id="sound-voice" type="range" min="0" max="100" value="52"></label><label for="sound-crowd">CROWD <input id="sound-crowd" type="range" min="0" max="100" value="38"></label><label for="media-brightness">VIDEO BRIGHTNESS <input id="media-brightness" type="range" min="30" max="100" value="62"></label></div><p id="track-status" role="status"></p></section><audio id="music-track" preload="none" controlslist="nodownload noremoteplayback" disableremoteplayback draggable="false" hidden></audio>
 </section>
 </div>
@@ -554,7 +554,7 @@ root.PrimHarmonic={parseCues,nextImpact,plan,retime,lastPulse,warpRate,integrity
 <script id="rules">
 (function(root){
 'use strict';
-const LIMIT=5,KEY='elsweyr.primpong.orbit.top5.v1',LEGACY='elsweyr.primpong.2d5.concept';
+const LIMIT=5,KEY='elsweyr.primpong.orbit.combat.top5.v1',LEGACY='elsweyr.primpong.combat.no-legacy';
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const clip=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'';
 function clean(r){
@@ -643,9 +643,10 @@ const spec=Object.freeze({
 });
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function create(C,random,state,events,createBall){
- const p={pickup:null,active:null,next:5,index:0};
+ const p={pickup:null,active:null,next:5,index:0,slots:[[null,null],[null,null]]};
  function clear(delay=2.8){if(p.active){events.push({type:'powerEnd',kind:p.active.kind});state.balls=state.balls.filter(b=>!b.powerDecoy);}p.active=null;p.pickup=null;p.next=state.elapsed+delay;}
- function reset(){p.active=null;p.pickup=null;p.next=5;p.index=0;}
+ function reset(){p.active=null;p.pickup=null;p.next=5;p.index=0;wipe();}
+ function wipe(){for(const row of p.slots)row.fill(null);}
  function reflected(z,L){z=((z+L)%(4*L)+4*L)%(4*L)-L;return z>L?2*L-z:z;}
  function spawn(kind=kinds[p.index%kinds.length],test=false){
   const b=state.balls[0];if(!spec[kind]||state.phase!=='play'||p.active||p.pickup||state.event||!b||!Number.isInteger(b.lastHit))return false;
@@ -676,17 +677,26 @@ function create(C,random,state,events,createBall){
   const dx=b.x-x,dz=b.z-z,t=clamp(((q.x-x)*dx+(q.z-z)*dz)/(dx*dx+dz*dz||1),0,1);
   if(Math.hypot(q.x-x-dx*t,q.z-z-dz*t)>q.radius+C.ball)return;
   const owner=b.lastHit,target=1-owner;if((target===1?1:-1)*b.vx<=0)return;
-  p.active={kind:q.kind,owner,target,remaining:spec[q.kind].duration};p.pickup=null;
-  if(q.kind==='multi')for(let i=0;i<C.maxDecoys;i++){
+  const slot=p.slots[owner].indexOf(null);if(slot<0)return;
+  p.slots[owner][slot]=q.kind;p.pickup=null;p.next=state.elapsed+2;
+  events.push({type:'pickupCollect',kind:q.kind,abilityId:abilityId(q.kind),side:owner,slot,x:q.x,z:q.z});
+ }
+ const abilityId=k=>({multi:'multisplit',invert:'phys_grief'}[k]||k);
+ function activate(owner,slot){
+  if(state.phase!=='play'||state.event||p.active||(owner!==0&&owner!==1)||(slot!==0&&slot!==1))return false;
+  const b=state.balls[0],kind=p.slots[owner][slot],target=1-owner;
+  if(!kind||!b?.main||b.lastHit!==owner||(target===1?1:-1)*b.vx<=0)return false;
+  p.slots[owner][slot]=null;p.active={kind,owner,target,remaining:spec[kind].duration};
+  if(kind==='multi')for(let i=0;i<C.maxDecoys;i++){
    const d=createBall(false,Math.sign(b.vx));const angle=Math.atan2(b.vz,b.vx)+(i-1)*.23+.09,spd=Math.hypot(b.vx,b.vz)*(.87+i*.07);
    Object.assign(d,{x:b.x,z:clamp(b.z+(i-1)*.58,-C.halfZ+C.ball,C.halfZ-C.ball),vx:Math.cos(angle)*spd,vz:Math.sin(angle)*spd,powerDecoy:true});state.balls.push(d);
   }
-  const event={type:'power',kind:q.kind,owner,target,x:q.x,z:q.z};events.push(event);return event;
+  events.push({type:'power',kind,abilityId:abilityId(kind),side:owner,owner,target,x:b.x,z:b.z});return true;
  }
  function affects(kind,side){return p.active?.kind===kind&&p.active.target===side;}
  function accepts(b,side,offset){return !b.main||!affects('phantom',side)||offset<=-.55;}
  function contact(b,side){if(b.main&&affects('phantom',side))clear();}
- return {state:p,reset,clear,spawn,update,hit,affects,accepts,contact};
+ return {state:p,reset,clear,spawn,update,hit,activate,wipe,affects,accepts,contact};
 }
 root.PrimPower={kinds,spec,create};
 })(typeof window==='object'?window:globalThis);
@@ -698,9 +708,10 @@ const CAP=999999999,COST=60,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function fresh(){return {points:0,chain:0,best:0,multiplier:1,spike:0,lastAward:0,spikes:0};}
 function changeChain(a,n){a.chain=clamp(n,0,100000);a.best=Math.max(a.best,a.chain);a.multiplier=1+Math.min(4,Math.floor(a.chain/2));}
 function award(a,base,mult=1){const before=a.points;a.points=Math.min(CAP,a.points+base*mult);a.lastAward=a.points-before;return a.lastAward;}
-function returned(a,{rhythm,human,synced}){
- if(!rhythm||!human){if(!rhythm||synced)changeChain(a,a.chain+1);else changeChain(a,0);return award(a,100,a.multiplier);}
- return award(a,100);
+function returned(a,{rhythm,human,synced,effectBonus=0}){
+ const base=100+effectBonus;
+ if(!rhythm||!human){if(!rhythm||synced)changeChain(a,a.chain+1);else changeChain(a,0);return award(a,base,a.multiplier);}
+ return award(a,base);
 }
 function strike(a,grade){
  if(grade==='FREE')return {points:0,powered:false,factor:1};
@@ -714,9 +725,8 @@ function strike(a,grade){
  return {points:award(a,(grade==='PERFECT'?250:150)+(powered?150:0),a.multiplier),powered,factor:powered?(grade==='PERFECT'?1.32:1.23):1};
 }
 function miss(a){changeChain(a,0);a.spike=clamp(a.spike-15,0,100);}
-function pickup(a){return award(a,200,a.multiplier);}
-function goal(a){return award(a,500,a.multiplier);}
-root.PrimArcade=Object.freeze({CAP,COST,fresh,returned,strike,miss,pickup,goal});
+function goal(a,bonus=0){return award(a,500+bonus,a.multiplier);}
+root.PrimArcade=Object.freeze({CAP,COST,fresh,returned,strike,miss,goal});
 })(typeof window==='object'?window:globalThis);
 
 (function(root){
@@ -734,7 +744,7 @@ function createGame(random=Math.random){
  function reset(mode=state.mode,chaos=state.chaos,matchRule=state.matchRule){Object.assign(state,{phase:'ready',mode,chaos,matchRule:matchRule==='track'?'track':'seven',endReason:null,score:[0,0],elapsed:0,delay:0,serve:random()<.5?-1:1,rally:0,best:0,event:null,eventLeft:0,nextEvent:10,eventIndex:0,eventBag:[],previousEvent:null,tested:false});power.reset();state.arcade=[Arcade.fresh(),Arcade.fresh()];state.strikes=[Strike.fresh(),Strike.fresh()];state.paddles.forEach(p=>Object.assign(p,{z:0,v:0,history:0,boost:0,streak:0}));state.balls=[ball(true,state.serve)];events.length=0;}
  function beginServe(){power.clear(2.8);state.phase='serve';state.delay=1.4;state.balls=[ball(true,state.serve)];state.rally=0;state.event=null;state.eventLeft=0;state.nextEvent=Math.max(state.nextEvent,state.elapsed+2.6);state.paddles.forEach(p=>p.streak=0);events.push({type:'serve'});}
  function start(){if(state.phase==='ready'||state.phase==='over'){reset();beginServe();}}
- function finish(reason='track'){if(!['play','serve','pause'].includes(state.phase))return false;settlePending(state.balls[0]);power.clear();state.phase='over';state.endReason=reason==='seven'?'seven':'track';state.event=null;state.eventLeft=0;state.balls=state.balls.filter(b=>b.main);const side=state.score[0]===state.score[1]?-1:state.score[0]>state.score[1]?0:1;events.push({type:'over',side,reason:state.endReason});return true;}
+ function finish(reason='track'){if(!['play','serve','pause'].includes(state.phase))return false;settlePending(state.balls[0]);power.clear();power.wipe();state.phase='over';state.endReason=reason==='seven'?'seven':'track';state.event=null;state.eventLeft=0;state.balls=state.balls.filter(b=>b.main);const side=state.score[0]===state.score[1]?-1:state.score[0]>state.score[1]?0:1;events.push({type:'over',side,reason:state.endReason});return true;}
  let resume='play';function pause(){if(state.phase==='play'||state.phase==='serve'){settlePending(state.balls[0]);if(state.balls[0])state.balls[0].strikeAttempt=null;resume=state.phase;state.phase='pause';}else if(state.phase==='pause')state.phase=resume;}
  // A shuffled bag gives variety without long droughts or immediate repeats.
  function nextRandomEvent(){
@@ -802,6 +812,7 @@ function createGame(random=Math.random){
     p.z=clamp(p.z,-limit,limit);p.v=clamp((p.z-old)/dt,-28,28);
   }
   if(state.phase!=='play')return;
+  if(state.mode==='bot'&&main.lastHit===1){const slot=state.power.slots[1].findIndex(Boolean);if(slot!==-1&&main.x<0)power.activate(1,slot);}
   let point=-1;const currentPace=enabled?H.pace(C,rhythm,rhythm.time,main.attackFactor||1):null,e=currentPace?.e||0;
  
   for(const b of state.balls){
@@ -817,7 +828,7 @@ function createGame(random=Math.random){
     const collisionTiming=()=>{const p=b.rhythmPlan;b.rhythmPlan=null;b.rhythmRevision=null;const err=p&&enabled?(rhythm.time+dt*rhythm.rate-p.target):null;return {cue:p?.kind||null,cueTime:p?.target??null,percussion:!!p?.percussion,error:err,synced:err!==null&&Math.abs(err)<=.070};};
     const prev=b.x,prevZ=b.z,initialVz=b.vz;b.x+=b.vx*dt;b.z+=b.vz*dt;b.rx+=b.spin*dt*.70;b.ry+=b.spin*dt*.51;b.rz+=b.spin*dt*.88;
     const zLimit=C.halfZ-C.ball;if(b.z>zLimit){if(b.main){settlePending(b);b.strikeAttempt=null;}b.z=2*zLimit-b.z;b.vz=-Math.abs(b.vz);events.push({type:'wall',x:b.x,z:b.z,main:b.main,...collisionTiming()});}else if(b.z<-zLimit){if(b.main){settlePending(b);b.strikeAttempt=null;}b.z=-2*zLimit-b.z;b.vz=Math.abs(b.vz);events.push({type:'wall',x:b.x,z:b.z,main:b.main,...collisionTiming()});}
-    const pickup=power.hit(b,prev,prevZ);if(pickup)pickup.arcadePoints=Arcade.pickup(state.arcade[pickup.owner]);
+    power.hit(b,prev,prevZ);
     const i=b.vx<0?0:1,dir=i===0?1:-1,face=(i===0?-C.paddleX:C.paddleX)+dir*(.28+C.ball),cross=i===0?prev>=face&&b.x<=face:prev<=face&&b.x>=face,p=state.paddles[i];
     const contactT=cross?clamp((face-prev)/(b.x-prev),0,1)*dt:dt;let contactZ=prevZ+initialVz*contactT;
     if(contactZ>zLimit)contactZ=2*zLimit-contactZ;else if(contactZ<-zLimit)contactZ=-2*zLimit-contactZ;
@@ -839,15 +850,17 @@ function createGame(random=Math.random){
        aim=clamp(offset*.84*precision+p.v*.019,-1.12,1.12),
        angle=b.main&&enabled&&human?H.routeAngle(b,C,{...rhythm,time:rhythm.time+contactT*rhythm.rate},aim,dir,speed,state.strikes[i].resonance,grade):aim;
       b.vx=dir*speed*Math.cos(angle);b.vz=speed*Math.sin(angle);b.spin=clamp(offset*4.5+p.v*.16,-7,7)+dir*.8;b.rhythmBase=speed;
-      const arcadePoints=b.main?Arcade.returned(state.arcade[i],{rhythm:enabled,human,synced:timing.synced}):0;events.push({type:'hit',side:i,x:b.x,z:b.z,main:b.main,grade,intensity:e,routed:angle!==aim,arcadePoints,multiplier:state.arcade[i].multiplier,...timing});
+      const effectIds=b.main?['invert','phantom','multi'].filter(k=>power.affects(k,i)).map(k=>({multi:'multisplit',invert:'phys_grief'}[k]||k)):[];
+      const effectBonus=effectIds.includes('phantom')?200:effectIds.includes('multisplit')?150:effectIds.includes('phys_grief')?100:0;
+      const arcadePoints=b.main?Arcade.returned(state.arcade[i],{rhythm:enabled,human,synced:timing.synced,effectBonus}):0;events.push({type:'hit',side:i,x:b.x,z:b.z,main:b.main,grade,effectIds,intensity:e,routed:angle!==aim,arcadePoints,multiplier:state.arcade[i].multiplier,...timing});
       if(b.main){power.contact(b,i);b.lastHit=i;state.rally++;state.best=Math.max(state.best,state.rally);p.streak++;if(p.streak%4===0){p.boost=5.0;events.push({type:'upgrade',side:i});}}
     }
     else if(cross&&b.main&&power.affects('phantom',i)){events.push({type:'phantomPass',side:i,x:b.x,z:contactZ});power.contact(b,i);}
     if(Math.abs(b.x)>C.halfX+.55){if(b.main){point=b.x>0?0:1;break;}b.x=b.x>0?-C.halfX:C.halfX;}
   }
-  if(point>=0){settlePending(main);const resonanceDelta=Strike.miss(state.strikes[1-point]);Arcade.miss(state.arcade[1-point]);const arcadePoints=Arcade.goal(state.arcade[point]);state.score[point]++;state.serve=point===0?-1:1;events.push({type:'point',side:point,resonanceDelta,arcadePoints,multiplier:state.arcade[point].multiplier,miss:{...state.balls[0]}});if(state.matchRule==='seven'&&state.score[point]>=C.maxScore)finish('seven');else beginServe();}
+  if(point>=0){settlePending(main);const resonanceDelta=Strike.miss(state.strikes[1-point]);Arcade.miss(state.arcade[1-point]);const ability=state.power.active;const arcadePoints=Arcade.goal(state.arcade[point],ability?.owner===point&&main.lastHit===point?250:ability?.target===point&&ability.kind==='invert'?1000:0);state.score[point]++;state.serve=point===0?-1:1;events.push({type:'point',side:point,resonanceDelta,arcadePoints,multiplier:state.arcade[point].multiplier,miss:{...state.balls[0]}});if(state.matchRule==='seven'&&state.score[point]>=C.maxScore)finish('seven');else beginServe();}
  }
- reset();return {state,reset,start,pause,finish,step,strike,trigger,half,clearEvent,spawnPickup:(kind)=>power.spawn(kind,true),drain:()=>events.splice(0)};
+ reset();return {state,reset,start,pause,finish,step,strike,trigger,half,clearEvent,activate:power.activate,spawnPickup:(kind)=>power.spawn(kind,true),drain:()=>events.splice(0)};
 }
 root.PrimPongConcept={C,clamp,spec,types,createGame,topFive:root.PrimRecords.top};
 })(typeof window==='object'?window:globalThis);
@@ -1749,11 +1762,24 @@ $('scores').addEventListener('click',()=>toggleRecords());$('lobby-scores').addE
 window.addEventListener('storage',e=>{if(e.key===null||e.key===RecordRules.KEY||e.key===RecordRules.LEGACY||e.key?.startsWith(RecordRules.TRACK_PREFIX))refreshRecords();});
 window.addEventListener('pageshow',()=>{if(!$('records').hidden)refreshRecords();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('records').hidden)refreshRecords();});
+function activateSlot(side,slot){if(screen!=='match'||pendingRecord||mediaEditing||(side===1&&s.mode!=='local'))return;game.activate(side,slot);events();syncAbilities();}
+function syncAbilities(){
+ $('ability-p2').hidden=s.mode!=='local';
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+  const el=$('ability-'+i+'-'+j),kind=s.power.slots[i][j],key=[['Q','E'],['[',']']][i][j];
+  const name=kind?window.PrimPower.spec[kind].name:'EMPTY',active=s.power.active;
+  el.textContent=key+' · '+name;el.disabled=!kind||s.phase!=='play'||!!active||!!s.event||s.balls[0]?.lastHit!==i;
+  el.title='Use after returning the real prim';
+ }
+}
+for(let i=0;i<2;i++)for(let j=0;j<2;j++)$('ability-'+i+'-'+j).addEventListener('click',()=>{activateSlot(i,j);cv.focus({preventScroll:true});});
 function editable(t){return t&&(/^(BUTTON|SELECT|INPUT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable);}
 $('strike-p1').addEventListener('click',()=>{strikeInput(0);cv.focus({preventScroll:true});});
 $('strike-p2').addEventListener('click',()=>{strikeInput(1);cv.focus({preventScroll:true});});
 window.addEventListener('keydown',e=>{
  if(screen!=='match'||pendingRecord||editable(e.target))return;
+ const slotKeys={KeyQ:[0,0],KeyE:[0,1],BracketLeft:[1,0],BracketRight:[1,1]};
+ if(slotKeys[e.code]){if(!e.repeat){e.preventDefault();activateSlot(...slotKeys[e.code]);}return;}
  if(['Space','Enter','Escape','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();
  if(e.code==='Escape'&&!e.repeat){if(!mediaEditing){if(s.phase==='pause')resumeRound();else if(['play','serve'].includes(s.phase))pauseRound();}return;}
  if(e.code==='Space'||e.code==='Enter'){if(e.repeat||mediaEditing)return;
@@ -1780,7 +1806,7 @@ let ui=0,lastDraw=-Infinity,renderAge=0,renderKey="";function frame(now){
   renderAge=Math.min(.10,renderAge+dt);const key=s.phase+'|'+mediaActive+'|'+harmonicEnabled,active=s.phase==='play'||s.phase==='serve'||warpAge<1.38||s.phase==='over'&&ImpactFX.counts().some(Boolean);
   if(key!==renderKey||(active&&now-lastDraw>=1000/60-.8)){draw(s.phase==='pause'||buffering?0:renderAge);renderKey=key;renderAge=0;lastDraw=now;}
   syncStrikeDeck(receiving());
-  if(now-ui>80){ui=now;status();harmonicStatus();}
+  if(now-ui>80){ui=now;status();harmonicStatus();syncAbilities();}
  }else{acc=0;renderKey='';}
  requestAnimationFrame(frame);
 }
