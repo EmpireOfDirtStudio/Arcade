@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Subsonic / Arena sign-off</title>
+<style>body{margin:3vh auto;width:min(95vw,1000px);background:#0b0c16;color:#eee;font:15px system-ui}canvas{width:100%;height:auto;display:block;background:#080913}button,select{font:inherit;margin:.3rem;padding:.5rem;background:#1c2036;color:white;border:1px solid #9699c9}h1{letter-spacing:.1em}</style>
+<h1>SUBSONIC / ARENA STUDIES</h1><p>Original visual preview · mock game events · no audio or live integration</p>
+<label>Direction <select id="profile"><option>Registration Press</option><option>Optical Bridge</option><option>Patch Field</option><option>Neutral fallback</option></select></label>
+<label><input id="reduced" type="checkbox"> Static / reduced motion</label>
+<div id="states"><button>Idle</button><button>Rally</button><button>Breakdown</button><button>Integrity loss</button></div>
+<canvas id="arena" width="960" height="480" aria-label="Illustrated Pong arena with two paddles and prim"></canvas><p id="desc" role="status"></p>
+<script>
+const profiles=[
+ {title:'Registration Press',skin:'print-register',palette:['#4659c9','#8e7dc5','#2f998f'],prim:'#b1c4ff',paddle:'#5ee1cb',note:'Staggered offset-print slabs, broken registration marks, dichroic laminate, tinted acrylic with split inlays.'},
+ {title:'Optical Bridge',skin:'folded-optic',palette:['#3d4394','#8b4f9d','#298575'],prim:'#efe3ff',paddle:'#b4a3ff',note:'Two folded optical ribs framing an open court; translucent lilac glass and triangular smoked-acrylic inlay.'},
+ {title:'Patch Field',skin:'oscilloscope-patch',palette:['#4555a7','#7f6fa9','#348986'],prim:'#aaf9f0',paddle:'#efba8f',note:'Sparse modular patch traces gather around the court; sea-glass cube and copper-laced smoked paddles.'},
+ {title:'Neutral',skin:'neutral',palette:['#424a61','#475374','#406278'],prim:'#dddfff',paddle:'#c5d7ed',note:'Neutral fallback with a clear playfield and no theme geometry.'}
+];
+const $=id=>document.getElementById(id), c=$('arena'),g=c.getContext('2d'),os=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+let phase='Idle',imp=0,lastId=null;
+function onEvent({eventId,type,intensity}) {
+ if(eventId===lastId)return;lastId=eventId;
+ if(type==='paddle_return'||type==='wall_hit'||type==='track_section'||type==='integrity_change')imp=clamp(Number.isFinite(intensity)?intensity:0);
+}
+function poly(points,fill,stroke){g.beginPath();points.forEach(([x,y],i)=>i===0?g.moveTo(x,y):g.lineTo(x,y));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.stroke()}}
+function line(points,color){g.beginPath();points.forEach(([x,y],i)=>i===0?g.moveTo(x,y):g.lineTo(x,y));g.strokeStyle=color;g.stroke()}
+function draw(time){
+ const p=profiles[$('profile').selectedIndex]||profiles[3],reduced=os.matches||$('reduced').checked,blend=reduced?0:imp,t=reduced?0:time/1200,wave=Math.sin(t)*blend,
+   loss=phase==='Integrity loss',breakdown=phase==='Breakdown';
+ g.fillStyle='#080913';g.fillRect(0,0,960,480);
+ g.save();g.beginPath();g.rect(0,0,960,132);g.rect(0,357,960,123);g.clip();
+ g.globalAlpha=breakdown?.47:.72;
+ if(p.skin==='print-register'){
+  for(let i=0;i<11;i++){const x=45+i*84+wave*12,y=(i*37)%110;poly([[x-80,y+14],[x+20,y],[x+85,y+35],[x-16,y+56]],p.palette[i%3]);line([[x-20,y+46],[x+60,y+22]],'#c4bdde')}
+  for(let i=0;i<9;i++){const x=60+i*105-wave*10,y=372+(i*23)%70;line([[x-16,y],[x+16,y],[x+16,y+25]],p.palette[i%3])}
+ } else if(p.skin==='folded-optic'){
+  for(let i=0;i<13;i++){const j=i*29,y=57+Math.sin(i*.7)*32+wave*8;poly([[j-140,0],[400+j,y],[354+j,127],[j-100,28]],p.palette[i%3]);
+    poly([[960-j,480],[565-j,400-wave*8],[595-j,358],[970-j,452]],p.palette[(i+1)%3]);}
+ } else if(p.skin==='oscilloscope-patch'){
+  for(let i=0;i<14;i++){const x=32+i*71,y=18+(i*53)%97;line([[x,0],[x,y],[x+28,y],[x+28+wave*5,124]],p.palette[i%3]);g.fillStyle=p.palette[(i+1)%3];g.fillRect(x-3,y-3,7,7);line([[960-x,480],[960-x,480-y],[930-x,480-y],[930-x,359]],p.palette[i%3]);}
+ }
+ g.restore();
+ poly([[106,144],[854,144],[893,346],[67,346]],'#111626','#637094');
+ line([[480,144],[480,346]],'#39445d');
+ g.fillStyle='#e4eafc';g.font='bold 20px system-ui';g.textAlign='center';g.fillText('03     /     02',480,169);
+ g.fillStyle='#516082';g.fillRect(406,340,148,2);
+ for(const side of [0,1]){
+  const x=side?807:133,y=207+(side?wave*19:-wave*19);
+  g.fillStyle='#080910';g.fillRect(x+8,y+9,24,86);
+  poly([[x,y],[x+18,y+4],[x+18,y+88],[x,y+82]],'#252b42',p.paddle);
+  if(p.skin==='folded-optic')poly([[x+3,y+22],[x+14,y+44],[x+3,y+67]],p.paddle);
+  else if(p.skin==='oscilloscope-patch')line([[x+5,y+9],[x+12,y+30],[x+5,y+47],[x+12,y+66]],p.paddle);
+  else for(let i=0;i<3;i++)g.fillStyle=p.paddle,g.fillRect(x+4,y+13+i*20,loss?6:11,2);
+  if(!reduced&&imp>0){g.globalAlpha=imp*.4;line([[x-5,y+12],[x-5,y+74]],p.paddle);g.globalAlpha=1;}
+ }
+ const x=480+wave*132,y=236-wave*25;
+ g.fillStyle='#090c15';g.beginPath();g.ellipse(x+10,y+43,26,8,0,0,7);g.fill();
+ poly([[x,y-23],[x+22,y-11],[x,y+1],[x-22,y-11]],p.prim);
+ poly([[x-22,y-11],[x,y+1],[x,y+27],[x-22,y+15]],p.palette[0],p.prim);
+ poly([[x,y+1],[x+22,y-11],[x+22,y+15],[x,y+27]],p.palette[2],p.prim);
+ for(let i=0;i<3;i++)line([[x-19,y-4+i*5],[x-2,y+5+i*5],[x+19,y-5+i*5]],loss&&i===1?'#ffd0a4':p.prim);
+ g.textAlign='left';g.font='14px monospace';g.fillStyle='#bbc9ec';g.fillText(phase.toUpperCase()+' / '+p.skin.toUpperCase(),25,445);
+}
+let raf=0,serial=0;
+function tick(now){imp*=.965;draw(now);raf=imp>.012&&!(os.matches||$('reduced').checked)?requestAnimationFrame(tick):0}
+function render(){cancelAnimationFrame(raf);raf=0;const p=profiles[$('profile').selectedIndex]||profiles[3];$('desc').textContent=p.note+' '+phase+'.';draw(performance.now());if(imp>.012&&!(os.matches||$('reduced').checked))raf=requestAnimationFrame(tick)}
+$('states').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;phase=e.target.textContent;onEvent({eventId:++serial,type:{Idle:'track_section',Rally:'paddle_return',Breakdown:'track_section','Integrity loss':'integrity_change'}[phase],intensity:{Idle:0,Rally:1,Breakdown:.32,'Integrity loss':.58}[phase]});render()});
+$('profile').addEventListener('change',()=>{imp=0;render()});$('reduced').addEventListener('change',render);os.addEventListener('change',render);addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0});render();
+</script>
