@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FeubkxOaA3qt5FEEVir3qTp9DVwKVk86C+RBiQlUvgc=' 'sha256-wIgazuCYWv9Z+QJU+1apzEeetR3TCf6GEhSfIpqy8Qk=' 'sha256-Hg5+8jVvzB4hH8LT85AaEZy36ErgKUaAvAFffNs0/Yw=' 'sha256-9rR294ynI3gLWUvOtZMxAQnS/5E1m8isBh91ZL+mlo0=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pULpUiHuAVTaNE3tuCr/0geEr/me41IYnCzpRcBfBVo='; style-src 'sha256-2L5BzwrvTVQ6IqvHpjSNfjAwC587D0V4q+6OuvLOG9s='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FeubkxOaA3qt5FEEVir3qTp9DVwKVk86C+RBiQlUvgc=' 'sha256-stcJGGNJP9MwvwaZUxGE0Em8WRF9jZGIGK1+29BJ+Uw=' 'sha256-Hg5+8jVvzB4hH8LT85AaEZy36ErgKUaAvAFffNs0/Yw=' 'sha256-6MXdvtonWX4f/a1SbqsuiZGmEc5kRpgLOSNwKdIcP10=' 'sha256-ZIjBCnPBlMPg9w1OM1FXm+k+ox6aklgMVoFIaT4f3so=' 'sha256-pULpUiHuAVTaNE3tuCr/0geEr/me41IYnCzpRcBfBVo='; style-src 'sha256-2L5BzwrvTVQ6IqvHpjSNfjAwC587D0V4q+6OuvLOG9s='; font-src data: 'self'; img-src 'self' data:; media-src 'self' https: blob: file:; frame-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PRIMPONG / ORBIT — Arena Sound</title>
 <meta name="description" content="PRIMPONG / ORBIT — a rhythm-reactive prim rally. An Elsweyr original by Empire of Dirt.">
 <link rel="canonical" href="https://empireofdirtstudio.github.io/Arcade/games/prim-pong/">
@@ -381,7 +381,7 @@ body:not(.orbit-lobby) .wrap{max-width:1420px}
  <div class="strike-side"><div class="strike-info"><span>P1 RESONANCE</span><strong id="resonance-1">0%</strong><span id="strike-combo-1">0× · — HIT</span><span id="strike-grade-1" class="strike-grade">READY</span></div><div class="res-meter"><span id="resonance-bar-1"></span></div><button id="strike-p1" type="button" aria-label="Player one beat strike" title="Space or mouse click just before impact">STRIKE <kbd>SPACE</kbd></button></div>
  <div class="strike-side side2" id="strike-side2" hidden><div class="strike-info"><span>P2 RESONANCE</span><strong id="resonance-2">0%</strong><span id="strike-combo-2">0× · — HIT</span><span id="strike-grade-2" class="strike-grade">READY</span></div><div class="res-meter"><span id="resonance-bar-2"></span></div><button id="strike-p2" type="button" aria-label="Player two beat strike" title="Enter or mouse click just before impact">STRIKE <kbd>ENTER</kbd></button></div>
  </div>
-<div id="ability-deck" class="toolbar" aria-label="Retained pickups"><div class="tool-group"><button type="button" id="ability-0-0">Q · EMPTY</button><button type="button" id="ability-0-1">E · EMPTY</button></div><div id="ability-p2" class="tool-group" hidden><button type="button" id="ability-1-0">[ · EMPTY</button><button type="button" id="ability-1-1">] · EMPTY</button></div></div><div id="spike-deck" class="spike-deck" aria-label="Spike charge meters"><div id="spike-side1" class="spike-side"><span>P1 SPIKE</span><span class="spike-track" aria-hidden="true"><span class="spike-fill" id="spike-fill-1"></span></span><strong id="spike-label-1">0%</strong></div><div id="spike-side2" class="spike-side" hidden><span>P2 SPIKE</span><span class="spike-track" aria-hidden="true"><span class="spike-fill" id="spike-fill-2"></span></span><strong id="spike-label-2">0%</strong></div></div><div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="test-pickup" title="Spawn a collectible pickup after the first return">TEST PICKUP</button><button id="sound" aria-pressed="true">SFX ON</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false" aria-controls="records">TOP FIVE</button><button id="track-scores" type="button" aria-expanded="false" aria-controls="records">TRACK TOP FIVE</button></div></div>
+<div id="ability-deck" class="toolbar" aria-label="Retained pickups"><div class="tool-group"><button type="button" id="ability-0-0">Q · EMPTY</button><button type="button" id="ability-0-1">E · EMPTY</button></div><div id="ability-p2" class="tool-group" hidden><button type="button" id="ability-1-0">[ · EMPTY</button><button type="button" id="ability-1-1">] · EMPTY</button></div></div><div id="spike-deck" class="spike-deck" aria-label="Spike charge meters"><div id="spike-side1" class="spike-side"><span>P1 SPIKE</span><span class="spike-track" aria-hidden="true"><span class="spike-fill" id="spike-fill-1"></span></span><strong id="spike-label-1">0%</strong><button type="button" id="spike-button-1" disabled>P1 SPIKE · LEFT SHIFT</button></div><div id="spike-side2" class="spike-side" hidden><span>P2 SPIKE</span><span class="spike-track" aria-hidden="true"><span class="spike-fill" id="spike-fill-2"></span></span><strong id="spike-label-2">0%</strong><button type="button" id="spike-button-2" disabled>P2 SPIKE · RIGHT SHIFT</button></div></div><div class="toolbar"><div class="tool-group"><button id="pause" disabled>PAUSE</button><button id="reset">TRACK DIRECTORY</button></div><div class="tool-group"><button id="test">TEST EVENT</button><button id="test-pickup" title="Spawn a collectible pickup after the first return">TEST PICKUP</button><button id="sound" aria-pressed="true">SFX ON</button><button id="media-open" aria-expanded="false">AUDIO / VIDEO</button></div><span class="spacer"></span><div class="tool-group"><button id="scores" aria-expanded="false" aria-controls="records">TOP FIVE</button><button id="track-scores" type="button" aria-expanded="false" aria-controls="records">TRACK TOP FIVE</button></div></div>
 <section class="media-dock" id="media-dock" hidden aria-label="Match audio settings"><div class="media-head"><h2>MATCH AUDIO / VIDEO</h2><button id="media-done" class="primary">DONE</button></div><div class="catalog-options"><label for="track-volume">MUSIC <input id="track-volume" type="range" min="0" max="100" value="45"></label><label for="sound-effects">IMPACTS <input id="sound-effects" type="range" min="0" max="100" value="48"></label><label for="sound-voice">ANNOUNCER <input id="sound-voice" type="range" min="0" max="100" value="52"></label><label for="sound-crowd">CROWD <input id="sound-crowd" type="range" min="0" max="100" value="38"></label><label for="media-brightness">VIDEO BRIGHTNESS <input id="media-brightness" type="range" min="30" max="100" value="62"></label></div><p id="track-status" role="status"></p></section><audio id="music-track" preload="none" controlslist="nodownload noremoteplayback" disableremoteplayback draggable="false" hidden></audio>
 </section>
 </div>
@@ -713,13 +713,13 @@ function returned(a,{rhythm,human,synced,effectBonus=0}){
  if(!rhythm||!human){if(!rhythm||synced)changeChain(a,a.chain+1);else changeChain(a,0);return award(a,base,a.multiplier);}
  return award(a,base);
 }
-function strike(a,grade){
+function strike(a,grade,spikeRequested=false){
  if(grade==='FREE')return {points:0,powered:false,factor:1};
  if(!['PERFECT','BEAT'].includes(grade)){changeChain(a,0);a.spike=clamp(a.spike-(grade==='OFF BEAT'?10:0),0,100);return {points:0,powered:false,factor:1};}
  changeChain(a,a.chain+1);
- // Charge at the moment of the landed strike. A charged strike consumes 60;
- // the next confirmed rhythmic contacts refill it. No charge from empty clicks.
- const powered=a.spike>=COST;
+ // Only a deliberately requested and successfully timed spike spends energy.
+ // Ordinary rhythmic strikes refill it, even when the meter is ready.
+ const powered=spikeRequested&&a.spike>=COST;
  if(powered){a.spike-=COST;a.spikes++;}
  else a.spike=clamp(a.spike+(grade==='PERFECT'?24:16),0,100);
  return {points:award(a,(grade==='PERFECT'?250:150)+(powered?150:0),a.multiplier),powered,factor:powered?(grade==='PERFECT'?1.32:1.23):1};
@@ -766,8 +766,8 @@ function createGame(random=Math.random){
  }
  function clearEvent(){if(state.event==='grief')state.balls=state.balls.filter(b=>b.main);state.event=null;state.eventLeft=0;events.push({type:'eventEnd'});}
  function half(i){return state.event==='mega'?2.1:C.paddleHalf+(state.paddles[i].boost>0?.44:0);}
- function publishStrike(side,grade,b,contact,applyLate=false,rhythm=null){
-  const result=Strike.resolve(state.strikes[side],grade),arc=Arcade.strike(state.arcade[side],grade);result.factor*=arc.factor;
+ function publishStrike(side,grade,b,contact,applyLate=false,rhythm=null,spikeRequested=false){
+  const result=Strike.resolve(state.strikes[side],grade),arc=Arcade.strike(state.arcade[side],grade,spikeRequested);result.factor*=arc.factor;
   if(applyLate&&rhythm&&b){
    const factor=result.factor,p=root.PrimHarmonic.pace(C,rhythm,rhythm.time,factor),v=Math.hypot(b.vx,b.vz);
    if(v>.001){b.vx*=p.desired/v;b.vz*=p.desired/v;}
@@ -780,15 +780,16 @@ function createGame(random=Math.random){
   if(!b?.pendingStrike)return;
   const c=b.pendingStrike;b.pendingStrike=null;publishStrike(c.side,'RETURN',b,c);
  }
- function strike(side,rhythm){
+ function strike(side,rhythm,spikeRequested=false){
   if(state.phase!=='play'||!rhythm?.enabled||!Number.isFinite(rhythm.time)||!(rhythm.rate>0)||side!==0&&side!==1||side===1&&state.mode==='bot')return false;
   const b=state.balls[0],H=root.PrimHarmonic;if(!b)return false;
-  const attempt={time:rhythm.time,revision:rhythm.revision};
+  if(spikeRequested&&state.arcade[side].spike<Arcade.COST)return false;
+  const attempt={time:rhythm.time,revision:rhythm.revision,spikeRequested:!!spikeRequested};
   const pending=b.pendingStrike;
   if(pending&&pending.side===side&&state.elapsed<=pending.expires&&pending.revision===attempt.revision){
    const grade=Strike.judge(attempt,pending);if(grade==='OFF BEAT')return false;
    b.pendingStrike=null;
-   publishStrike(side,grade,b,pending,true,rhythm);return true;
+   publishStrike(side,grade,b,pending,true,rhythm,attempt.spikeRequested);return true;
   }
   const imp=H.nextImpact(b,C,.001),plan=b.rhythmPlan;
   if(!imp||imp.side!=='paddle'||imp.time>Strike.W.approach||side!==(b.vx<0?0:1)||!Strike.realCue(plan)||plan.side!=='paddle'||b.strikeAttempt||b.rhythmRevision!==rhythm.revision)return false;
@@ -839,7 +840,7 @@ function createGame(random=Math.random){
       if(b.main){settlePending(b);const attempt=b.strikeAttempt;b.strikeAttempt=null;
        if(enabled&&human&&Strike.realCue({kind:timing.cue,target:timing.cueTime})&&Math.abs(rhythm.time+contactT*rhythm.rate-timing.cueTime)<=.13*rhythm.rate){
         const contact={side:i,x:b.x,z:b.z,time:rhythm.time+contactT*rhythm.rate,cueTime:timing.cueTime,rate:rhythm.rate,revision:rhythm.revision,expires:state.elapsed+Math.max(0,Math.min(Strike.W.late,(timing.cueTime-rhythm.time-contactT*rhythm.rate)/rhythm.rate+Strike.W.late))};
-        if(attempt){const hit=publishStrike(i,Strike.judge(attempt,contact),b,contact);grade=hit.grade;factor=hit.factor;}
+        if(attempt){const hit=publishStrike(i,Strike.judge(attempt,contact),b,contact,false,null,attempt.spikeRequested);grade=hit.grade;factor=hit.factor;}
         else{b.pendingStrike=contact;grade='PENDING';}
        }else if(enabled&&human)grade='FREE';
        b.attackFactor=factor;
@@ -1419,10 +1420,10 @@ function drawInterceptCue(){
  const label=r.armed?'STRIKE ARMED':!r.aligned?'ALIGN PADDLE':!r.cue?'FREE RETURN':r.open?'STRIKE NOW':'STRIKE IN '+Math.max(0,Math.ceil((r.until-Strike.W.early)*1000))+' ms';
  ctx.fillText(label,p[0]+(r.side===0?25:-25),p[1]-23);ctx.restore();
 }
-function strikeInput(side){
+function strikeInput(side,spikeRequested=false){
  if(!harmonicEnabled||!canAdvance()||s.phase!=='play'||mediaEditing)return false;
  const el=trackSource();if(!el)return false;
- const accepted=game.strike(side,{...settings,enabled:true,time:el.currentTime,rate:Number(el.playbackRate)||1,revision});
+ const accepted=game.strike(side,{...settings,enabled:true,time:el.currentTime,rate:Number(el.playbackRate)||1,revision},spikeRequested);
  events();return accepted;
 }
 function syncStrikeDeck(r){
@@ -1430,7 +1431,7 @@ function syncStrikeDeck(r){
  for(let i=0;i<2;i++){
   const stat=s.strikes[i],n=i+1,button=$(i===0?'strike-p1':'strike-p2'),active=r?.side===i&&r.open&&r.aligned&&!r.armed,disabled=!harmonicEnabled||!canAdvance()||s.phase!=='play';
   const put=(id,value)=>{const el=$(id);if(el.textContent!==value)el.textContent=value;};
-  const a=s.arcade[i],charge=a.spike/60*100,charged=a.spike>=60;put('spike-label-'+n,charged?'SPIKE READY':Math.round(a.spike/60*100)+'%');const fill=$('spike-fill-'+n);fill.style.width=Math.min(100,charge)+'%';fill.dataset.ready=String(charged);
+  const a=s.arcade[i],charge=a.spike/60*100,charged=a.spike>=60;$('spike-button-'+n).disabled=disabled||!charged;put('spike-label-'+n,charged?'SPIKE READY':Math.round(a.spike/60*100)+'%');const fill=$('spike-fill-'+n);fill.style.width=Math.min(100,charge)+'%';fill.dataset.ready=String(charged);
   put('resonance-'+n,Math.round(stat.resonance)+'%');const bar=$('resonance-bar-'+n),width=stat.resonance+'%';if(bar.style.width!==width)bar.style.width=width;
   put('strike-combo-'+n,stat.combo+'× · '+(stat.opportunities?Math.round(stat.hits/stat.opportunities*100)+'% HIT':'— HIT'));
   const delta=stat.lastDelta||0,grade=stat.last==='READY'?'READY':stat.last+(delta?' '+(delta>0?'+':'')+delta+'%':'');
@@ -1774,10 +1775,15 @@ function syncAbilities(){
 }
 for(let i=0;i<2;i++)for(let j=0;j<2;j++)$('ability-'+i+'-'+j).addEventListener('click',()=>{activateSlot(i,j);cv.focus({preventScroll:true});});
 function editable(t){return t&&(/^(BUTTON|SELECT|INPUT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable);}
+$('spike-button-1').addEventListener('click',()=>{strikeInput(0,true);cv.focus({preventScroll:true});});
+$('spike-button-2').addEventListener('click',()=>{strikeInput(1,true);cv.focus({preventScroll:true});});
 $('strike-p1').addEventListener('click',()=>{strikeInput(0);cv.focus({preventScroll:true});});
 $('strike-p2').addEventListener('click',()=>{strikeInput(1);cv.focus({preventScroll:true});});
 window.addEventListener('keydown',e=>{
  if(screen!=='match'||pendingRecord||editable(e.target))return;
+ if(e.code==='ShiftLeft'||e.code==='ShiftRight'){
+  e.preventDefault();if(!e.repeat)strikeInput(e.code==='ShiftRight'&&s.mode==='local'?1:0,true);return;
+ }
  const slotKeys={KeyQ:[0,0],KeyE:[0,1],BracketLeft:[1,0],BracketRight:[1,1]};
  if(slotKeys[e.code]){if(!e.repeat){e.preventDefault();activateSlot(...slotKeys[e.code]);}return;}
  if(['Space','Enter','Escape','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();
