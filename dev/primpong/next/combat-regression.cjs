@@ -30,3 +30,26 @@ contact();assert.equal(game.strike(0,rhythm,true),false);assert.equal(a.spike,24
 a.spike=60;contact();assert.equal(game.strike(0,{...rhythm,time:1.5},true),false);assert.equal(a.spike,60);
 assert(html.includes("e.code==='ShiftLeft'||e.code==='ShiftRight'"));assert(html.includes("id=\"spike-button-1\""));assert(html.includes("id=\"spike-button-2\""));
 console.log('Explicit spike: normal strike retains charge, only intentional timed contact spends it, and off-beat/low-charge inputs do not spend.');
+
+function captureAt(side){
+ game.reset('local');s.phase='play';const sign=side===0?-1:1;
+ ball({lastHit:1-side,x:sign*(C.paddleX-.28-C.ball-.02),z:0,vx:8*sign,vz:0});s.power.slots[side][0]='precision_serve';
+ assert.equal(game.activate(side,0),true);assert.equal(s.power.slots[side][0],null);game.step(C.step);
+ assert.equal(s.precision.owner,side);assert.equal(s.balls[0].vx,0);assert.equal(s.score[0]+s.score[1],0);assert.equal(s.arcade[side].points,0);
+ assert.equal(game.drain().filter(e=>e.type==='precisionCapture').length,1);
+}
+captureAt(0);const held=s.precision,bx=s.balls[0].x;
+assert.equal(game.releasePrecision(1),false);game.step(C.step,{keys:[0,0],targets:[4,null]});assert(s.precision.angle>0);
+const guide=game.precisionGuide();assert(guide.length===2||guide.length===3);assert(guide.every(p=>Number.isFinite(p.x)&&Math.abs(p.z)<=C.halfZ-C.ball+1e-8));
+game.pause();const remaining=held.remaining;game.step(.25);assert.equal(held.remaining,remaining);assert.equal(s.balls[0].x,bx);
+assert.equal(game.releasePrecision(0),false);game.pause();assert.equal(game.releasePrecision(0),true);assert(s.balls[0].vx>0&&s.balls[0].vz>0);
+assert.equal(game.releasePrecision(0),false);assert.equal(game.drain().filter(e=>e.type==='precisionRelease').length,1);
+captureAt(1);for(let i=0;i<400&&s.precision;i++)game.step(C.step);assert.equal(s.precision,null);assert(s.balls[0].vx<0);
+assert.equal(game.drain().find(e=>e.type==='precisionRelease').reason,'timeout');
+captureAt(0);game.finish();assert.equal(s.precision,null);game.reset();assert.equal(s.precision,null);
+console.log('Precision Serve: captures on real own return, bounds aim guide, rejects wrong/canceled release, pauses, releases on input and timeout, resets on end.');
+
+game.reset('local');s.phase='play';ball({lastHit:0,x:0,z:0,vx:8,vz:0});s.power.slots[0][0]=s.power.slots[0][1]='invert';
+assert.equal(game.activate(0,1),true);assert.equal(s.power.slots[0][0],'invert');assert.equal(s.power.slots[0][1],null);
+assert.equal(game.drain().find(e=>e.type==='power').slot,1);
+console.log('Activation reports the exact slot even with identical abilities.');
