@@ -5,18 +5,19 @@
 <title>Subsonic / Chromatic Registration — Prim Pong FX study</title>
 <link rel="stylesheet" href="preview.css">
 <main>
- <header><span>EMPIRE OF DIRT / ORBIT DEVELOPMENT</span><h1>Chromatic Registration</h1><p>Subsonic FX study · mock events · no game or music</p></header>
+ <header><span>EMPIRE OF DIRT / ORBIT DEVELOPMENT</span><h1>Chromatic Registration</h1><p>Subsonic FX study · mock and captured simulation events · no game or music</p></header>
  <canvas id="court" width="880" height="400" role="img" aria-label="Print-registration style arena with one illuminated paddle per side and a simulated pickup. Current effect is announced below."></canvas>
  <div class="controls" aria-label="Fixture interaction">
   <label>Ability <select id="ability"></select></label>
   <button data-step="idle">Idle pickup</button><button data-step="collect">Collect</button><button data-step="stored">Stored</button>
   <button data-step="activate">Activate</button><button data-step="counter">Perfect counter</button>
   <button data-step="integrity">Low integrity</button><button data-step="expire">Expire</button>
-  <button data-step="pause">Pause / resume</button><button data-step="reset">Reset</button>
+  <button data-step="trace">Step captured NEXT event</button><button data-step="pause">Pause / resume</button><button data-step="reset">Reset</button>
   <label><input type="checkbox" id="reduced"> Reduce motion</label>
  </div>
  <p id="state" role="status">Ready.</p>
  <p class="foot">Original render study. The same ability silhouettes are used in low-motion mode. No artist assets, recordings, endorsement, or playable branch integration.</p>
 </main>
 <script defer src="subsonic.js"></script>
+<script defer src="next-trace.js"></script>
 <script defer src="preview.js"></script>

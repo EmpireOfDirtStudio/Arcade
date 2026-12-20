@@ -5,12 +5,12 @@ const p=create(), matchId='FX-test';
 p.start(matchId);
 let seq=0;
 const emit=(type,event={})=>p.accept(Object.freeze({type,matchId,eventId:seq++,...event}));
-assert.deepEqual(Object.keys(abilities),['phantom','multisplit','phys_grief','mirror','precision_serve','cleanse']);
+assert.deepEqual(Object.keys(abilities),['phantom','multisplit','phys_grief','mirror','precision_serve','cleanse','particle']);
 const point=Object.freeze({x:.2,y:.44});
 const event=Object.freeze({type:'pickupSpawn',kind:'multi',x:3,z:2});
 assert.deepEqual(adapt(event,{matchId,eventId:0,project:()=>point}),{
   type:'pickup_spawn',abilityId:'multisplit',side:null,slot:undefined,target:null,grade:undefined,
-  intensity:undefined,integrity:undefined,combo:undefined,matchId,eventId:0,x:.2,y:.44});
+  intensity:undefined,integrity:undefined,combo:undefined,powered:false,matchId,eventId:0,x:.2,y:.44});
 assert.equal(emit('pickupSpawn',{kind:'phantom',point}),true);
 assert.equal(p.metrics().pickup,'phantom');
 assert.equal(emit('pickupCollect',{kind:'phantom',side:1,slot:2}),false);

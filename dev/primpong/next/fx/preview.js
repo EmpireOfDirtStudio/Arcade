@@ -10,6 +10,7 @@
     const option=document.createElement('option');option.value=id;option.textContent=title;select.append(option);
   }
   let fx,matchId,sequence=0,last=0,raf=0,paused=false,lastStep='idle';
+  let traceAt=0, traceMatch=null;
   const W=canvas.width,H=canvas.height;
   function plate(x,y,w,h,fill,line){
     ctx.fillStyle=fill;ctx.strokeStyle=line;ctx.lineWidth=1.2;
@@ -39,6 +40,18 @@
   function showcase(step){
     if(step==='pause'){paused=!paused;fx.pause(paused);status.textContent=paused?'Paused.':'Resumed.';return;}
     if(step==='reset'){kickoff();step='idle';}
+    if(step==='trace'){
+      const batches=globalThis.PrimSubsonicTrace?.batches;
+      if(!batches?.length){status.textContent='No captured NEXT trace loaded.';return;}
+      if(lastStep!=='trace' || traceAt>=batches.length){traceAt=0;traceMatch=null;}
+      const batch=batches[traceAt++];
+      if(traceMatch!==batch.matchId){kickoff();traceMatch=batch.matchId;}
+      if(paused){paused=false;fx.pause(false);}
+      for(const event of batch.events)emit(event.type,event);
+      fx.reconcile(matchId,{slots:batch.slots});
+      status.textContent='Captured NEXT '+traceAt+'/'+batches.length+' · '+batch.events.map(e=>e.type).join(', ');
+      lastStep='trace';if(reduce.checked){base();fx.draw(ctx,W,H);}return;
+    }
     if(paused){paused=false;fx.pause(false);}
     lastStep=step;
     const abilityId=select.value, side=0, slot=0, label=PrimSubsonicFX.abilities[abilityId];
@@ -57,7 +70,7 @@
     last=now;base();fx.draw(ctx,W,H);raf=requestAnimationFrame(frame);
   }
   function configure(){
-    cancelAnimationFrame(raf);kickoff();showcase(lastStep);
+    cancelAnimationFrame(raf);kickoff();traceAt=0;traceMatch=null;showcase(lastStep);
     if(!reduce.checked)raf=requestAnimationFrame(frame);
   }
   document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>showcase(b.dataset.step)));

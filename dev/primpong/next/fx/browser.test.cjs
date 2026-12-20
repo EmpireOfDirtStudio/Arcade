@@ -4,7 +4,7 @@ const fs=require('node:fs/promises');
 const http=require('node:http');
 const path=require('node:path');
 const {chromium}=require('playwright');
-const types={'preview.html':'text/html','preview.js':'text/javascript','subsonic.js':'text/javascript','preview.css':'text/css'};
+const types={'preview.html':'text/html','preview.js':'text/javascript','next-trace.js':'text/javascript','subsonic.js':'text/javascript','preview.css':'text/css'};
 (async()=>{
   const server=http.createServer(async (req,res)=>{
     const file=req.url.slice(1);
@@ -23,12 +23,13 @@ const types={'preview.html':'text/html','preview.js':'text/javascript','subsonic
       page.on('console',m=>{if(m.type()==='error'&&/refused|content security/i.test(m.text()))errors.push(m.text());});
       await page.goto(url);
       assert.equal(await page.locator('#reduced').isChecked(),reducedMotion==='reduce');
-      assert.equal(await page.locator('#ability option').count(),6);
+      assert.equal(await page.locator('#ability option').count(),7);
       await page.selectOption('#ability','phys_grief');
       for(const [step,status] of [
         ['idle',/pickup · idle/],['collect',/collecting/],['stored',/P1 slot 1/],
         ['activate',/activated by P1/],['counter',/perfect reversal/],['integrity',/24%/],['expire',/expired/],
-        ['pause',/Paused/],['pause',/Resumed/],['reset',/pickup · idle/]
+        ['pause',/Paused/],['pause',/Resumed/],['reset',/pickup · idle/],
+        ['trace',/Captured NEXT 1\//],['trace',/Captured NEXT 2\//]
       ]){
         await page.locator('[data-step="'+step+'"]').click();
         assert.match(await page.locator('#state').textContent(),status);
