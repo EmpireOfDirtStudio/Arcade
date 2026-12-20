@@ -1,0 +1,26 @@
+# Work package C01 — Combat engine & retained pickups
+
+**Status: PLANNED.** Read [HANDOFF.md](HANDOFF.md) first. Owner: future Rez delegate. Branch: `dev/primpong-combat`. No deployment.
+
+## Outcome
+Rhythm fighting game using Pong fundamentals. Ordinary returns stay responsive/automatic; positioning, timing, tactical retained abilities and counterplay determine higher skill. Do not replace the entire game or turn manual strike into a requirement for normal collision.
+
+## Implementation
+- Inspect current simulation, collision and scoring, and old precision/records/campaign branches. Port useful logic selectively. Establish a fixed-step or bounded swept collision strategy as appropriate to existing engine. Resolve each real paddle/wall impact once; no tunneling at spikes, low FPS or post-serve. Maintain artist-independent collider dimensions.
+- Two provisional inventory slots per side. Pickups collect into a free slot and remain until deliberate activation, not auto-fire. Define clear full-inventory policy (e.g. reject excess without consuming existing inventory; review in playtest). Distinguish collected, armed, active, expired and consumed. Atomic activation; invalid or empty input is a no-op. Decide and document rally reset/lifetime behavior, pause semantics and AI/local opponent parity. Reset on match end/restart; no cross-match leakage. Prevent repeated collection of one pickup.
+- Provisional controls: mouse or W/S movement, Space timed strike/parry, Q/E slots, Shift spike. Inspect current mapping and preserve accessibility/touch and P2 controls; avoid conflicts with Precision Serve (context-sensitive release, no duplicate activation). UI shows both slots, charges/active state and clear instructions. Keep spike bar at bottom and combo callouts on the respective side.
+- Ability behavior: phantom passes normal returns, but clearly telegraphed top-edge/sweet-spot returns can counter it; multisplit real prim plus decoys (only real affects collisions/scores, readable tell); phys_grief reverses opponent controls and applies intended prim trajectory reversal at a well-defined activation boundary; **Phys Grief pickup only**, never a timed random event; mirror makes secondary paddle move opposite main paddle, deterministic single-return handling; precision_serve captures on next valid real return, aim preview traces to first bounce, controlled release and timeout, not a frozen exploit; cleanse removes eligible negative effects. Reuse existing features and documented balance where compatible, not duplicates.
+- Strike/parry window based on rhythm timing and collision, parry negates eligible enhanced attacks, counter rewards legitimate defensive execution. Spike consumes energy and rebuilds on rhythmic returns. Genre/track modifier can shift technique/aggression within bounded fair parameters; keep rules documented. Keep existing random SL lag/artifact/script-error effects where intentional; no automatic control inversion.
+- Match points: first to 7 or highest points at track end. Performance score: verified returns, timing, combos, adversity and attack success. Track/player-side score events once only. Awards must require actual successful action while eligible effect is active (not just pickup equipped or arbitrary activation).
+- Starting tuning proposals: standard return 100; on-beat ×1.5; perfect sweet-spot ×2; return while inverted ×2; phantom deflection ×3; real multisplit return ×2.5; score while inverted ×3; score using activated powerup ×1.5; perfect impaired counter ×4. Rally multiplier progression ×1/1.5/2/3/4/5. Set documented combined cap and deterministic stacking formula after playtest, not unchecked multiplication. Avoid bonus farming (duplicate collision, decoy, self-trigger, repeated effect/idle state); reset appropriate streak on miss. Match points do not multiply.
+- Emit shared combat events for audio/FX, with true side, relevant effect IDs and timing tier; renderers cannot award points. Suggested callouts: INVERSION BREAK, PHANTOM COUNTER, PERFECT REVERSAL, FULL RESONANCE. Coordinate score event schema with records; don't duplicate leaderboard or trust arbitrary client claims.
+
+## Acceptance checks
+- Automatic and perfect return work with all materials; high-speed/edge impacts, reverse trajectory, overlapping mirror and decoy cases do not tunnel or double score.
+- Both slots persist during rallies; full/empty inventory, simultaneous collect/activate, pause/resume, expire, restart, track end, AI and P2 activation behave deterministically.
+- No random Phys Grief; inversion targets correct side, lasts correct duration, restores control once; trajectory reversal doesn't cause instant illegitimate point.
+- Phantom counter and precision guide/hold/release verified; multi real/decoy identity never changes midflight except explicitly modeled event.
+- Test known score sequences under effects and stacked cap; no reward on miss, expired effects, decoy or repeat event. Win/lose/tie boundaries and ranked/debug isolation remain intact.
+- Test old precision branch behavior, scoreboard handoff and input responsiveness; record actual results, including any unavailable browser/SL tests.
+
+Deliver a small modular gameplay implementation, tests, tuning defaults and checked branch commit. Coordinate event contract with RHYTHM and ARTIST_FX before integration.
