@@ -26,7 +26,7 @@ for(const spectral of [false,true]){
  }
  assert.deepEqual(Array.from(new Set(seen)).sort(),['error','grief','lag','mega']);
  assert(seen.every((x,i)=>i===0||x!==seen[i-1]));
- assert(spawns.size===4,'all four pickups must spawn');
+ assert.deepEqual(Array.from(spawns).sort(),Array.from(window.PrimPower.kinds).sort(),'all configured pickup kinds must spawn');
  assert(collected.size>=2,'pickups must be reachable during sustained play');
  assert.equal(g.trigger('reverse',true),false);
  console.log(spectral?'SPECTRAL':'CLASSIC',{ticks,events:seen.length,types:[...new Set(seen)],spawns:[...spawns],collected:[...collected],score:Array.from(s.score)});

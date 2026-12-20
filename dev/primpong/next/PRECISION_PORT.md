@@ -1,6 +1,6 @@
 # Precision Serve selective port to NEXT
 
-**Gate:** Precision Serve is not in the verified private playtest snapshot. The legacy precision branch is an implementation reference, not a merge source. Do not replace the current intro or game with its `index.html`, nor import unrelated collider tightening, old build scripts, styles, or effects.
+**Gate:** The Precision Serve port is now tested on NEXT's private playtest; see [INTEGRATION.md](INTEGRATION.md) for exact evidence. Keep this plan for subsequent port/review work. The legacy precision branch is an implementation reference, not a merge source. Do not replace the current intro or game with its `index.html`, nor import unrelated collider tightening, old build scripts, styles, or effects.
 
 ## Prepare
 

@@ -1,13 +1,13 @@
 # PRIMPONG / ORBIT — NEXT development handoff
 
 **An Elsweyr original by Empire of Dirt.**  
-Status: **PRIVATE PLAYTEST**. The tested retained-combat and media-clock slices are integrated on NEXT. Public main is unchanged. Remaining abilities, visual direction, shared scores and public release are still open.
+Status: **PRIVATE PLAYTEST**. The tested retained-combat, media-clock and Precision Serve slices are integrated on NEXT. Public main is unchanged. Remaining abilities, visual direction, shared scores and public release are still open.
 
 **Read this first, Rez.** GitHub is the source of truth; no ChatGPT Project or previous conversation is required. Start only the assigned work package, not all four at once. Keep the public build intact.
 
 - Repository: https://github.com/EmpireOfDirtStudio/Arcade
 - Stable game: https://empireofdirtstudio.github.io/Arcade/games/prim-pong/
-- Verified public baseline: `39736725f6d876521c28c8cbf6fa21d480e3fbe4`. Exact tested NEXT runtime: [`f012740`](https://github.com/EmpireOfDirtStudio/Arcade/commit/f012740a092f5e4956cf15893795578fbff6c041), `play.html` blob `b58d70184c2a14862d1719856e15f90fa5302e72`. Documentation-only commits after that do not change the playable bytes. See [INTEGRATION.md](INTEGRATION.md) for what was tested.
+- Verified public baseline: `39736725f6d876521c28c8cbf6fa21d480e3fbe4`. First tested NEXT runtime: [`f012740`](https://github.com/EmpireOfDirtStudio/Arcade/commit/f012740a092f5e4956cf15893795578fbff6c041), `play.html` blob `b58d70184c2a14862d1719856e15f90fa5302e72`. Current Precision Serve runtime blob: `2cf64c41e64158c1494df9f5ba51273e12c2737c`. See [INTEGRATION.md](INTEGRATION.md) for test coverage and rollback.
 - The current main has a separate intro entry at `games/prim-pong/index.html` and gameplay at `games/prim-pong/play.html`. Inspect current source and build/audit tooling before editing.
 - Existing media repository: https://github.com/EmpireOfDirtStudio/Muisc (intentional spelling). Preserve the existing approved soundtrack/catalog; do not copy or publish media in this effort.
 
@@ -16,7 +16,7 @@ Status: **PRIVATE PLAYTEST**. The tested retained-combat and media-clock slices 
 | Branch | Work package | Verified state |
 |---|---|---|
 | [`dev/primpong-next`](https://github.com/EmpireOfDirtStudio/Arcade/tree/dev/primpong-next) | [Integration and QA](INTEGRATION.md) | Private combat/rhythm playtest; no public deployment. |
-| [`dev/primpong-combat`](https://github.com/EmpireOfDirtStudio/Arcade/tree/dev/primpong-combat) | [Combat](https://github.com/EmpireOfDirtStudio/Arcade/blob/dev/primpong-combat/dev/primpong/next/COMBAT.md) | [`391968e`](https://github.com/EmpireOfDirtStudio/Arcade/commit/391968eea5d61deada8cd09714fb9bc9cb63d73b) integrated: retained slots, deliberate activation/spike, effect scoring. Precision Serve, Mirror, Cleanse and broader parry/counter work not integrated. |
+| [`dev/primpong-combat`](https://github.com/EmpireOfDirtStudio/Arcade/tree/dev/primpong-combat) | [Combat](https://github.com/EmpireOfDirtStudio/Arcade/blob/dev/primpong-combat/dev/primpong/next/COMBAT.md) | [`391968e`](https://github.com/EmpireOfDirtStudio/Arcade/commit/391968eea5d61deada8cd09714fb9bc9cb63d73b) integrated: retained slots, deliberate activation/spike, effect scoring. Precision Serve selectively ported afterward from the feature candidate (see integration ledger). Mirror, Cleanse and broader parry/counter work are not integrated. |
 | [`dev/primpong-rhythm`](https://github.com/EmpireOfDirtStudio/Arcade/tree/dev/primpong-rhythm) | [Rhythm](https://github.com/EmpireOfDirtStudio/Arcade/blob/dev/primpong-rhythm/dev/primpong/next/RHYTHM.md) | [`d9a9fce`](https://github.com/EmpireOfDirtStudio/Arcade/commit/d9a9fce2407d831b830d9657a3dda628c6799a87) integrated: media clock sampling, pause/buffer and discontinuity recovery. No soundtrack or general new cue maps. |
 | [`dev/primpong-arenas`](https://github.com/EmpireOfDirtStudio/Arcade/tree/dev/primpong-arenas) | [Arenas](https://github.com/EmpireOfDirtStudio/Arcade/blob/dev/primpong-arenas/dev/primpong/next/ARENAS.md) | [`bbd6149`](https://github.com/EmpireOfDirtStudio/Arcade/commit/bbd6149234f40404c2d79eda45bd41b283e015f1), three standalone original Subsonic review directions. No visual selection or gameplay integration. |
 | [`dev/primpong-artist-fx`](https://github.com/EmpireOfDirtStudio/Arcade/tree/dev/primpong-artist-fx) | [Artist FX](https://github.com/EmpireOfDirtStudio/Arcade/blob/dev/primpong-artist-fx/dev/primpong/next/ARTIST_FX.md) | [`4052589`](https://github.com/EmpireOfDirtStudio/Arcade/commit/405258995b30cfeb119092ea0f799626f322d0db), standalone Subsonic FX fixture; no gameplay integration. |
