@@ -15,7 +15,7 @@ for(const g of catalog){
  const html=read('games/'+g.slug+'/index.html');assert.match(html,/<title>[^<]+<\/title>/i);
  const png=fs.readFileSync(path.join(root,'games',g.slug,'cover.png'));
  assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
- assert.equal(png.readUInt32BE(16),960);assert.equal(png.readUInt32BE(20),480);
+ assert.equal(png.readUInt32BE(16),960);assert.equal(png.readUInt32BE(20),g.slug==='prim-pong'?540:480);
 }
 for(const f of ['catalog.js','launcher.js','arcade.css'])assert.ok(index.includes('./'+f)&&fs.existsSync(path.join(root,f)));
 console.log('PASS: unique catalog entries, fallback sync, real game pages, cover dimensions and root assets.');
@@ -32,7 +32,7 @@ function render(list){
 const els=render(catalog);
 assert.equal(els.games.children.length,catalog.length);assert.equal(els.fallback.hidden,true);
 const links=els.games.children;
-for(let i=0;i<links.length;i++){const g=catalog[i],a=links[i];assert.equal(a.href,'./games/'+g.slug+'/');assert.equal(a['aria-label'],'Play '+g.title);assert.equal(a.children[0].src,'./games/'+g.slug+'/cover.png');assert.equal(a.children[1].children[0].children[0].textContent,g.version);}
+for(let i=0;i<links.length;i++){const g=catalog[i],a=links[i];assert.equal(a.href,'./games/'+g.slug+'/');assert.equal(a['aria-label'],'Play '+g.title);assert.equal(a.children[0].src,'./games/'+g.slug+'/cover.png'+(g.coverRevision?'?v='+g.coverRevision:''));assert.equal(a.children[1].children[0].children[0].textContent,g.version);}
 els.search.value='not-a-real-title';els.search.handlers.input();assert.ok(links.every(a=>a.hidden));assert.equal(els.empty.hidden,false);
 els.search.value='';els.search.handlers.input();assert.ok(links.every(a=>!a.hidden));assert.equal(els.empty.hidden,true);
 const missing=render();assert.equal(missing.fallback.hidden,false);assert.equal(missing.games.children.length,0);

@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync(process.argv[2]||'games/prim-pong/index.html','utf8'),window={},env=vm.createContext({window,URL,atob,Blob});
+const html=fs.readFileSync(process.argv[2]||require('node:path').join(__dirname,'../../games/prim-pong/play.html'),'utf8'),window={},env=vm.createContext({window,URL,atob,Blob});
 for(const id of ['harmonic-rules','rules','catalog-rules'])vm.runInContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)<\\/script>'))[1],env);
 const {C,createGame}=window.PrimPongConcept,H=window.PrimHarmonic,CM=window.PrimCollisionMusic,S=window.PrimStrike,tracks=window.EODCatalog.tracks;
 const t=tracks.find(x=>x.id==='gloomcvlt'),map=CM.prepare(t.percussion);
