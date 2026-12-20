@@ -21,3 +21,12 @@ s.power.slots[1][0]='multi';s.power.slots[1][1]='phantom';pickup('invert');game.
 assert.equal(s.power.pickup.kind,'invert');assert.equal(game.activate(1,0),true);assert.equal(s.balls.filter(b=>b.powerDecoy).length,C.maxDecoys);
 assert.equal(game.activate(1,1),false);game.finish();assert.equal(s.power.slots[1][1],null);assert.equal(s.balls.length,1);assert.equal(s.power.active,null);
 console.log('Combat: six CSP-verified scripts, inventory, real-return scoring, pause, local P2, decoys, and match cleanup passed.');
+
+game.reset('local');s.phase='play';const shot=s.balls[0];Object.assign(shot,{vx:8,vz:0});const a=s.arcade[0],rhythm={enabled:true,time:1,rate:1,revision:4,bpm:120,offset:0};
+const contact=()=>{shot.pendingStrike={side:0,x:0,z:0,time:1,cueTime:1,rate:1,revision:4,expires:10};};
+a.spike=60;contact();assert.equal(game.strike(0,rhythm),true);assert.equal(a.spike,84);assert.equal(a.spikes,0);
+contact();assert.equal(game.strike(0,rhythm,true),true);assert.equal(a.spike,24);assert.equal(a.spikes,1);assert.equal(game.drain().filter(e=>e.type==='strikeResult'&&e.powered).length,1);
+contact();assert.equal(game.strike(0,rhythm,true),false);assert.equal(a.spike,24);
+a.spike=60;contact();assert.equal(game.strike(0,{...rhythm,time:1.5},true),false);assert.equal(a.spike,60);
+assert(html.includes("e.code==='ShiftLeft'||e.code==='ShiftRight'"));assert(html.includes("id=\"spike-button-1\""));assert(html.includes("id=\"spike-button-2\""));
+console.log('Explicit spike: normal strike retains charge, only intentional timed contact spends it, and off-beat/low-charge inputs do not spend.');
