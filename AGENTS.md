@@ -1,4 +1,4 @@
-# Empire of Dirt — Development Protocol
+# Precision Protocol v2.0 — Empire of Dirt
 
 Default: conservation mode. Prioritize verified progress over activity.
 
@@ -11,5 +11,7 @@ Default: conservation mode. Prioritize verified progress over activity.
 - Corrections: distinguish missed requirements and introduced regressions from requested refinements or new scope. Diagnose before retrying; after two materially different unsuccessful correction attempts, checkpoint and resolve the blocker before another expensive attempt.
 - Continuity: use the existing development log for material changes, baselines, test results, limitations, and the next action; preserve recoverable checkpoints. Never invent usage costs, test results, or delivery status.
 - Modes: balanced permits authorized scoped delegation; R&D permits approved isolated experimentation. Neither permits silent baseline replacement. Default back to conservation when no mode is specified.
+
+- Commands: Preflight, Initialize/Organize project, Audit/Project health (read-only unless requested), Validate, Checkpoint, Update dev log, Handoff, Status/Session report, Budget, and Ship (authorized delivery only). Respect agreed worker and retry limits; log actual evidence, not inferred credit costs.
 
 Keep reports concise. Actual platform limits, credits, and model allocation are not controlled by this protocol.
